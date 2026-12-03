@@ -1,10 +1,10 @@
 [project]
 name = "ravi_products"
 authors = [
-    { name = "Vintrosys", email = "admin@example.com"}
+    { name = "Vintrosys", email = "vintrosys@gmail.com" }
 ]
-description = "Ravi Products storefront: catalogue, cart, checkout, customer accounts, content and admin for the Frappe Builder website"
-requires-python = ">=3.14"
+description = "Ravi Products website: product catalogue with Buy on Amazon links, content pages and admin for the Frappe Builder site"
+requires-python = ">=3.14,<3.15"
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [
@@ -15,6 +15,10 @@ dependencies = [
 requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
 
+# Frappe Cloud refuses an app without this: the Frappe versions the app works with
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+
 # These dependencies are only installed when developer mode is enabled
 [tool.bench.dev-dependencies]
 # package_name = "~=1.1.0"
@@ -24,6 +28,8 @@ build-backend = "flit_core.buildapi"
 packages = []
 
 [tool.ruff]
+# Builder page exports: data scripts run with globals Builder injects
+extend-exclude = ["ravi_products/builder_files"]
 line-length = 110
 target-version = "py314"
 

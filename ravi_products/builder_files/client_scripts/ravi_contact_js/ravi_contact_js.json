@@ -1,0 +1,13 @@
+{
+ "creation": "2026-11-25 16:41:00.361357",
+ "docstatus": 0,
+ "doctype": "Builder Client Script",
+ "idx": 0,
+ "modified": "2026-11-25 20:20:13.975901",
+ "modified_by": "Administrator",
+ "name": "Ravi Contact JS",
+ "owner": "Administrator",
+ "public_url": "/files/page_scripts/Ravi Contact JS-3f74554e71.js?v=462df36f39",
+ "script": "/* Ravi contact form: saved as a Ravi Contact Enquiry on the server. */\n(function () {\n\t\"use strict\";\n\tconst Ravi = window.Ravi;\n\tconst form = document.getElementById(\"rv-contact-form\");\n\tif (!Ravi || !form) return;\n\tconst box = document.getElementById(\"rv-contact-message\");\n\tform.addEventListener(\"submit\", async (event) => {\n\t\tevent.preventDefault();\n\t\tconst values = Ravi.values(form);\n\t\tconst invalid = [];\n\t\tif ((values.full_name || \"\").length < 2) invalid.push(\"full_name\");\n\t\tif (!Ravi.patterns.email.test(values.email || \"\")) invalid.push(\"email\");\n\t\tif (values.phone && !Ravi.patterns.phone.test(values.phone)) invalid.push(\"phone\");\n\t\tif (!values.subject) invalid.push(\"subject\");\n\t\tif ((values.message || \"\").length < 10) invalid.push(\"message\");\n\t\tRavi.markInvalid(form, invalid);\n\t\tif (invalid.length) {\n\t\t\treturn Ravi.showMessage(box, invalid.includes(\"message\") && invalid.length === 1 ? \"Please tell us a little more in your message.\" : \"Please check the highlighted fields.\");\n\t\t}\n\t\tconst button = form.querySelector(\"[type=submit]\");\n\t\tRavi.busy(button, true);\n\t\ttry {\n\t\t\tawait Ravi.call(\"content.submit_enquiry\", { ...values, page: location.pathname });\n\t\t\tform.reset();\n\t\t\tRavi.showMessage(box, \"Thank you! Your message has been sent. We’ll get back to you soon.\", \"success\");\n\t\t} catch (error) {\n\t\t\tRavi.showMessage(box, error.status === 429 ? \"You have sent several messages recently. Please try again later.\" : error.message);\n\t\t} finally {\n\t\t\tRavi.busy(button, false);\n\t\t}\n\t});\n})();\n",
+ "script_type": "JavaScript"
+}

@@ -1,0 +1,46 @@
+import re
+
+import frappe
+from frappe import _
+from frappe.utils import cstr, validate_email_address
+
+SLUG_PATTERN = re.compile(r"[^a-z0-9]+")
+PHONE_PATTERN = re.compile(r"^\+?[0-9][0-9\s\-()]{6,19}$")
+
+
+def slugify(text: str) -> str:
+	return SLUG_PATTERN.sub("-", cstr(text).lower()).strip("-")[:120]
+
+
+def unique_slug(doctype: str, fieldname: str, text: str, name: str | None = None) -> str:
+	base = slugify(text) or "item"
+	candidate, counter = base, 1
+	while frappe.db.exists(doctype, {fieldname: candidate, "name": ("!=", name or "")}):
+		counter += 1
+		candidate = f"{base}-{counter}"
+	return candidate
+
+
+def clean_text(value, label: str, max_length: int = 140, required: bool = True) -> str:
+	value = cstr(value).strip()
+	if required and not value:
+		frappe.throw(_("{0} is required.").format(label))
+	if len(value) > max_length:
+		frappe.throw(_("{0} must be at most {1} characters.").format(label, max_length))
+	return value
+
+
+def clean_email(value, label: str = "Email") -> str:
+	value = cstr(value).strip().lower()
+	if not validate_email_address(value):
+		frappe.throw(_("Please enter a valid {0}.").format(label.lower()))
+	return value
+
+
+def clean_phone(value, label: str = "Mobile number", required: bool = False) -> str:
+	value = cstr(value).strip()
+	if not value and not required:
+		return ""
+	if not PHONE_PATTERN.match(value):
+		frappe.throw(_("Please enter a valid {0}.").format(label.lower()))
+	return value

@@ -1,0 +1,13 @@
+{
+ "creation": "2026-11-25 16:41:01.624370",
+ "docstatus": 0,
+ "doctype": "Builder Client Script",
+ "idx": 0,
+ "modified": "2026-11-30 16:58:38.527358",
+ "modified_by": "Administrator",
+ "name": "Ravi Product JS",
+ "owner": "Administrator",
+ "public_url": "/files/page_scripts/Ravi Product JS-93841b1a4a.js?v=a6f4933add",
+ "script": "/* Ravi product page and the Products page's Show filter. */\n(function () {\n\t\"use strict\";\n\tconst Ravi = window.Ravi;\n\tif (!Ravi) return;\n\n\tconst show = document.getElementById(\"rv-shop-show\");\n\tif (show) {\n\t\tshow.value = show.dataset.current || \"\";\n\t\tshow.addEventListener(\"change\", () => {\n\t\t\tconst params = new URLSearchParams(location.search);\n\t\t\tif (show.value) params.set(\"show\", show.value);\n\t\t\telse params.delete(\"show\");\n\t\t\tparams.delete(\"page\");\n\t\t\tparams.delete(\"sort\");\n\t\t\tlocation.search = params.toString();\n\t\t});\n\t}\n\n\tconst main = document.getElementById(\"rv-product-image\");\n\tconst amazon = document.getElementById(\"rv-amazon\");\n\tconst chips = Array.from(document.querySelectorAll(\".rv-size\"));\n\tconst mark = (chip) =>\n\t\tchips.forEach((other) => {\n\t\t\tconst active = other === chip;\n\t\t\tother.classList.toggle(\"is-active\", active);\n\t\t\tother.setAttribute(\"aria-checked\", String(active));\n\t\t});\n\tchips.forEach((chip) => {\n\t\tchip.setAttribute(\"role\", \"radio\");\n\t\tchip.addEventListener(\"click\", () => {\n\t\t\tmark(chip);\n\t\t\tif (chip.dataset.image && main) main.src = chip.dataset.image;\n\t\t\t// each pack size can have its own Amazon page\n\t\t\tif (amazon) amazon.replaceChildren(Ravi.amazonButton(chip.dataset.amazonUrl));\n\t\t});\n\t});\n\tconst initial = chips.find((chip) => chip.dataset.active === \"1\") || chips[0];\n\tif (initial) mark(initial);\n\n\tconst thumbs = Array.from(document.querySelectorAll(\".rv-gallery-thumb\"));\n\tthumbs.forEach((thumb, index) => {\n\t\tthumb.classList.toggle(\"is-active\", index === 0);\n\t\tthumb.addEventListener(\"click\", () => {\n\t\t\tif (main) main.src = thumb.dataset.image;\n\t\t\tthumbs.forEach((other) => other.classList.toggle(\"is-active\", other === thumb));\n\t\t});\n\t});\n})();\n",
+ "script_type": "JavaScript"
+}

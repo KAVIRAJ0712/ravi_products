@@ -1,0 +1,218 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-11-25 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "post_type",
+  "category",
+  "route",
+  "column_break_1",
+  "published",
+  "published_on",
+  "author",
+  "show_in_trending",
+  "display_order",
+  "content_section",
+  "featured_image",
+  "short_description",
+  "cta_label",
+  "content",
+  "recipe_section",
+  "prep_time",
+  "cook_time",
+  "servings",
+  "column_break_recipe",
+  "ingredients",
+  "seo_section",
+  "meta_title",
+  "meta_description"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "default": "Blog",
+   "fieldname": "post_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type",
+   "options": "Blog\nRecipe\nNews",
+   "reqd": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Ravi Post Category"
+  },
+  {
+   "description": "The post is published at /blog/&lt;slug&gt;. Auto-generated from the title when empty.",
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "URL Slug",
+   "no_copy": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Published"
+  },
+  {
+   "fieldname": "published_on",
+   "fieldtype": "Date",
+   "label": "Published On"
+  },
+  {
+   "fieldname": "author",
+   "fieldtype": "Data",
+   "label": "Author"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_in_trending",
+   "fieldtype": "Check",
+   "label": "Show in \"What's Trending\""
+  },
+  {
+   "fieldname": "display_order",
+   "fieldtype": "Int",
+   "label": "Display Order"
+  },
+  {
+   "fieldname": "content_section",
+   "fieldtype": "Section Break",
+   "label": "Content"
+  },
+  {
+   "fieldname": "featured_image",
+   "fieldtype": "Attach Image",
+   "label": "Featured Image"
+  },
+  {
+   "description": "Shown on cards and as the page summary.",
+   "fieldname": "short_description",
+   "fieldtype": "Small Text",
+   "label": "Short Description"
+  },
+  {
+   "description": "e.g. Read More, Cook Now. Defaults by type when empty.",
+   "fieldname": "cta_label",
+   "fieldtype": "Data",
+   "label": "Card Link Text"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text Editor",
+   "label": "Content"
+  },
+  {
+   "depends_on": "eval:doc.post_type=='Recipe'",
+   "fieldname": "recipe_section",
+   "fieldtype": "Section Break",
+   "label": "Recipe Details"
+  },
+  {
+   "fieldname": "prep_time",
+   "fieldtype": "Data",
+   "label": "Preparation Time"
+  },
+  {
+   "fieldname": "cook_time",
+   "fieldtype": "Data",
+   "label": "Cooking Time"
+  },
+  {
+   "fieldname": "servings",
+   "fieldtype": "Data",
+   "label": "Servings"
+  },
+  {
+   "fieldname": "column_break_recipe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "One ingredient per line.",
+   "fieldname": "ingredients",
+   "fieldtype": "Small Text",
+   "label": "Ingredients"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "seo_section",
+   "fieldtype": "Section Break",
+   "label": "SEO"
+  },
+  {
+   "fieldname": "meta_title",
+   "fieldtype": "Data",
+   "label": "Meta Title"
+  },
+  {
+   "fieldname": "meta_description",
+   "fieldtype": "Small Text",
+   "label": "Meta Description"
+  }
+ ],
+ "image_field": "featured_image",
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-11-25 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ravi Products",
+ "name": "Ravi Post",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Website Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "post_type,category",
+ "sort_field": "published_on",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}
