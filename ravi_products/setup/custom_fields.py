@@ -123,8 +123,9 @@ CUSTOM_FIELDS = {
 			"fieldtype": "Int",
 			"label": "Website Display Order",
 			"insert_after": "ravi_website_section",
-			"description": "Order of this group's section on the website's Products page. Lower numbers "
-			"come first; 0 = after the numbered groups, A to Z.",
+			"description": "Order of this group among its sibling groups on the website's Products page: its "
+			"section, and its name in the running row of groups above the list. Lower numbers come first; "
+			"0 = after the numbered groups, A to Z.",
 		},
 	],
 }

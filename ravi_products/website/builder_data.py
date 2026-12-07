@@ -9,6 +9,7 @@ from frappe import _
 from frappe.utils import cstr, escape_html, formatdate
 
 from ravi_products.shop.catalog import PLACEHOLDER_IMAGE, Catalog
+from ravi_products.shop.categories import CategoryTree, walk
 from ravi_products.shop.settings import get_settings
 
 FEATURED_SLIDES = 8
@@ -21,15 +22,16 @@ SHOW_LISTS = {
 	"best-sellers": ("Best Sellers", "featured"),
 	"new": ("New Products", "newest"),
 }
-# Our Products rows on the home page; featured products have their own slider higher up the page
-HOME_ROWS = ("best-sellers", "new")
+# Our Products rows on the home page. Featured products have their own slider higher up the page, where
+# a New Product tick shows as the New badge, so new products get no row of their own.
+HOME_ROWS = ("best-sellers",)
 POST_TYPES = {"recipes": "Recipe", "news": "News", "blog": "Blog"}
 
 
-def get_page_data(page) -> dict | None:
+def get_page_data(page) -> dict:
 	ensure_csrf_token()
 	provider = PROVIDERS.get((page.route or "").strip("/"))
-	return provider() if provider else None
+	return provider() if provider else {}
 
 
 def ensure_csrf_token() -> None:
@@ -55,10 +57,12 @@ def card(product: dict) -> dict:
 def home() -> dict:
 	catalog = Catalog()
 	featured = catalog.list_products(flag="featured", page_length=FEATURED_SLIDES)["products"]
+	sections = product_sections(catalog)
 	return {
 		"featured": featured_slides(featured),
 		"has_featured": bool(featured),
-		"product_sections": product_sections(catalog),
+		"product_sections": sections,
+		"has_product_sections": bool(sections),
 		**testimonials(),
 		**brands(),
 		**trending_posts(),
@@ -67,8 +71,8 @@ def home() -> dict:
 
 
 def product_sections(catalog: Catalog) -> list[dict]:
-	"""A row per tick (Best Seller, New Product), left out while no product has that tick. Its
-	View all link opens the same list on the Products page."""
+	"""A row per tick in HOME_ROWS, left out while no product has that tick. Its View all link opens
+	the same list on the Products page."""
 	sections = []
 	for show in HOME_ROWS:
 		title, sort = SHOW_LISTS[show]
@@ -82,6 +86,22 @@ def product_sections(catalog: Catalog) -> list[dict]:
 				}
 			)
 	return sections
+
+
+def top_groups(tree: CategoryTree) -> list:
+	"""The groups the category strip lists: those under the only top-level group (Finished Goods), or
+	the top-level groups when there are several."""
+	return tree.nodes[0].children if len(tree.nodes) == 1 else tree.nodes
+
+
+def category_strip(tree: CategoryTree) -> list[dict]:
+	"""The Products page's running row of top groups, each linking to the first of its sections. The
+	tree holds only listed groups, so every one of them has a section below it."""
+	strip = []
+	for group in top_groups(tree):
+		first = next(node for node in walk([group]) if node.name in tree.holding)
+		strip.append({"title": escape_html(group.title), "url": f"#{first.anchor}"})
+	return strip
 
 
 def featured_slides(products: list[dict]) -> list[dict]:
@@ -225,16 +245,24 @@ def shop() -> dict:
 	if show not in SHOW_LISTS:
 		show = ""
 	heading, sort = SHOW_LISTS.get(show, ("All Products", "featured"))
-	sections = Catalog().sections(query or None, show or None, sort)
+	products = Catalog().by_group(query or None, show or None, sort)
+	tree = CategoryTree(products)
+	# a section per group holding products, in tree order, so a group's subgroups sit together
+	sections = [
+		{
+			"title": escape_html(node.title),
+			"anchor": node.anchor,
+			"products": [card(product) for product in products[node.name]],
+		}
+		for node in walk(tree.nodes)
+		if node.name in products
+	]
 	total = sum(len(section["products"]) for section in sections)
+	strip = category_strip(tree)
 	return {
-		"sections": [
-			{
-				"title": escape_html(section["title"]),
-				"products": [card(product) for product in section["products"]],
-			}
-			for section in sections
-		],
+		"sections": sections,
+		"category_strip": strip,
+		"has_category_strip": bool(strip),
 		"has_products": total > 0,
 		"no_products": total == 0,
 		"total_label": f"{total} product{'' if total == 1 else 's'}"

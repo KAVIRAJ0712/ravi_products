@@ -301,7 +301,7 @@
      ],
      "classes": [],
      "clientScript": {},
-     "componentVersion": "gafsijtil4",
+     "componentVersion": null,
      "customAttributes": {},
      "dataKey": null,
      "draggable": false,
@@ -486,6 +486,340 @@
       "minHeight": "620px",
       "paddingBottom": "110px",
       "paddingTop": "110px"
+     },
+     "visibilityCondition": null
+    },
+    {
+     "attributes": {},
+     "baseStyles": {
+      "backgroundImage": "linear-gradient(180deg, #FFF0E0 0%, #FFFFFF 100%)",
+      "boxSizing": "border-box",
+      "minHeight": "clamp(540px, 54.1667vw, 1040px)",
+      "overflow": "hidden",
+      "paddingBottom": "clamp(40px, 4.1667vw, 80px)",
+      "paddingTop": "clamp(72px, 6.2500vw, 120px)",
+      "position": "relative",
+      "width": "100%"
+     },
+     "blockId": "ab008",
+     "blockName": "Our Story",
+     "children": [
+      {
+       "attributes": {},
+       "baseStyles": {
+        "marginLeft": "clamp(32px, 5.7812vw, 111px)",
+        "position": "relative",
+        "width": "clamp(420px, 42.4479vw, 815px)",
+        "zIndex": "2"
+       },
+       "blockId": "ab004",
+       "blockName": "Story copy",
+       "children": [
+        {
+         "attributes": {},
+         "baseStyles": {
+          "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
+          "fontFamily": "Grenze",
+          "fontSize": "clamp(44px, 4.7219vw, 90.7px)",
+          "fontVariantCaps": "small-caps",
+          "fontWeight": "600",
+          "letterSpacing": "0.01em",
+          "lineHeight": "1.05",
+          "marginBottom": "0px",
+          "marginTop": "0px",
+          "textAlign": "left"
+         },
+         "blockId": "ab001",
+         "blockName": "Story heading",
+         "children": null,
+         "classes": [
+          "rv-heading",
+          "rv-reveal"
+         ],
+         "clientScript": {},
+         "componentVersion": null,
+         "customAttributes": {},
+         "dataKey": null,
+         "draggable": false,
+         "dynamicValues": [],
+         "element": "h2",
+         "elementBeforeConversion": null,
+         "extendedFromComponent": null,
+         "innerHTML": "Our Story",
+         "innerText": null,
+         "isChildOfComponent": null,
+         "isRepeaterBlock": false,
+         "mobileStyles": {
+          "fontSize": "38px",
+          "textAlign": "left"
+         },
+         "originalElement": null,
+         "props": {},
+         "referenceBlockId": null,
+         "tabletStyles": {
+          "fontSize": "48px",
+          "textAlign": "left"
+         },
+         "visibilityCondition": null
+        },
+        {
+         "attributes": {},
+         "baseStyles": {
+          "color": "var(--75114042-8ba5-4d28-93f6-66de08b762ff)",
+          "fontFamily": "Livvic",
+          "fontSize": "clamp(17px, 1.6146vw, 31px)",
+          "lineHeight": "1.45",
+          "marginBottom": "0px",
+          "marginTop": "clamp(20px, 2.3958vw, 46px)"
+         },
+         "blockId": "ab002",
+         "blockName": "Story paragraph 1",
+         "children": null,
+         "classes": [
+          "rv-reveal"
+         ],
+         "clientScript": {},
+         "componentVersion": null,
+         "customAttributes": {},
+         "dataKey": null,
+         "draggable": false,
+         "dynamicValues": [],
+         "element": "p",
+         "elementBeforeConversion": null,
+         "extendedFromComponent": null,
+         "innerHTML": "<b>Our beginnings were humble</b>.<br>Our story begins with the chime of a cycle bell.<br>It was on the humble bicycle – that the company’s founder Satyanarayana Setty started the journey of the company that today has a global imprint.",
+         "innerText": null,
+         "isChildOfComponent": null,
+         "isRepeaterBlock": false,
+         "mobileStyles": {
+          "fontSize": "16px"
+         },
+         "originalElement": null,
+         "props": {},
+         "referenceBlockId": null,
+         "tabletStyles": {
+          "fontSize": "18px"
+         },
+         "visibilityCondition": null
+        },
+        {
+         "attributes": {},
+         "baseStyles": {
+          "color": "var(--75114042-8ba5-4d28-93f6-66de08b762ff)",
+          "fontFamily": "Livvic",
+          "fontSize": "clamp(17px, 1.6146vw, 31px)",
+          "lineHeight": "1.45",
+          "marginBottom": "0px",
+          "marginTop": "clamp(18px, 2.3438vw, 45px)"
+         },
+         "blockId": "ab003",
+         "blockName": "Story paragraph 2",
+         "children": null,
+         "classes": [
+          "rv-reveal"
+         ],
+         "clientScript": {},
+         "componentVersion": null,
+         "customAttributes": {},
+         "dataKey": null,
+         "draggable": false,
+         "dynamicValues": [],
+         "element": "p",
+         "elementBeforeConversion": null,
+         "extendedFromComponent": null,
+         "innerHTML": "Carrying packets of traditionally ground spices and powders, he pedalled through the streets of Bangalore delivering freshness, aroma &amp; unmistakable taste to home across the city. In a matter of a few years, Ravi Products could be spotted on the mantel shelf of many kitchens in Bangalore.",
+         "innerText": null,
+         "isChildOfComponent": null,
+         "isRepeaterBlock": false,
+         "mobileStyles": {
+          "fontSize": "16px"
+         },
+         "originalElement": null,
+         "props": {},
+         "referenceBlockId": null,
+         "tabletStyles": {
+          "fontSize": "18px"
+         },
+         "visibilityCondition": null
+        }
+       ],
+       "classes": [],
+       "clientScript": {},
+       "componentVersion": null,
+       "customAttributes": {},
+       "dataKey": null,
+       "draggable": false,
+       "dynamicValues": [],
+       "element": "div",
+       "elementBeforeConversion": null,
+       "extendedFromComponent": null,
+       "innerHTML": null,
+       "innerText": null,
+       "isChildOfComponent": null,
+       "isRepeaterBlock": false,
+       "mobileStyles": {},
+       "originalElement": null,
+       "props": {},
+       "referenceBlockId": null,
+       "tabletStyles": {
+        "marginLeft": "0px",
+        "maxWidth": "680px",
+        "width": "auto"
+       },
+       "visibilityCondition": null
+      },
+      {
+       "attributes": {},
+       "baseStyles": {
+        "aspectRatio": "1094.4 / 742.6",
+        "left": "min(53.39vw, 1025.1px)",
+        "position": "absolute",
+        "top": "clamp(110px, 10.6771vw, 205px)",
+        "width": "min(57vw, 1094.4px)"
+       },
+       "blockId": "ab007",
+       "blockName": "Story illustration",
+       "children": [
+        {
+         "attributes": {
+          "alt": "Over 50 years of trust, since 1966",
+          "src": "/assets/ravi_products/images/badge-50-story.svg"
+         },
+         "baseStyles": {
+          "height": "auto",
+          "left": "0%",
+          "position": "absolute",
+          "top": "0%",
+          "width": "36.09%"
+         },
+         "blockId": "ab005",
+         "blockName": "Story 50 years badge",
+         "children": null,
+         "classes": [],
+         "clientScript": {},
+         "componentVersion": null,
+         "customAttributes": {
+          "decoding": "async",
+          "loading": "lazy"
+         },
+         "dataKey": null,
+         "draggable": false,
+         "dynamicValues": [],
+         "element": "img",
+         "elementBeforeConversion": null,
+         "extendedFromComponent": null,
+         "innerHTML": null,
+         "innerText": null,
+         "isChildOfComponent": null,
+         "isRepeaterBlock": false,
+         "mobileStyles": {},
+         "originalElement": null,
+         "props": {},
+         "referenceBlockId": null,
+         "tabletStyles": {},
+         "visibilityCondition": null
+        },
+        {
+         "attributes": {
+          "alt": "Illustration of Ravi’s founder delivering spices on a bicycle",
+          "src": "/assets/ravi_products/images/bicycle-vendor.webp"
+         },
+         "baseStyles": {
+          "height": "auto",
+          "left": "26.14%",
+          "position": "absolute",
+          "top": "2.13%",
+          "width": "73.86%"
+         },
+         "blockId": "ab006",
+         "blockName": "Bicycle illustration",
+         "children": null,
+         "classes": [],
+         "clientScript": {},
+         "componentVersion": null,
+         "customAttributes": {
+          "decoding": "async",
+          "loading": "lazy"
+         },
+         "dataKey": null,
+         "draggable": false,
+         "dynamicValues": [],
+         "element": "img",
+         "elementBeforeConversion": null,
+         "extendedFromComponent": null,
+         "innerHTML": null,
+         "innerText": null,
+         "isChildOfComponent": null,
+         "isRepeaterBlock": false,
+         "mobileStyles": {},
+         "originalElement": null,
+         "props": {},
+         "referenceBlockId": null,
+         "tabletStyles": {},
+         "visibilityCondition": null
+        }
+       ],
+       "classes": [
+        "rv-reveal"
+       ],
+       "clientScript": {},
+       "componentVersion": null,
+       "customAttributes": {},
+       "dataKey": null,
+       "draggable": false,
+       "dynamicValues": [],
+       "element": "div",
+       "elementBeforeConversion": null,
+       "extendedFromComponent": null,
+       "innerHTML": null,
+       "innerText": null,
+       "isChildOfComponent": null,
+       "isRepeaterBlock": false,
+       "mobileStyles": {},
+       "originalElement": null,
+       "props": {},
+       "referenceBlockId": null,
+       "tabletStyles": {
+        "left": "auto",
+        "marginTop": "36px",
+        "position": "relative",
+        "top": "auto",
+        "width": "100%"
+       },
+       "visibilityCondition": null
+      }
+     ],
+     "classes": [],
+     "clientScript": {},
+     "componentVersion": null,
+     "customAttributes": {
+      "id": "our-story"
+     },
+     "dataKey": null,
+     "draggable": false,
+     "dynamicValues": [],
+     "element": "section",
+     "elementBeforeConversion": null,
+     "extendedFromComponent": null,
+     "innerHTML": null,
+     "innerText": null,
+     "isChildOfComponent": null,
+     "isRepeaterBlock": false,
+     "mobileStyles": {
+      "paddingLeft": "16px",
+      "paddingRight": "16px",
+      "paddingTop": "56px"
+     },
+     "originalElement": null,
+     "props": {},
+     "referenceBlockId": null,
+     "tabletStyles": {
+      "display": "flex",
+      "flexDirection": "column",
+      "minHeight": "auto",
+      "paddingLeft": "32px",
+      "paddingRight": "32px",
+      "paddingTop": "72px"
      },
      "visibilityCondition": null
     },
@@ -2730,7 +3064,7 @@
                ],
                "classes": [],
                "clientScript": {},
-               "componentVersion": "jt1e0adoqq",
+               "componentVersion": null,
                "customAttributes": {},
                "dataKey": null,
                "draggable": false,
@@ -3039,7 +3373,10 @@
      "props": {},
      "referenceBlockId": null,
      "tabletStyles": {},
-     "visibilityCondition": null
+     "visibilityCondition": {
+      "comesFrom": "dataScript",
+      "key": "ravi_products.has_product_sections"
+     }
     },
     {
      "attributes": {},
@@ -6371,7 +6708,7 @@
      ],
      "classes": [],
      "clientScript": {},
-     "componentVersion": "lo9ccfnbjf",
+     "componentVersion": null,
      "customAttributes": {},
      "dataKey": null,
      "draggable": false,
@@ -6433,7 +6770,7 @@
  "is_standard": 1,
  "is_template": 0,
  "meta_description": "Ravi Products, Karnataka’s Pride since 1966: traditionally ground spices, masalas and pickles from Namma Bengaluru. Shop online.",
- "modified": "2026-12-01 22:25:50.596596",
+ "modified": "2026-12-07 16:16:57.053486",
  "modified_by": "Administrator",
  "name": "page-89d0c91b",
  "owner": "Administrator",

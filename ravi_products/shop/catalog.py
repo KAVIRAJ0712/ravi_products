@@ -121,38 +121,18 @@ class Catalog:
 		products = self.describe_many(items[start:end])
 		return {"products": products, "total": len(items), "page": page, "pages": pages}
 
-	def sections(self, search=None, flag=None, sort="featured") -> list[dict]:
-		"""The listing grouped under each product's Item Group, for the Products page. Groups follow
-		their Website Display Order (unnumbered ones after, A to Z); a group without listed products
-		gets no section."""
+	def by_group(self, search=None, flag=None, sort="featured") -> dict[str, list[dict]]:
+		"""The listing for the Products page, keyed by each product's Item Group. The page orders and
+		titles the groups from the category tree."""
 		items = self.find(search, flag)
 		if sort not in SORT_KEYS:
 			sort = "featured"
 		items.sort(key=SORT_KEYS[sort], reverse=sort in DESCENDING_SORTS)
-		by_group = defaultdict(list)
-		for item in items:
-			by_group[item.item_group].append(item)
-		if not by_group:
-			return []
-		groups = frappe.get_all(
-			"Item Group",
-			filters={"name": ("in", list(by_group))},
-			fields=["name", "item_group_name", "ravi_display_order"],
-		)
-		groups.sort(
-			key=lambda group: (
-				cint(group.ravi_display_order) or UNSET_ORDER,
-				cstr(group.item_group_name).lower(),
-			)
-		)
 		self.prefetch(items)
-		return [
-			{
-				"title": group.item_group_name,
-				"products": [self.describe(item) for item in by_group[group.name]],
-			}
-			for group in groups
-		]
+		grouped = defaultdict(list)
+		for item in items:
+			grouped[item.item_group].append(self.describe(item))
+		return dict(grouped)
 
 	def describe_many(self, items) -> list[dict]:
 		self.prefetch(items)

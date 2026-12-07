@@ -3,7 +3,7 @@
 Frappe app **ravi_products** (module *Ravi Products*): the product catalogue website for **Ravi Products – Karnataka's Pride since 1966**, built with **Frappe Builder** on top of **ERPNext**. It holds only the website; the ERPNext customisations and reports stay in their own apps.
 
 - The website pages are Builder pages (editable in `/builder`), stored as standard pages in this app under `ravi_products/builder_files/`.
-- Products are ERPNext **Items**: every Item with *Show on Website* ticked is listed, on the Products page under its **Item Group**. Each product's **Buy on Amazon** button sends shoppers to its Amazon India page. There is no cart, checkout, payment or customer account on the website.
+- Products are ERPNext **Items**: every Item with *Show on Website* ticked is listed on the Products page under its **Item Group**, following ERPNext's Item Group tree. Each product's **Buy on Amazon** button sends shoppers to its Amazon India page. There is no cart, checkout, payment or customer account on the website.
 - The website has no link into ERPNext. Staff open the ERP's own address (`/desk`, or `/login` first), where ERPNext's own login and role permissions apply.
 - One site can answer on two domains: `/` is the ERPNext login on the ERP domain and the website's home page on the other (see [Two domains, one site](#two-domains-one-site)).
 
@@ -13,20 +13,28 @@ Requires `frappe` v16, `erpnext` and `builder` (v1.35 or newer).
 
 | Route | Page |
 |---|---|
-| `/` (Builder home page `home`) | Home: hero, featured products, benefits, Our Products (Best Sellers and New Products rows), Karnataka heritage, testimonials, trusted by, what's trending, Instagram |
-| `/about` | Our Story, heritage and benefits (the home page has no story section) |
-| `/shop`, `/shop?show=<featured\|best-sellers\|new>&q=<search>` | Products grouped by Item Group (a heading and a row of products per group), all of them or with **Show** only Featured, Best Sellers or New Products; search |
+| `/` (Builder home page `home`) | Home: hero, Our Story, featured products, benefits, Our Products (the Best Sellers row), Karnataka heritage, testimonials, trusted by, what's trending, Instagram |
+| `/about` | The About Us banner only, for now (Our Story is on the home page) |
+| `/shop`, `/shop?show=<featured\|best-sellers\|new>&q=<search>` | A running row of the top product groups, then the products grouped by Item Group (a heading and a row of products per group), all of them or with **Show** only Featured, Best Sellers or New Products; search |
 | `/shop/<slug>` | Product: gallery, sizes (ERPNext variants), description, ingredients / specifications, Buy on Amazon, related products |
 | `/contact` | Enquiry form and store contact details / map |
 | `/blog`, `/blog/<slug>` | News, blog posts and recipes |
 
-The header has Home, About, Products and Contact. The footer has the brand text, social icons and the same links.
-
-Item Groups appear only as the Products page's section headings. A group gets a section as soon as one of its Items has *Show on Website* ticked, and the sections follow the group's **Website Display Order** (Item Group → Website section; unnumbered groups after the numbered ones, A to Z). Product cards, the product page and the footer show no category names. Search still matches an Item Group's name.
+The header has Home, About, Products and Contact. The footer has the brand text, social icons (shown once a link is set in Ravi Shop Settings) and the same links.
 
 Builder routes take priority over other website routes, so `/about` and `/contact` replace Frappe's default pages on this site. `/login`, `/desk` and `/builder` are untouched.
 
 The website once had an online shop. Its old addresses redirect: `/cart`, `/checkout` and `/wishlist` go to `/shop`, and `/account` and everything under it go to the home page. Old category and sort links (`/shop?category=…`, `/shop?sort=…`) show all products.
+
+## Categories (Item Groups)
+
+ERPNext's **Item Group** tree is the website's only list of categories: nothing about categories is kept in the pages, so a new Item or Item Group shows up on the next page load.
+
+- **Which groups show:** a group shows as soon as one Item in it, or in any group below it, has *Show on Website* ticked (and is enabled and not a variant: the same rule as every other listing). Other groups (Raw Material, Packing Material and the like) never appear, and neither does the tree's root, *All Item Groups*.
+- **Products page:** one section per Item Group that has products, headed by the group's name, in tree order, so a group's subgroups sit together. Product cards, the product page and the footer show no category names. Search still matches an Item Group's name.
+- **Running row above the list:** the top groups (those under the only top-level group, *Finished Goods*, or the top-level groups when there are several) scroll past like a ticker and stop under the mouse or keyboard focus; each links to the first of its sections below (`#category-<group-name>`). A group with nothing listed after a search or a Show choice is left out. With reduced motion the groups sit in a still, wrapping row.
+- **Order:** siblings follow the group's **Website Display Order** (Item Group → Website section; unnumbered groups after the numbered ones, A to Z), in the sections and in the running row alike; products inside a group follow the Items' *Website Display Order* the same way.
+- The home page lists products by their ticks only (Featured slider, Best Sellers row), not by group.
 
 ## Buy on Amazon
 
@@ -74,18 +82,19 @@ The design is drawn at 1920px wide and scales with the window below that (tablet
 ```
 ravi_products/
 ├── ravi_products/        module "Ravi Products": the website's DocTypes and the Ravi Website workspace
-├── shop/                 catalogue logic (catalog, settings, utils)
+├── shop/                 catalogue logic (catalog, categories: the Item Group tree, settings, utils)
 ├── api/                  whitelisted endpoints used by the page scripts (/api/method/ravi_products.api.*)
 ├── website/builder_data.py   Builder `builder_page_data` hook: page data read in bindings as `ravi_products.<key>`
 ├── website/domain_routing.py `before_request` hook: `/` is the ERPNext login on the ERP domain
 ├── builder_files/        exported Builder pages, components, client scripts and colour tokens
 ├── public/images/        design assets extracted from the original Illustrator file
-├── setup/custom_fields.py    website fields on Item, and the Products page order on Item Group
+├── setup/custom_fields.py    website fields on Item, and the website order on Item Group
 └── install.py            custom fields, login page name and logo (after install and after migrate)
 ```
 
 - `shop.catalog.Catalog` loads variants and their size labels for a whole listing at once and reuses them for the request, so a page costs a fixed number of queries whatever the catalogue size.
-- The home page shows products by the ticks on the Item's Website tab: *Featured Product* in the big Featured slider (up to 8), *Best Seller* and *New Product* in the Our Products rows (up to 24 each, New Products newest first). A row with no ticked products is left out, and its View all link opens the same list on the Products page (`/shop?show=best-sellers`, `/shop?show=new`). Each list is one query, whatever the catalogue size.
+- The home page shows products by the ticks on the Item's Website tab: *Featured Product* in the big Featured slider (up to 8), *Best Seller* in the Best Sellers row under Our Products (up to 24), and *New Product* as the green New badge on the product's Featured slide (new products get no row of their own: tick *Featured Product* too to highlight one). The Best Sellers row is left out while no product has the tick, and its View all link opens the same list on the Products page (`/shop?show=best-sellers`); the Products page's Show box still lists New Products (`/shop?show=new`). Each list is one query, whatever the catalogue size.
+- `shop.categories.CategoryTree` builds the Item Group tree of the listed products' groups from one Item Group query; the Products page takes its sections' order, titles and anchors, and its running row of groups, from it. The page costs one product query and one Item Group query, whatever the catalogue size.
 - The Products page shows one section per Item Group, each a heading and a carousel row like the home page's. The **Show** box lists all products (the default) or only the ones with the *Featured Product*, *Best Seller* or *New Product* tick, and a search stays inside the chosen list; a section left with no products is hidden. Inside a section, products follow the Items' *Website Display Order* (lowest first, unnumbered items after them A to Z); New Products lists the newest first. The whole page costs a fixed number of queries.
 - Bound text is HTML-escaped in `builder_data.py`; Text Editor content (product descriptions, posts) is sanitised by Frappe on save.
 - The website shows no prices or stock. Item Prices, stock and every ERPNext sales document are untouched and still used inside ERPNext.
@@ -119,7 +128,7 @@ Then:
 ## Configuration checklist (before going live)
 
 - [ ] **Products** – Item → **Website** tab: tick *Show on Website*, add images, pack size, short description, ingredients / specifications and the gallery. Use item variants for multiple sizes.
-- [ ] **Home page products** – on the same tab, tick *Featured Product*, *Best Seller* or *New Product* to show a product in the home page's slider and rows.
+- [ ] **Home page products** – on the same tab, tick *Featured Product* or *Best Seller* to show a product in the home page's slider or Best Sellers row, and *New Product* to give its Featured slide the New badge.
 - [ ] **Amazon links** – Item → Website tab → *Amazon Product URL*, on each product or each size.
 - [ ] **Outgoing email** – add a default outgoing **Email Account**, or enquiry notifications cannot be sent (failures are written to Error Log).
 - [ ] **Contact details and map** – Ravi Shop Settings → Contact Details & Social Links (email, phone, address, Google Maps embed URL starting with `https://www.google.com/maps/embed`).
@@ -134,7 +143,7 @@ Desk → **Ravi Website** workspace (module *Ravi Products* of ravi_products):
 | What | Where |
 |---|---|
 | Products, images, gallery, featured / best seller / new (home page), display order, Amazon link | **Item** → Website tab (tick *Show on Website*) |
-| Order of the Products page's sections | **Item Group** → Website section → *Website Display Order* |
+| Order of the categories (Products page sections and its running row of groups) | **Item Group** → Website section → *Website Display Order* |
 | Blogs and recipes | **Ravi Post**, **Ravi Post Category** |
 | Testimonials, Trusted By logos, Instagram tiles | **Ravi Testimonial**, **Ravi Trusted Brand**, **Ravi Instagram Post** |
 | Contact form enquiries | **Ravi Contact Enquiry** |

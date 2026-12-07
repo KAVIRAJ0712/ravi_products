@@ -13,9 +13,16 @@ def slugify(text: str) -> str:
 
 
 def unique_slug(doctype: str, fieldname: str, text: str, name: str | None = None) -> str:
-	base = slugify(text) or "item"
+	return first_free(
+		slugify(text) or "item",
+		lambda candidate: frappe.db.exists(doctype, {fieldname: candidate, "name": ("!=", name or "")}),
+	)
+
+
+def first_free(base: str, taken) -> str:
+	"""`base`, else `base-2`, `base-3`, …: the first that `taken` says is free."""
 	candidate, counter = base, 1
-	while frappe.db.exists(doctype, {fieldname: candidate, "name": ("!=", name or "")}):
+	while taken(candidate):
 		counter += 1
 		candidate = f"{base}-{counter}"
 	return candidate

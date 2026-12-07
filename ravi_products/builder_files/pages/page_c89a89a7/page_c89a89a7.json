@@ -301,7 +301,7 @@
      ],
      "classes": [],
      "clientScript": {},
-     "componentVersion": "gafsijtil4",
+     "componentVersion": null,
      "customAttributes": {},
      "dataKey": null,
      "draggable": false,
@@ -309,142 +309,6 @@
      "element": "div",
      "elementBeforeConversion": null,
      "extendedFromComponent": "ravi-header",
-     "innerHTML": null,
-     "innerText": null,
-     "isChildOfComponent": null,
-     "isRepeaterBlock": false,
-     "mobileStyles": {},
-     "originalElement": null,
-     "props": {},
-     "referenceBlockId": null,
-     "tabletStyles": {},
-     "visibilityCondition": null
-    },
-    {
-     "attributes": {},
-     "baseStyles": {},
-     "blockId": "03e486e4",
-     "blockName": "Ravi Page Banner",
-     "children": [
-      {
-       "attributes": {},
-       "baseStyles": {},
-       "blockId": "a7892f03",
-       "blockName": null,
-       "children": null,
-       "classes": [],
-       "clientScript": {},
-       "componentVersion": null,
-       "customAttributes": {},
-       "dataKey": null,
-       "draggable": false,
-       "dynamicValues": [],
-       "element": null,
-       "elementBeforeConversion": null,
-       "extendedFromComponent": null,
-       "innerHTML": null,
-       "innerText": null,
-       "isChildOfComponent": "ravi-page-banner",
-       "isRepeaterBlock": false,
-       "mobileStyles": {},
-       "originalElement": null,
-       "props": {},
-       "referenceBlockId": "rb-orn-l",
-       "tabletStyles": {},
-       "visibilityCondition": null
-      },
-      {
-       "attributes": {},
-       "baseStyles": {},
-       "blockId": "5bb35b93",
-       "blockName": null,
-       "children": null,
-       "classes": [],
-       "clientScript": {},
-       "componentVersion": null,
-       "customAttributes": {},
-       "dataKey": null,
-       "draggable": false,
-       "dynamicValues": [],
-       "element": null,
-       "elementBeforeConversion": null,
-       "extendedFromComponent": null,
-       "innerHTML": null,
-       "innerText": null,
-       "isChildOfComponent": "ravi-page-banner",
-       "isRepeaterBlock": false,
-       "mobileStyles": {},
-       "originalElement": null,
-       "props": {},
-       "referenceBlockId": "rb-orn-r",
-       "tabletStyles": {},
-       "visibilityCondition": null
-      },
-      {
-       "attributes": {},
-       "baseStyles": {},
-       "blockId": "774a5e1b",
-       "blockName": null,
-       "children": null,
-       "classes": [],
-       "clientScript": {},
-       "componentVersion": null,
-       "customAttributes": {},
-       "dataKey": null,
-       "draggable": false,
-       "dynamicValues": [],
-       "element": null,
-       "elementBeforeConversion": null,
-       "extendedFromComponent": null,
-       "innerHTML": "Products",
-       "innerText": null,
-       "isChildOfComponent": "ravi-page-banner",
-       "isRepeaterBlock": false,
-       "mobileStyles": {},
-       "originalElement": null,
-       "props": {},
-       "referenceBlockId": "rb-title",
-       "tabletStyles": {},
-       "visibilityCondition": null
-      },
-      {
-       "attributes": {},
-       "baseStyles": {},
-       "blockId": "954548b7",
-       "blockName": null,
-       "children": null,
-       "classes": [],
-       "clientScript": {},
-       "componentVersion": null,
-       "customAttributes": {},
-       "dataKey": null,
-       "draggable": false,
-       "dynamicValues": [],
-       "element": null,
-       "elementBeforeConversion": null,
-       "extendedFromComponent": null,
-       "innerHTML": "Traditionally ground spices, masalas and more from the heart of Namma Bengaluru.",
-       "innerText": null,
-       "isChildOfComponent": "ravi-page-banner",
-       "isRepeaterBlock": false,
-       "mobileStyles": {},
-       "originalElement": null,
-       "props": {},
-       "referenceBlockId": "rb-subtitle",
-       "tabletStyles": {},
-       "visibilityCondition": null
-      }
-     ],
-     "classes": [],
-     "clientScript": {},
-     "componentVersion": null,
-     "customAttributes": {},
-     "dataKey": null,
-     "draggable": false,
-     "dynamicValues": [],
-     "element": "section",
-     "elementBeforeConversion": null,
-     "extendedFromComponent": "ravi-page-banner",
      "innerHTML": null,
      "innerText": null,
      "isChildOfComponent": null,
@@ -466,7 +330,7 @@
       "paddingBottom": "clamp(64px, 6.2500vw, 120px)",
       "paddingLeft": "clamp(32px, 5.3125vw, 102px)",
       "paddingRight": "clamp(32px, 5.3125vw, 102px)",
-      "paddingTop": "clamp(40px, 4.1667vw, 80px)",
+      "paddingTop": "clamp(130px, 11.4583vw, 220px)",
       "position": "relative",
       "width": "100%"
      },
@@ -572,6 +436,138 @@
        "blockId": "sp030",
        "blockName": "Catalogue container",
        "children": [
+        {
+         "attributes": {},
+         "baseStyles": {
+          "marginBottom": "clamp(28px, 2.5vw, 48px)"
+         },
+         "blockId": "sp-strip",
+         "blockName": "Category strip",
+         "children": [
+          {
+           "attributes": {},
+           "baseStyles": {},
+           "blockId": "sp-strip-track",
+           "blockName": "Category strip groups",
+           "children": [
+            {
+             "attributes": {
+              "href": "#"
+             },
+             "baseStyles": {
+              "borderBottomColor": "var(--c3258a34-cb42-4c8c-80c8-a4920a899980)",
+              "borderBottomStyle": "solid",
+              "borderBottomWidth": "1.5px",
+              "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
+              "fontFamily": "Livvic",
+              "fontSize": "clamp(16px, 1.0417vw, 20px)",
+              "fontWeight": "700",
+              "lineHeight": "1.3",
+              "marginRight": "clamp(20px, 2.8281vw, 54.3px)",
+              "minWidth": "clamp(150px, 11.4583vw, 220px)",
+              "paddingBottom": "clamp(5px, 0.4167vw, 8px)",
+              "textDecoration": "none",
+              "whiteSpace": "nowrap"
+             },
+             "blockId": "sp-strip-link",
+             "blockName": "Category strip link",
+             "children": null,
+             "classes": [
+              "rv-cat-strip-link"
+             ],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": {
+              "comesFrom": "dataScript",
+              "key": "title",
+              "property": "innerHTML",
+              "type": "key"
+             },
+             "draggable": false,
+             "dynamicValues": [
+              {
+               "comesFrom": "dataScript",
+               "key": "url",
+               "property": "href",
+               "type": "attribute"
+              }
+             ],
+             "element": "a",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": "Category",
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {
+              "fontSize": "17px"
+             },
+             "visibilityCondition": null
+            }
+           ],
+           "classes": [
+            "rv-cat-strip-track"
+           ],
+           "clientScript": {},
+           "componentVersion": null,
+           "customAttributes": {},
+           "dataKey": {
+            "comesFrom": "dataScript",
+            "key": "ravi_products.category_strip"
+           },
+           "draggable": false,
+           "dynamicValues": [],
+           "element": "div",
+           "elementBeforeConversion": null,
+           "extendedFromComponent": null,
+           "innerHTML": null,
+           "innerText": null,
+           "isChildOfComponent": null,
+           "isRepeaterBlock": true,
+           "mobileStyles": {},
+           "originalElement": null,
+           "props": {},
+           "referenceBlockId": null,
+           "tabletStyles": {},
+           "visibilityCondition": null
+          }
+         ],
+         "classes": [
+          "rv-cat-strip"
+         ],
+         "clientScript": {
+          "css": "& { overflow: hidden; }\n& .rv-cat-strip-track { display: flex; flex-wrap: wrap; row-gap: 12px; }\n/* running (see the script): one row, as wide as its groups */\n&.is-running .rv-cat-strip-track { flex-wrap: nowrap; width: max-content; }\n& .rv-cat-strip-link { flex: none; transition: border-color 0.2s; }\n& .rv-cat-strip-link:hover, & .rv-cat-strip-link:focus-visible { border-bottom-color: currentColor; }\n",
+          "js": "// The top groups run past in a loop like a ticker, copied as often as the width needs. The row stops\n// under the mouse, and under keyboard focus, which also rewinds it so the focused group is in view.\n// Copies are hidden from screen readers and the tab order, so the first set stays the real list.\n// Without the script, or with reduced motion, the groups sit in a wrapping row.\nconst live = typeof window !== \"undefined\";\nconst track = live ? this.querySelector(\".rv-cat-strip-track\") : null;\nif (track && track.animate && window.ResizeObserver) {\n\tconst calm = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n\tconst speed = 50; // px per second\n\tlet ticker = null;\n\tlet shownWidth = 0;\n\tlet hovering = false;\n\tlet focused = false;\n\tconst reset = () => {\n\t\tif (ticker) ticker.cancel();\n\t\tticker = null;\n\t\ttrack.querySelectorAll(\".rv-cat-strip-copy\").forEach((copy) => copy.remove());\n\t\tthis.classList.remove(\"is-running\");\n\t};\n\tconst start = () => {\n\t\treset();\n\t\tshownWidth = this.clientWidth;\n\t\tif (!shownWidth || calm.matches) return;\n\t\tthis.classList.add(\"is-running\");\n\t\tconst originals = Array.from(track.children);\n\t\tconst setWidth = track.getBoundingClientRect().width;\n\t\tif (!originals.length || !setWidth) return reset();\n\t\tfor (let copies = Math.ceil(shownWidth / setWidth); copies > 0; copies--) {\n\t\t\toriginals.forEach((link) => {\n\t\t\t\tconst copy = link.cloneNode(true);\n\t\t\t\tcopy.classList.add(\"rv-cat-strip-copy\");\n\t\t\t\tcopy.setAttribute(\"aria-hidden\", \"true\");\n\t\t\t\tcopy.setAttribute(\"tabindex\", \"-1\");\n\t\t\t\ttrack.append(copy);\n\t\t\t});\n\t\t}\n\t\tticker = track.animate(\n\t\t\t[{ transform: \"translateX(0)\" }, { transform: `translateX(${-setWidth}px)` }],\n\t\t\t{ duration: (setWidth / speed) * 1000, iterations: Infinity }\n\t\t);\n\t\tif (hovering || focused) ticker.pause();\n\t};\n\tconst resume = () => ticker && !hovering && !focused && ticker.play();\n\t// a new width (or the row first getting one) starts it afresh, once a resize settles\n\tlet settle = 0;\n\tnew ResizeObserver(() => {\n\t\tclearTimeout(settle);\n\t\tsettle = setTimeout(() => this.clientWidth !== shownWidth && start(), 150);\n\t}).observe(this);\n\tcalm.addEventListener(\"change\", start);\n\tthis.addEventListener(\"pointerenter\", (event) => {\n\t\tif (event.pointerType !== \"mouse\") return;\n\t\thovering = true;\n\t\tif (ticker) ticker.pause();\n\t});\n\tthis.addEventListener(\"pointerleave\", () => {\n\t\thovering = false;\n\t\tresume();\n\t});\n\tthis.addEventListener(\"focusin\", (event) => {\n\t\tif (!ticker || !event.target.matches(\":focus-visible\")) return;\n\t\tfocused = true;\n\t\tticker.pause();\n\t\tticker.currentTime = 0;\n\t});\n\tthis.addEventListener(\"focusout\", (event) => {\n\t\tif (!focused || this.contains(event.relatedTarget)) return;\n\t\tfocused = false;\n\t\tthis.scrollLeft = 0;\n\t\tresume();\n\t});\n}\n"
+         },
+         "componentVersion": null,
+         "customAttributes": {
+          "aria-label": "Product categories"
+         },
+         "dataKey": null,
+         "draggable": false,
+         "dynamicValues": [],
+         "element": "nav",
+         "elementBeforeConversion": null,
+         "extendedFromComponent": null,
+         "innerHTML": null,
+         "innerText": null,
+         "isChildOfComponent": null,
+         "isRepeaterBlock": false,
+         "mobileStyles": {},
+         "originalElement": null,
+         "props": {},
+         "referenceBlockId": null,
+         "tabletStyles": {},
+         "visibilityCondition": {
+          "comesFrom": "dataScript",
+          "key": "ravi_products.has_category_strip"
+         }
+        },
         {
          "attributes": {},
          "baseStyles": {
@@ -1599,7 +1595,7 @@
                ],
                "classes": [],
                "clientScript": {},
-               "componentVersion": "jt1e0adoqq",
+               "componentVersion": null,
                "customAttributes": {},
                "dataKey": null,
                "draggable": false,
@@ -1799,7 +1795,14 @@
          "customAttributes": {},
          "dataKey": null,
          "draggable": false,
-         "dynamicValues": [],
+         "dynamicValues": [
+          {
+           "comesFrom": "dataScript",
+           "key": "anchor",
+           "property": "id",
+           "type": "attribute"
+          }
+         ],
          "element": "div",
          "elementBeforeConversion": null,
          "extendedFromComponent": null,
@@ -1864,12 +1867,15 @@
      "isRepeaterBlock": false,
      "mobileStyles": {
       "paddingLeft": "16px",
-      "paddingRight": "16px"
+      "paddingRight": "16px",
+      "paddingTop": "96px"
      },
      "originalElement": null,
      "props": {},
      "referenceBlockId": null,
-     "tabletStyles": {},
+     "tabletStyles": {
+      "paddingTop": "110px"
+     },
      "visibilityCondition": null
     },
     {
@@ -2457,7 +2463,7 @@
      ],
      "classes": [],
      "clientScript": {},
-     "componentVersion": "lo9ccfnbjf",
+     "componentVersion": null,
      "customAttributes": {},
      "dataKey": null,
      "draggable": false,
@@ -2522,7 +2528,7 @@
  "is_standard": 1,
  "is_template": 0,
  "meta_description": "Shop Ravi Products online: pure ground spices, blended masalas, pickles and pastes, whole spices, rice and more.",
- "modified": "2026-12-01 22:18:08.903835",
+ "modified": "2026-12-07 16:16:57.182919",
  "modified_by": "Administrator",
  "name": "page-c89a89a7",
  "owner": "Administrator",
