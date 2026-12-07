@@ -25,6 +25,6 @@ website_redirects = [
 # website data for the Ravi Builder pages, read in bindings as `ravi_products.<key>`
 builder_page_data = ["ravi_products.website.builder_data.get_page_data"]
 
-# `/` is the ERPNext login on the domains in site config `ravi_products_erp_domains`, and the
-# website home page on every other domain (see website/domain_routing.py)
-before_request = ["ravi_products.website.domain_routing.route_home_by_domain"]
+# on the domains in site config `ravi_products_erp_domains`, `/` is the ERPNext login and website
+# pages redirect to `ravi_products_website_domain` (see website/domain_routing.py)
+before_request = ["ravi_products.website.domain_routing.route_by_domain"]

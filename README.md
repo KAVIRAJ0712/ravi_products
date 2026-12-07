@@ -5,7 +5,7 @@ Frappe app **ravi_products** (module *Ravi Products*): the product catalogue web
 - The website pages are Builder pages (editable in `/builder`), stored as standard pages in this app under `ravi_products/builder_files/`.
 - Products are ERPNext **Items**: every Item with *Show on Website* ticked is listed on the Products page under its **Item Group**, following ERPNext's Item Group tree. Each product's **Buy on Amazon** button sends shoppers to its Amazon India page. There is no cart, checkout, payment or customer account on the website.
 - The website has no link into ERPNext. Staff open the ERP's own address (`/desk`, or `/login` first), where ERPNext's own login and role permissions apply.
-- One site can answer on two domains: `/` is the ERPNext login on the ERP domain and the website's home page on the other (see [Two domains, one site](#two-domains-one-site)).
+- One site can answer on two domains: on the ERP domain `/` is the ERPNext login and website pages redirect to the website's domain (see [Two domains, one site](#two-domains-one-site)).
 
 Requires `frappe` v16, `erpnext` and `builder` (v1.35 or newer).
 
@@ -55,10 +55,11 @@ The login page shows the Ravi name and logo (Website Settings → App Name / App
 
 ## Two domains, one site
 
-Every domain of a Frappe site shares its Website Settings and Builder Settings, so Builder's home page would be `/` on all of them. List the ERP domain(s) in site config and only their root URL changes:
+Every domain of a Frappe site shares its Website Settings and Builder Settings, so Builder's pages, home page included, would show on all of them. Name the ERP domain(s) and the website's domain in site config:
 
 ```json
-"ravi_products_erp_domains": ["v16.raviproducts.in"]
+"ravi_products_erp_domains": ["v16.raviproducts.in"],
+"ravi_products_website_domain": "raviproducts.m.frappe.cloud"
 ```
 
 | | ERP domain (`v16.raviproducts.in`) | Any other domain (`raviproducts.m.frappe.cloud`) |
@@ -66,10 +67,13 @@ Every domain of a Frappe site shares its Website Settings and Builder Settings, 
 | `/`, `/index` – not signed in | ERPNext login page | Website home page |
 | `/`, `/index` – signed-in staff | sent on to `/desk` | Website home page |
 | `/`, `/index` – signed-in customer account | Website home page | Website home page |
-| `/login`, `/desk`, `/logout`, `/api/*`, `/assets/*`, website pages | unchanged | unchanged |
+| Website pages (`/shop`, `/about`, `/blog/…`: any route Builder serves) | permanent redirect (301) to the same path and query on the website domain | Website page |
+| `/login`, `/desk`, `/logout`, `/builder`, `/printview`, `/api/*`, `/assets/*`, `/files/*`, any other path | unchanged | unchanged |
 
 - The hook (`website/domain_routing.py`, `before_request`) sets Frappe's per-request home page; it never touches the home page Frappe caches per user, which is shared by all domains.
-- Only an exact match on a listed domain changes anything, so an unknown or forged `Host` header gets the website, as without this app. With the config key missing, both domains show the website.
+- A path is a website page when Builder's own page renderer serves it, so a page added in the Builder editor is covered without a code change. Only GET and HEAD requests are redirected.
+- Only an exact match on a listed domain changes anything, so an unknown or forged `Host` header gets the website, as without this app. With `ravi_products_erp_domains` missing, both domains show the whole website. With `ravi_products_website_domain` missing (or naming the ERP domain itself), only `/` changes and website pages stay on the ERP domain.
+- Browsers remember a permanent redirect: if the website later moves to another domain, change `ravi_products_website_domain` and keep the old website domain serving the website.
 - Sessions are per domain (Frappe's `sid` cookie has no `Domain`): signing in on one domain does not sign you in on the other.
 - `/login` stays Frappe's standard login on every domain; the website never links to it.
 
@@ -85,7 +89,7 @@ ravi_products/
 ├── shop/                 catalogue logic (catalog, categories: the Item Group tree, settings, utils)
 ├── api/                  whitelisted endpoints used by the page scripts (/api/method/ravi_products.api.*)
 ├── website/builder_data.py   Builder `builder_page_data` hook: page data read in bindings as `ravi_products.<key>`
-├── website/domain_routing.py `before_request` hook: `/` is the ERPNext login on the ERP domain
+├── website/domain_routing.py `before_request` hook: on the ERP domain, `/` is the login and website pages redirect
 ├── builder_files/        exported Builder pages, components, client scripts and colour tokens
 ├── public/images/        design assets extracted from the original Illustrator file
 ├── setup/custom_fields.py    website fields on Item, and the website order on Item Group
@@ -108,15 +112,16 @@ Requires `erpnext` and `builder` on the bench (`required_apps`). Installing the 
 1. Take a backup of the site.
 2. Bench → Apps → **Add App**: Builder (from the marketplace; its `master` branch supports Frappe 15 to 17), then this app's GitHub repository and branch.
 3. Deploy the bench, updating only the apps just added.
-4. Site → Config: add `ravi_products_erp_domains` (see [Two domains, one site](#two-domains-one-site)).
+4. Site → Config: add `ravi_products_erp_domains` and `ravi_products_website_domain` (see [Two domains, one site](#two-domains-one-site)).
 5. Site → Apps → **Install App**: Builder, then Ravi Products.
-6. Check that `/` on the ERP domain still shows the login page, then work through the steps below.
+6. Check that `/` on the ERP domain still shows the login page and `/shop` there opens the website domain, then work through the steps below.
 
 **Self-hosted bench**
 
 ```bash
 bench get-app <this repository's URL> --branch <branch>
 bench --site <site> set-config ravi_products_erp_domains '["erp.example.com"]' --parse
+bench --site <site> set-config ravi_products_website_domain www.example.com
 bench --site <site> install-app ravi_products    # installs builder first if the bench has it
 ```
 
