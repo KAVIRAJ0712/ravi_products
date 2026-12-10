@@ -5,21 +5,22 @@ app_description = "Ravi Products website: product catalogue with Buy on Amazon l
 app_email = "vintrosys@gmail.com"
 app_license = "mit"
 
-# the website is built on ERPNext Items and Frappe Builder pages
+# The website is built on Frappe Builder pages. It runs beside ERPNext but reads none of it: its
+# products are Website Products, independent of Items, Item Groups and stock.
 required_apps = ["erpnext", "builder"]
 
-# website fields on Item and Item Group, and the login page's name and logo
+# install: the login page's name and logo, the contact details and the product segments;
+# every migrate: the login page's name and logo
 after_install = "ravi_products.install.after_install"
 after_migrate = "ravi_products.install.after_migrate"
 
-# website URL slug and the Buy on Amazon link check
-doc_events = {"Item": {"validate": "ravi_products.shop.catalog.validate_item"}}
-
 # The shop pages were removed when the site became a catalogue; links to them in old emails and
-# bookmarks land on the nearest page that still exists.
+# bookmarks land on the nearest page that still exists. Product pages moved from /shop/<slug> to
+# /product/<slug>.
 website_redirects = [
 	{"source": r"/(cart|checkout|wishlist)/?", "target": "/shop"},
 	{"source": r"/account(/.*)?", "target": "/"},
+	{"source": r"/shop/([a-z0-9-]+)/?", "target": r"/product/\1"},
 ]
 
 # website data for the Ravi Builder pages, read in bindings as `ravi_products.<key>`

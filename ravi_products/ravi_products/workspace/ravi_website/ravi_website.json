@@ -17,7 +17,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Catalogue",
-   "link_count": 1,
+   "link_count": 2,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -27,7 +27,18 @@
    "is_query_report": 0,
    "label": "Products",
    "link_count": 0,
-   "link_to": "Item",
+   "link_to": "Website Product",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Product Segments",
+   "link_count": 0,
+   "link_to": "Website Product Segment",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -107,7 +118,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-01 12:00:00.000000",
+ "modified": "2026-12-10 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Ravi Products",
  "name": "Ravi Website",
@@ -124,8 +135,8 @@
    "color": "Green",
    "doc_view": "List",
    "label": "Website Products",
-   "link_to": "Item",
-   "stats_filter": "[[\"Item\", \"ravi_show_on_website\", \"=\", 1]]",
+   "link_to": "Website Product",
+   "stats_filter": "[[\"Website Product\", \"show_on_website\", \"=\", 1]]",
    "type": "DocType"
   },
   {
@@ -187,7 +198,7 @@
    "indent": 0,
    "keep_closed": 0,
    "label": "Products",
-   "link_to": "Item",
+   "link_to": "Website Product",
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,

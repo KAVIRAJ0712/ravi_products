@@ -1,43 +1,60 @@
+"""Website products: the Website Product DocType and its varieties (package sizes), each variety with
+its own image and Amazon link, and the segments (categories) the Products page lists them under.
+Nothing here reads ERPNext Items, Item Groups or stock.
+
+Only products with Show on Website ticked, and only their enabled varieties, ever leave this module."""
+
+import html
+import json
 import re
 from collections import defaultdict
 from urllib.parse import urlsplit
 
 import frappe
 from frappe import _
-from frappe.utils import cint, cstr
+from frappe.utils import cint, cstr, strip_html_tags
 
-from ravi_products.shop.utils import slugify, unique_slug
+from ravi_products.shop.utils import first_free, slugify
 
 PLACEHOLDER_IMAGE = "/assets/ravi_products/images/product-placeholder.svg"
-# Listing fields. The Text Editor description can be long and is only read on the product page.
-ITEM_FIELDS = [
+PRODUCT = "Website Product"
+VARIETY = "Website Product Variety"
+SEGMENT = "Website Product Segment"
+PUBLIC = {"show_on_website": 1}
+# Listing fields. The description is read for a card's summary when the short description is empty.
+PRODUCT_FIELDS = [
 	"name",
-	"item_name",
-	"item_group",
-	"image",
-	"has_variants",
-	"variant_of",
+	"product_name",
+	"route",
+	"main_image",
+	"short_description",
+	"product_description",
+	"featured",
+	"best_seller",
+	"new_arrival",
+	"display_order",
 	"creation",
-	"ravi_route",
-	"ravi_pack_size",
-	"ravi_short_description",
-	"ravi_ingredients",
-	"ravi_featured",
-	"ravi_best_seller",
-	"ravi_new_arrival",
-	"ravi_display_order",
-	"ravi_amazon_url",
+	"segment",
 ]
-FLAGS = {"featured": "ravi_featured", "best-sellers": "ravi_best_seller", "new": "ravi_new_arrival"}
+VARIETY_FIELDS = ["name", "parent", "package_size", "images", "amazon_url", "display_order", "idx"]
+# The Highlights ticks, by the value the website's links and the API use: (field, heading).
+HIGHLIGHTS = {
+	"featured": ("featured", "Featured Products"),
+	"best-sellers": ("best_seller", "Best Sellers"),
+	"new": ("new_arrival", "New Products"),
+}
 UNSET_ORDER = 10**6
-MAX_VARIANTS = 100
 SORT_KEYS = {
-	"featured": lambda item: (cint(item.ravi_display_order) or UNSET_ORDER, cstr(item.item_name).lower()),
-	"name": lambda item: cstr(item.item_name).lower(),
-	"newest": lambda item: item.creation,
+	"featured": lambda product: (display_order(product), cstr(product.product_name).lower()),
+	"name": lambda product: cstr(product.product_name).lower(),
+	"newest": lambda product: product.creation,
 }
 DESCENDING_SORTS = ("newest",)
 PAGE_LENGTH = 24
+MAX_PRODUCTS = 1000
+MAX_SEARCH = 80
+ROUTE_PATTERN = re.compile(r"^[a-z0-9-]{1,120}$")
+SUMMARY_LENGTH = 140
 # Amazon India product pages, and the short links the Amazon app shares
 AMAZON_HOSTS = frozenset({"amazon.in", "www.amazon.in", "amzn.in"})
 # the product code (ASIN) in /dp/<ASIN>, /gp/product/<ASIN> and the mobile /gp/aw/d/<ASIN>
@@ -68,243 +85,283 @@ def amazon_url(value) -> str:
 	return parts._replace(scheme="https").geturl()
 
 
-class Catalog:
-	"""Website products (Items with Show on Website ticked) with their sizes and Amazon links.
+def display_order(row) -> int:
+	"""Where a row's Display Order puts it: numbered rows first, lowest first, then unnumbered ones."""
+	return cint(row.display_order) or UNSET_ORDER
 
-	An instance lives for one request: variants and size labels are loaded for many items at once
-	(see `prefetch`) and reused, so a listing costs a fixed number of queries rather than several
-	per product.
+
+def parse_highlights(values) -> tuple[str, ...]:
+	"""The Highlights keys among `values`, each of which may hold several comma-separated, in
+	HIGHLIGHTS order. Anything else is dropped."""
+	picked = {key.strip() for value in values for key in cstr(value).split(",")}
+	return tuple(key for key in HIGHLIGHTS if key in picked)
+
+
+def joined(conditions: list, operator: str) -> list:
+	"""Filter conditions in Frappe's nested form: [a, operator, b, ...]."""
+	return [item for condition in conditions for item in (operator, condition)][1:]
+
+
+def plain_text(value) -> str:
+	"""A field's text without tags or entities. Frappe saves a text field that holds a tag as
+	sanitised HTML (so "&" becomes "&amp;"); pages escape this text once more when they show it."""
+	return " ".join(html.unescape(strip_html_tags(cstr(value))).split())
+
+
+def summary(text_editor_html) -> str:
+	"""The start of a Text Editor's content as plain text, cut at a word."""
+	text = plain_text(text_editor_html)
+	if len(text) <= SUMMARY_LENGTH:
+		return text
+	return text[:SUMMARY_LENGTH].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+
+
+class Catalog:
+	"""Website products shown on the website, with their enabled varieties.
+
+	An instance lives for one request. Cards need no varieties (`brief`); where varieties are shown
+	they are loaded for many products at once (see `prefetch`) and reused, so a listing costs at most
+	two queries whatever the number of products.
 	"""
 
 	def __init__(self):
-		self._variants: dict[str, list] = {}
-		self._labels: dict[str, str] = {}
-		self._sizes: dict[str, list[dict]] = {}
+		self._varieties: dict[str, list] = {}
+		self._segments: list | None = None
 
 	# listing
 
-	def find(self, search: str | None = None, flag: str | None = None) -> list:
-		filters = {"disabled": 0, "ravi_show_on_website": 1, "variant_of": ("is", "not set")}
-		if flag in FLAGS:
-			filters[FLAGS[flag]] = 1
+	def find(self, search: str | None = None, flag=None, segment: str | None = None) -> list:
+		"""`flag` is a key of HIGHLIGHTS, or several of them: a product with any of those ticks is
+		listed."""
+		ticks = [
+			[HIGHLIGHTS[key][0], "=", 1]
+			for key in parse_highlights([flag] if isinstance(flag, str) else flag or ())
+		]
+		conditions = [["show_on_website", "=", 1]]
+		if ticks:
+			conditions.append(ticks[0] if len(ticks) == 1 else joined(ticks, "or"))
+		if segment:
+			conditions.append(["segment", "=", segment])
 		words = (search or "").lower().split()
 		or_filters = None
 		if words:
 			# the database narrows on the longest word, then every word must match
 			pattern = f"%{max(words, key=len)}%"
 			or_filters = {
-				"item_name": ("like", pattern),
-				"name": ("like", pattern),
-				"ravi_short_description": ("like", pattern),
-				"item_group": ("like", pattern),
+				"product_name": ("like", pattern),
+				"short_description": ("like", pattern),
+				"product_description": ("like", pattern),
 			}
-		items = frappe.get_all("Item", filters=filters, or_filters=or_filters, fields=ITEM_FIELDS, limit=1000)
+		products = frappe.get_all(
+			PRODUCT,
+			filters=joined(conditions, "and"),
+			or_filters=or_filters,
+			fields=PRODUCT_FIELDS,
+			limit=MAX_PRODUCTS,
+		)
 		if not words:
-			return items
-		return [item for item in items if all(word in self.search_text(item) for word in words)]
+			return products
+		return [product for product in products if all(word in search_text(product) for word in words)]
 
-	@staticmethod
-	def search_text(item) -> str:
-		return " ".join(
-			cstr(value) for value in (item.item_name, item.name, item.ravi_short_description, item.item_group)
-		).lower()
-
-	def list_products(self, search=None, flag=None, sort="featured", page=1, page_length=PAGE_LENGTH) -> dict:
-		items = self.find(search, flag)
+	def ordered(self, search=None, flag=None, sort="featured", segment=None) -> list:
+		products = self.find(search, flag, segment)
 		if sort not in SORT_KEYS:
 			sort = "featured"
+		products.sort(key=SORT_KEYS[sort], reverse=sort in DESCENDING_SORTS)
+		return products
+
+	def list_products(
+		self, search=None, flag=None, sort="featured", page=1, page_length=PAGE_LENGTH, segment=None
+	) -> dict:
+		products = self.ordered(search, flag, sort, segment)
 		page_length = min(max(cint(page_length) or PAGE_LENGTH, 1), 100)
-		pages = max((len(items) + page_length - 1) // page_length, 1)
+		pages = max((len(products) + page_length - 1) // page_length, 1)
 		page = min(max(cint(page) or 1, 1), pages)
 		start, end = (page - 1) * page_length, page * page_length
-		items.sort(key=SORT_KEYS[sort], reverse=sort in DESCENDING_SORTS)
-		products = self.describe_many(items[start:end])
-		return {"products": products, "total": len(items), "page": page, "pages": pages}
-
-	def by_group(self, search=None, flag=None, sort="featured") -> dict[str, list[dict]]:
-		"""The listing for the Products page, keyed by each product's Item Group. The page orders and
-		titles the groups from the category tree."""
-		items = self.find(search, flag)
-		if sort not in SORT_KEYS:
-			sort = "featured"
-		items.sort(key=SORT_KEYS[sort], reverse=sort in DESCENDING_SORTS)
-		self.prefetch(items)
-		grouped = defaultdict(list)
-		for item in items:
-			grouped[item.item_group].append(self.describe(item))
-		return dict(grouped)
-
-	def describe_many(self, items) -> list[dict]:
-		self.prefetch(items)
-		return [self.describe(item) for item in items]
-
-	def describe(self, item) -> dict:
-		options = self.sizes(item)
-		first = options[0] if options else {}
 		return {
-			"item_code": item.name,
-			"item_name": item.item_name,
-			"route": item.ravi_route,
-			"url": f"/shop/{item.ravi_route}",
-			"image": item.image or PLACEHOLDER_IMAGE,
-			"pack_size": first.get("label") if item.has_variants else (item.ravi_pack_size or ""),
-			"short_description": item.ravi_short_description or "",
-			"ingredients": item.ravi_ingredients or "",
-			"is_featured": cint(item.ravi_featured),
-			"is_best_seller": cint(item.ravi_best_seller),
-			"is_new": cint(item.ravi_new_arrival),
-			"has_sizes": len(options) > 1,
-			"amazon_url": first.get("amazon_url") or amazon_url(item.ravi_amazon_url),
-			"display_order": cint(item.ravi_display_order),
-			"creation": str(item.creation),
+			"products": self.describe_many(products[start:end]),
+			"total": len(products),
+			"page": page,
+			"pages": pages,
 		}
 
-	# sizes
+	def grouped(self, search=None, flag=None, segment=None) -> list[tuple]:
+		"""The listing by category, each (segment, products): the segments in the Categories list's
+		order, then the products in none of them under None. Each group follows the Display Order."""
+		listed = {row.name: row for row in self.segments()}
+		groups = {name: [] for name in listed}
+		rest = []
+		for product in self.ordered(search, flag, "featured", segment):
+			groups.get(product.segment, rest).append(self.brief(product))
+		result = [(listed[name], cards) for name, cards in groups.items() if cards]
+		if rest:
+			result.append((None, rest))
+		return result
 
-	def prefetch(self, items) -> None:
-		"""Load variants and their size labels for many items in a few queries."""
-		self.load_variants([item.name for item in items if item.has_variants])
-		variants = [variant for item in items if item.has_variants for variant in self._variants[item.name]]
-		self.load_labels([variant.name for variant in variants if not variant.ravi_pack_size])
-
-	def sizes(self, item) -> list[dict]:
-		"""Pack sizes are variants; a product without variants is its own single size. A size
-		without its own Amazon link uses the product's."""
-		if item.name not in self._sizes:
-			if item.has_variants:
-				self.prefetch([item])
-				fallback = amazon_url(item.ravi_amazon_url)
-				self._sizes[item.name] = [
-					self.size(variant, fallback) for variant in self._variants[item.name]
-				]
-			else:
-				self._sizes[item.name] = [self.size(item)]
-		return self._sizes[item.name]
-
-	def size(self, item, fallback_url: str = "") -> dict:
+	def brief(self, product) -> dict:
+		"""What a product card shows."""
 		return {
-			"item_code": item.name,
-			"label": item.ravi_pack_size or self.attribute_label(item) or item.item_name,
-			"image": item.image or "",
-			"amazon_url": amazon_url(item.ravi_amazon_url) or fallback_url,
+			"name": product.name,
+			"product_name": plain_text(product.product_name),
+			"route": product.route,
+			"url": f"/product/{product.route}",
+			"image": product.main_image or PLACEHOLDER_IMAGE,
+			"short_description": plain_text(product.short_description)
+			or summary(product.product_description),
+			"is_new": cint(product.new_arrival),
 		}
 
-	def load_variants(self, templates: list[str]) -> None:
-		missing = [name for name in templates if name not in self._variants]
-		if not missing:
-			return
-		by_template = defaultdict(list)
-		for variant in frappe.get_all(
-			"Item", filters={"variant_of": ("in", missing), "disabled": 0}, fields=ITEM_FIELDS
-		):
-			by_template[variant.variant_of].append(variant)
-		for name in missing:
-			variants = by_template[name]
-			variants.sort(
-				key=lambda variant: (cint(variant.ravi_display_order) or UNSET_ORDER, variant.item_name)
+	def describe_many(self, products) -> list[dict]:
+		self.prefetch(products)
+		return [self.describe(product) for product in products]
+
+	def describe(self, product) -> dict:
+		"""A product's card with its enabled varieties and Highlights."""
+		varieties = self.varieties(product)
+		return {
+			**self.brief(product),
+			"pack_size": " · ".join(variety["package_size"] for variety in varieties),
+			"varieties": varieties,
+			"is_featured": cint(product.featured),
+			"is_best_seller": cint(product.best_seller),
+			"display_order": cint(product.display_order),
+			"creation": str(product.creation),
+		}
+
+	# segments
+
+	def segments(self) -> list[frappe._dict]:
+		"""The Products page's categories: the enabled segments that hold a product shown on the website,
+		in Display Order, each with the slug its link uses (made from its name). Two queries, however many
+		segments and products there are.
+
+		Slugs are given over every enabled segment, so a segment keeps its link while others gain or lose
+		products."""
+		if self._segments is None:
+			used = set(
+				frappe.get_all(
+					PRODUCT, filters={**PUBLIC, "segment": ("is", "set")}, pluck="segment", distinct=True
+				)
 			)
-			self._variants[name] = variants[:MAX_VARIANTS]
+			rows = frappe.get_all(
+				SEGMENT, filters={"enabled": 1}, fields=["name", "segment_name", "display_order"]
+			)
+			rows.sort(key=lambda row: (display_order(row), cstr(row.segment_name).lower()))
+			slugs = set()
+			self._segments = []
+			for row in rows:
+				slug = first_free(slugify(row.segment_name) or "segment", slugs.__contains__)
+				slugs.add(slug)
+				if row.name in used:
+					self._segments.append(
+						frappe._dict(name=row.name, title=plain_text(row.segment_name), slug=slug)
+					)
+		return self._segments
 
-	def attribute_label(self, item) -> str:
-		if not item.variant_of:
-			return ""
-		self.load_labels([item.name])
-		return self._labels[item.name]
+	def segment(self, slug) -> frappe._dict | None:
+		"""A category of the Products page by its slug; None for any other value."""
+		slug = cstr(slug).strip().lower()
+		return next((segment for segment in self.segments() if segment.slug == slug), None) if slug else None
 
-	def load_labels(self, codes: list[str]) -> None:
-		missing = [code for code in codes if code not in self._labels]
+	# varieties
+
+	def prefetch(self, products) -> None:
+		"""Load the enabled varieties of many products in one query."""
+		missing = [product.name for product in products if product.name not in self._varieties]
 		if not missing:
 			return
-		values = defaultdict(list)
+		rows = defaultdict(list)
 		for row in frappe.get_all(
-			"Item Variant Attribute",
-			filters={"parent": ("in", missing), "parenttype": "Item"},
-			fields=["parent", "attribute_value"],
-			order_by="idx",
+			VARIETY,
+			filters={
+				"parent": ("in", missing),
+				"parenttype": PRODUCT,
+				"parentfield": "varieties",
+				"enabled": 1,
+			},
+			fields=VARIETY_FIELDS,
 		):
-			if row.attribute_value:
-				values[row.parent].append(row.attribute_value)
-		for code in missing:
-			self._labels[code] = " / ".join(values[code])
+			rows[row.parent].append(row)
+		for name in missing:
+			self._varieties[name] = sorted(rows[name], key=lambda row: (display_order(row), row.idx))
+
+	def varieties(self, product) -> list[dict]:
+		"""A product's enabled varieties, first the one the page opens with. `key` ties a size button
+		to its images on the page; a variety without images shows the main product image."""
+		self.prefetch([product])
+		main = product.main_image or PLACEHOLDER_IMAGE
+		varieties = []
+		for row in self._varieties[product.name]:
+			images = image_list(row.images) or [main]
+			varieties.append(
+				{
+					"key": row.name,
+					"package_size": plain_text(row.package_size),
+					"image": images[0],
+					"images": images,
+					"amazon_url": amazon_url(row.amazon_url),
+				}
+			)
+		return varieties
 
 	# product page
 
 	def product(self, route: str, related: bool = True) -> dict | None:
-		items = frappe.get_all(
-			"Item",
-			filters={
-				"ravi_route": route,
-				"disabled": 0,
-				"ravi_show_on_website": 1,
-				"variant_of": ("is", "not set"),
-			},
-			fields=[*ITEM_FIELDS, "description"],
-			limit=1,
-		)
-		if not items:
+		"""A product by its URL slug, the one in /product/<slug>, or None."""
+		route = cstr(route).strip().strip("/").lower()
+		if not ROUTE_PATTERN.match(route):
 			return None
-		item = items[0]
-		data = self.describe(item)
-		data.update(
-			{
-				"description": item.description or "",
-				"gallery": self.gallery(item),
-				"sizes": self.sizes(item),
-			}
-		)
+		products = frappe.get_all(PRODUCT, filters={**PUBLIC, "route": route}, fields=PRODUCT_FIELDS, limit=1)
+		if not products:
+			return None
+		product = products[0]
+		data = self.describe(product)
+		data["short_description"] = plain_text(product.short_description)
+		data["description"] = product.product_description or ""
 		if related:
-			data["related"] = self.related(item)
+			data["related"] = self.related(product)
 		return data
 
-	def gallery(self, item) -> list[dict]:
-		rows = frappe.get_all(
-			"Ravi Product Image",
-			filters={"parent": item.name, "parenttype": "Item", "parentfield": "ravi_gallery"},
-			fields=["image", "alt_text"],
-			order_by="idx",
-		)
-		images = [{"image": item.image or PLACEHOLDER_IMAGE, "alt": item.item_name}]
-		images += [{"image": row.image, "alt": row.alt_text or item.item_name} for row in rows if row.image]
-		return images
-
-	def related(self, item, limit: int = 4) -> list[dict]:
-		candidates = [other for other in self.find() if other.name != item.name]
-		candidates.sort(
-			key=lambda other: (
-				other.item_group != item.item_group,
-				cint(other.ravi_display_order) or UNSET_ORDER,
-			)
-		)
-		return self.describe_many(candidates[:limit])
+	def related(self, product, limit: int = 4) -> list[dict]:
+		others = [other for other in self.ordered() if other.name != product.name]
+		return [self.brief(other) for other in others[:limit]]
 
 
-def validate_item(doc, method=None):
-	if doc.get("ravi_route"):
-		slug = slugify(doc.ravi_route)
-		if frappe.db.exists("Item", {"ravi_route": slug, "name": ("!=", doc.name)}):
-			frappe.throw(_("Website URL Slug {0} is already used by another item.").format(slug))
-		doc.ravi_route = slug
-	elif doc.get("ravi_show_on_website") and not doc.get("variant_of"):
-		doc.ravi_route = unique_slug("Item", "ravi_route", doc.item_name or doc.name, doc.name)
-	validate_amazon_url(doc)
+def image_list(value) -> list[str]:
+	"""A variety's images, in order: the file URLs in its Images field (a JSON list)."""
+	if isinstance(value, str):
+		try:
+			value = json.loads(value or "[]")
+		except ValueError:
+			return []
+	if not isinstance(value, list):
+		return []
+	return [url.strip() for url in value if isinstance(url, str) and url.strip()]
 
 
-def validate_amazon_url(doc) -> None:
-	value = cstr(doc.get("ravi_amazon_url")).strip()
+def search_text(product) -> str:
+	"""The text a search matches, as a page shows it: no tags, entities decoded."""
+	return " ".join(
+		plain_text(value)
+		for value in (product.product_name, product.short_description, product.product_description)
+	).lower()
+
+
+def clean_amazon_url(value, label: str) -> str:
+	"""The link to save: "" when empty, else the Amazon India link, shortened. Anything else is refused
+	here, and checked again whenever a page is built, so it can never become clickable."""
+	value = cstr(value).strip()
 	if not value:
-		# only clear a link of spaces: turning an unset field into "" logs a change on every Item save
-		if doc.get("ravi_amazon_url"):
-			doc.ravi_amazon_url = ""
-		return
+		return ""
 	url = amazon_url(value)
 	if not url:
 		frappe.throw(
 			_(
-				"Amazon Product URL must be a link to an Amazon India product page (amazon.in or amzn.in), for example https://www.amazon.in/dp/B0XXXXXXXX."
-			),
+				"{0}: Amazon URL must be a link to an Amazon India product page (amazon.in or amzn.in), for example https://www.amazon.in/dp/B0XXXXXXXX."
+			).format(label),
 			title=_("Invalid Amazon link"),
 		)
-	doc.ravi_amazon_url = short_amazon_url(url)
+	return short_amazon_url(url)
 
 
 def short_amazon_url(url: str) -> str:

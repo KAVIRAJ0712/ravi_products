@@ -1,0 +1,68 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 15:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "office_name",
+  "address",
+  "column_break_phones",
+  "phone_numbers",
+  "map_location"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "description": "Such as Corporate Office / Factory.",
+   "fieldname": "office_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Office",
+   "reqd": 1
+  },
+  {
+   "columns": 4,
+   "description": "Shown as typed, one line per line.",
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_phones",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 3,
+   "description": "Separate numbers with / or a comma, such as 080-28600030 / 080-28600037. Each one becomes a tap-to-call link.",
+   "fieldname": "phone_numbers",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Phone Numbers"
+  },
+  {
+   "description": "What Google Maps searches for to place the pin: the business name with its address (as it is listed on Google), or latitude, longitude. Leave empty to show this office without a map or Open in Google Maps link.",
+   "fieldname": "map_location",
+   "fieldtype": "Data",
+   "label": "Map Location",
+   "length": 300
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-09 18:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ravi Products",
+ "name": "Ravi Contact Office",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

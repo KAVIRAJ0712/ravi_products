@@ -49,7 +49,14 @@ button, input, select, textarea { font-family: inherit; }
 .rv-nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.12em; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.25s var(--rv-ease); }
 .rv-nav-link:hover::after, .rv-nav-link.is-active::after { transform: scaleX(1); }
 
-/* product cards */
+/* product cards: the name's link is stretched over the whole card, so a click anywhere on it opens
+   the product; the quick view button sits above that layer */
+.rv-card { isolation: isolate; }
+.rv-card-title { transition: color 0.2s; }
+.rv-card-title::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 16px; }
+.rv-card:hover .rv-card-title { color: var(--rv-orange); }
+.rv-card-title:focus-visible { outline: none; }
+.rv-card-title:focus-visible::after { outline: 3px solid var(--rv-orange); outline-offset: 4px; }
 .rv-card-media img { transition: transform 0.35s var(--rv-ease); }
 .rv-card:hover .rv-card-media img { transform: translateY(-8px); }
 .rv-card-actions { opacity: 0; transform: translate(-50%, 12px); transition: opacity 0.25s, transform 0.25s var(--rv-ease); pointer-events: none; }
@@ -59,11 +66,41 @@ button, input, select, textarea { font-family: inherit; }
 .rv-icon-btn:hover { color: var(--rv-orange); transform: translateY(-2px); }
 .rv-icon-btn svg { width: 100%; height: 100%; display: block; }
 
-/* home page Our Products: one section per category, titled like the old tab bar */
+/* home page Our Products: a row per list, titled like the old tab bar */
 .rv-group-title::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.3em; height: 3px; background: #000; }
 
-/* Products page: the category strip's links land on a group's section below the docked header */
-.rv-product-group[id] { scroll-margin-top: calc(clamp(66px, 6.2135vw, 119.3px) + 16px); }
+/* Products page: a grid of cards, each filling its column */
+.rv-product-grid .rv-card { width: 100%; }
+
+/* Products page sidebar: search, Categories and Filter. Below desktop width Categories and Filter
+   fold under a button; Ravi Product JS adds .has-toggle, so without the script they stay open */
+/* the search button sits inside the box; .rv-btn and .rv-input padding would squeeze it out */
+.rv-shop-side .rv-input { padding-right: 52px; }
+.rv-btn.rv-side-search-btn { padding: 0; border-radius: 9px; }
+.rv-side-link { transition: color 0.2s, border-color 0.2s; }
+.rv-side-link:hover { color: var(--rv-orange); }
+.rv-side-link[aria-current="true"] { color: var(--rv-orange); font-weight: 700; border-left-color: var(--rv-orange); }
+/* the sidebar's tick boxes apply as soon as one changes (Ravi Product JS adds .is-instant), so its
+   Apply button is only for when the script is off */
+.rv-side-filter.is-instant .rv-side-filter-apply { display: none; }
+.rv-side-toggle { display: none; }
+.rv-side-chevron { flex: none; transition: transform 0.2s; }
+.rv-shop-side.is-open .rv-side-chevron { transform: rotate(180deg); }
+@media (max-width: 1023px) {
+	.rv-shop-side.has-toggle .rv-side-toggle { display: flex; }
+	.rv-shop-side.has-toggle:not(.is-open) .rv-side-panel { display: none; }
+}
+
+/* Products page sidebar Filter: its tick boxes */
+.rv-filter-option { transition: background-color 0.2s, color 0.2s; }
+.rv-filter-option:hover { background-color: var(--rv-cream-box); color: var(--rv-ink); }
+.rv-filter-option:has(input:checked) { color: var(--rv-ink); font-weight: 700; }
+/* Builder's reset.css draws tick boxes itself, in its own blue (currentColor) */
+.rv-filter-option input { flex: none; width: 18px; height: 18px; margin: 0; color: var(--rv-orange); border: 1.5px solid #c9b8a6; border-radius: 5px; cursor: pointer; }
+.rv-filter-option input:focus { box-shadow: none; outline: none; }
+.rv-filter-option input:focus-visible { outline: 3px solid var(--rv-orange); outline-offset: 2px; }
+/* each category's name, with a hairline running on to the right edge */
+.rv-shop-group-title::after { content: ""; flex: 1; height: 1px; background: #f1e4d6; }
 
 /* testimonials: the centred card is lifted like the design */
 .rv-testimonial { transition: transform 0.35s var(--rv-ease), box-shadow 0.35s; }
@@ -73,8 +110,14 @@ button, input, select, textarea { font-family: inherit; }
 	.rv-js .rv-testimonial.is-center { transform: scale(1.085); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18); z-index: 1; padding-top: clamp(48px, 4.6vw, 88px); }
 }
 
-/* featured slides */
-.rv-featured-slide { width: 100%; }
+/* featured slides: the product name's link is stretched over the whole slide, so a click anywhere
+   on it opens the product; above the images and the New badge, below the slider's arrows */
+.rv-featured-slide { width: 100%; position: relative; isolation: isolate; }
+.rv-featured-title { transition: color 0.2s; }
+.rv-featured-title::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: 16px; }
+.rv-featured-slide:hover .rv-featured-title { color: var(--rv-orange); }
+.rv-featured-title:focus-visible { outline: none; }
+.rv-featured-title:focus-visible::after { outline: 3px solid var(--rv-orange); outline-offset: -4px; }
 
 /* trending + instagram cards */
 .rv-post-card { transition: transform 0.3s var(--rv-ease), box-shadow 0.3s; }
@@ -108,12 +151,17 @@ button, input, select, textarea { font-family: inherit; }
 .rv-input[aria-invalid="true"] { border-color: #c5392b; }
 textarea.rv-input { min-height: 140px; resize: vertical; }
 .rv-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.rv-hint { font-size: 14px; color: #6b625b; }
 .rv-message { padding: 12px 16px; border-radius: 12px; font-size: 15px; line-height: 1.45; }
 .rv-message.is-error { background: #fdecea; color: #9b2316; }
 .rv-message.is-success { background: #e8f6ea; color: #1d6a2b; }
 .rv-message.is-info { background: var(--rv-cream-box); color: var(--rv-charcoal); }
 .rv-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+/* contact page: the reCAPTCHA box and each office's phone numbers */
+.rv-captcha { min-height: 78px; width: fit-content; max-width: 100%; border-radius: 4px; }
+.rv-captcha[aria-invalid="true"] { outline: 2px solid #c5392b; outline-offset: 3px; }
+.rv-panel .rv-office h3 { margin: 0; font-size: 19px; line-height: 1.3; }
+.rv-office-phones { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 4px; }
+.rv-office-phones > a:not(:last-child)::after { content: "/"; display: inline-block; margin: 0 0.5em; color: var(--rv-grey); font-weight: 400; }
 
 /* panels, empty states, product page and listings */
 .rv-panel { background: #fff; border-radius: 20px; box-shadow: var(--rv-soft-shadow); padding: 28px; }
@@ -121,15 +169,22 @@ textarea.rv-input { min-height: 140px; resize: vertical; }
 .rv-empty { text-align: center; padding: 48px 24px; }
 .rv-empty h2 { font-family: var(--rv-heading); font-variant-caps: small-caps; color: var(--rv-orange); font-size: 40px; margin: 0 0 8px; }
 .rv-empty p { color: #6b625b; margin: 0 0 24px; font-size: 17px; }
-.rv-gallery-thumb { cursor: pointer; border: 2px solid transparent; border-radius: 14px; transition: border-color 0.2s; }
+/* product page: each size's thumbnails, shown while that size is picked */
+.rv-gallery[data-active="0"] { display: none; }
+.rv-gallery-thumb { cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
 .rv-gallery-thumb.is-active, .rv-gallery-thumb:hover { border-color: var(--rv-orange); }
+/* product page: the main image slides between a size's images; arrows and swipes step through them */
+.rv-image-stage { touch-action: pan-y; }
+#rv-product-image { transition: opacity 0.22s var(--rv-ease), transform 0.22s var(--rv-ease); }
+#rv-product-image.is-leaving { opacity: 0; transform: translateX(calc(var(--rv-slide, 0) * -32px)); }
+#rv-product-image.is-entering { opacity: 0; transform: translateX(calc(var(--rv-slide, 0) * 32px)); transition: none; }
+.rv-image-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 1.5px solid var(--rv-orange); background: #fff; color: var(--rv-orange); box-shadow: 0 4px 12px rgba(35, 31, 32, 0.12); }
+.rv-image-arrow.is-prev { left: clamp(10px, 1.25vw, 24px); }
+.rv-image-arrow.is-next { right: clamp(10px, 1.25vw, 24px); }
 .rv-size { border: 1.5px solid #e9d8c5; background: #fff; border-radius: 999px; padding: 8px 18px; font-weight: 700; cursor: pointer; font-size: 15px; color: var(--rv-charcoal); }
 .rv-size.is-active { border-color: var(--rv-orange); background: var(--rv-orange); color: #fff; }
-.rv-pagination a { text-decoration: none; }
-.rv-pagination .is-current { background: var(--rv-orange); color: #fff; }
 .rv-pill { text-decoration: none; transition: background-color 0.2s, color 0.2s; }
 .rv-pill:hover { color: var(--rv-orange); }
-.rv-pill.is-active { background-color: var(--rv-orange) !important; color: #fff !important; }
 .rv-prose { font-size: 18px; line-height: 1.75; color: #2b2622; }
 .rv-prose img { border-radius: 16px; height: auto; }
 .rv-prose h2, .rv-prose h3 { color: var(--rv-charcoal); line-height: 1.3; }
@@ -137,13 +192,12 @@ textarea.rv-input { min-height: 140px; resize: vertical; }
 .rv-spinner { width: 32px; height: 32px; border: 3px solid rgba(240, 103, 36, 0.2); border-top-color: var(--rv-orange); border-radius: 50%; animation: rv-spin 0.8s linear infinite; margin: 32px auto; }
 
 .rv-pill[data-active="1"] { background-color: var(--rv-orange) !important; color: #fff !important; box-shadow: none !important; }
-.rv-page-link[data-current="1"] { background-color: var(--rv-orange) !important; color: #fff !important; box-shadow: none !important; }
 
-/* Buy on Amazon: an active link, or a greyed-out disabled button until the product has a link */
+/* Buy on Amazon: an active link, or a greyed-out disabled Coming Soon on Amazon button until the
+   package size has a link */
 .rv-amazon { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .rv-amazon-btn { min-width: 220px; height: 54px; font-size: 18px; box-sizing: border-box; }
 .rv-amazon-btn svg { width: 1.2em; height: 1.2em; flex-shrink: 0; }
-.rv-amazon-note { margin: 0; font-weight: 700; }
 .rv-modal .rv-amazon { margin: 18px 0 14px; }
 .rv-card-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 

@@ -4,3 +4,6 @@
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+ravi_products.patches.set_contact_details
+ravi_products.patches.add_product_segments
+ravi_products.patches.remove_item_website_fields

@@ -583,7 +583,7 @@
            },
            "dataKey": {
             "comesFrom": "dataScript",
-            "key": "ravi_products.item_name",
+            "key": "ravi_products.product_name",
             "property": "innerHTML",
             "type": "key"
            },
@@ -855,7 +855,7 @@
                  "dynamicValues": [
                   {
                    "comesFrom": "dataScript",
-                   "key": "ravi_products.item_name",
+                   "key": "ravi_products.product_name",
                    "property": "alt",
                    "type": "attribute"
                   }
@@ -945,137 +945,157 @@
               {
                "attributes": {},
                "baseStyles": {
-                "display": "flex",
-                "flexWrap": "wrap",
-                "gap": "12px",
                 "marginTop": "16px"
                },
-               "blockId": "pd007",
-               "blockName": "Thumbnails",
+               "blockId": "pd-galleries",
+               "blockName": "Images of each size",
                "children": [
                 {
-                 "attributes": {
-                  "type": "button"
-                 },
-                 "baseStyles": {
-                  "alignItems": "center",
-                  "backgroundColor": "var(--6d8dc8c5-c26a-4b6c-b921-bb9fb4e156c6)",
-                  "borderRadius": "14px",
-                  "display": "flex",
-                  "height": "clamp(64px, 5.0000vw, 96px)",
-                  "justifyContent": "center",
-                  "paddingBottom": "6px",
-                  "paddingLeft": "6px",
-                  "paddingRight": "6px",
-                  "paddingTop": "6px",
-                  "width": "clamp(64px, 5.0000vw, 96px)"
-                 },
-                 "blockId": "pd002",
-                 "blockName": "Thumbnail",
+                 "attributes": {},
+                 "baseStyles": {},
+                 "blockId": "pd-gallery",
+                 "blockName": "Size images",
                  "children": [
                   {
-                   "attributes": {
-                    "alt": "",
-                    "src": ""
-                   },
+                   "attributes": {},
                    "baseStyles": {
-                    "maxHeight": "100%",
-                    "maxWidth": "100%",
-                    "objectFit": "contain"
+                    "display": "flex",
+                    "flexWrap": "wrap",
+                    "gap": "12px"
                    },
-                   "blockId": "pd001",
-                   "blockName": "Thumbnail image",
-                   "children": null,
-                   "classes": [],
-                   "clientScript": {},
-                   "componentVersion": null,
-                   "customAttributes": {
-                    "decoding": "async",
-                    "loading": "lazy"
-                   },
-                   "dataKey": {
-                    "comesFrom": "dataScript",
-                    "key": "image",
-                    "property": "src",
-                    "type": "attribute"
-                   },
-                   "draggable": false,
-                   "dynamicValues": [
+                   "blockId": "pd-thumbs",
+                   "blockName": "Thumbnails",
+                   "children": [
                     {
-                     "comesFrom": "dataScript",
-                     "key": "alt",
-                     "property": "alt",
-                     "type": "attribute"
+                     "attributes": {
+                      "type": "button"
+                     },
+                     "baseStyles": {
+                      "alignItems": "center",
+                      "backgroundColor": "var(--6d8dc8c5-c26a-4b6c-b921-bb9fb4e156c6)",
+                      "borderRadius": "14px",
+                      "boxSizing": "border-box",
+                      "display": "flex",
+                      "height": "clamp(64px, 5.0000vw, 96px)",
+                      "justifyContent": "center",
+                      "paddingBottom": "6px",
+                      "paddingLeft": "6px",
+                      "paddingRight": "6px",
+                      "paddingTop": "6px",
+                      "width": "clamp(64px, 5.0000vw, 96px)"
+                     },
+                     "blockId": "pd-thumb",
+                     "blockName": "Thumbnail",
+                     "children": [
+                      {
+                       "attributes": {
+                        "alt": "",
+                        "src": ""
+                       },
+                       "baseStyles": {
+                        "maxHeight": "100%",
+                        "maxWidth": "100%",
+                        "objectFit": "contain"
+                       },
+                       "blockId": "pd-thumb-image",
+                       "blockName": "Thumbnail image",
+                       "children": [],
+                       "classes": [],
+                       "customAttributes": {
+                        "decoding": "async",
+                        "loading": "lazy"
+                       },
+                       "dataKey": {
+                        "comesFrom": "dataScript",
+                        "key": "image",
+                        "property": "src",
+                        "type": "attribute"
+                       },
+                       "dynamicValues": [
+                        {
+                         "comesFrom": "dataScript",
+                         "key": "alt",
+                         "property": "alt",
+                         "type": "attribute"
+                        }
+                       ],
+                       "element": "img",
+                       "mobileStyles": {},
+                       "tabletStyles": {}
+                      }
+                     ],
+                     "classes": [
+                      "rv-gallery-thumb"
+                     ],
+                     "customAttributes": {
+                      "data-image": ""
+                     },
+                     "dataKey": {
+                      "comesFrom": "dataScript",
+                      "key": "image",
+                      "property": "data-image",
+                      "type": "attribute"
+                     },
+                     "element": "button",
+                     "mobileStyles": {
+                      "height": "60px",
+                      "width": "60px"
+                     },
+                     "tabletStyles": {}
                     }
                    ],
-                   "element": "img",
-                   "elementBeforeConversion": null,
-                   "extendedFromComponent": null,
-                   "innerHTML": null,
-                   "innerText": null,
-                   "isChildOfComponent": null,
-                   "isRepeaterBlock": false,
-                   "mobileStyles": {},
-                   "originalElement": null,
-                   "props": {},
-                   "referenceBlockId": null,
-                   "tabletStyles": {},
-                   "visibilityCondition": null
+                   "classes": [],
+                   "customAttributes": {},
+                   "dataKey": {
+                    "comesFrom": "dataScript",
+                    "key": "images"
+                   },
+                   "element": "div",
+                   "isRepeaterBlock": true,
+                   "mobileStyles": {
+                    "gap": "10px"
+                   },
+                   "tabletStyles": {}
                   }
                  ],
                  "classes": [
-                  "rv-gallery-thumb"
+                  "rv-gallery"
                  ],
-                 "clientScript": {},
-                 "componentVersion": null,
                  "customAttributes": {
-                  "aria-label": "Show image",
-                  "data-image": ""
+                  "data-active": "0",
+                  "data-variety": ""
                  },
-                 "dataKey": {
-                  "comesFrom": "dataScript",
-                  "key": "image",
-                  "property": "data-image",
-                  "type": "attribute"
-                 },
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": "button",
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": null,
-                 "innerText": null,
-                 "isChildOfComponent": null,
-                 "isRepeaterBlock": false,
+                 "dynamicValues": [
+                  {
+                   "comesFrom": "dataScript",
+                   "key": "variety",
+                   "property": "data-variety",
+                   "type": "attribute"
+                  },
+                  {
+                   "comesFrom": "dataScript",
+                   "key": "active",
+                   "property": "data-active",
+                   "type": "attribute"
+                  }
+                 ],
+                 "element": "div",
                  "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": null,
-                 "tabletStyles": {},
-                 "visibilityCondition": null
+                 "tabletStyles": {}
                 }
                ],
                "classes": [],
-               "clientScript": {},
-               "componentVersion": null,
-               "customAttributes": {},
+               "customAttributes": {
+                "aria-label": "More images of this size",
+                "role": "group"
+               },
                "dataKey": {
                 "comesFrom": "dataScript",
-                "key": "ravi_products.gallery"
+                "key": "ravi_products.galleries"
                },
-               "draggable": false,
-               "dynamicValues": [],
                "element": "div",
-               "elementBeforeConversion": null,
-               "extendedFromComponent": null,
-               "innerHTML": null,
-               "innerText": null,
-               "isChildOfComponent": null,
                "isRepeaterBlock": true,
                "mobileStyles": {},
-               "originalElement": null,
-               "props": {},
-               "referenceBlockId": null,
                "tabletStyles": {},
                "visibilityCondition": {
                 "comesFrom": "dataScript",
@@ -1133,7 +1153,7 @@
                "customAttributes": {},
                "dataKey": {
                 "comesFrom": "dataScript",
-                "key": "ravi_products.item_name",
+                "key": "ravi_products.product_name",
                 "property": "innerHTML",
                 "type": "key"
                },
@@ -1180,7 +1200,7 @@
                  "element": "p",
                  "elementBeforeConversion": null,
                  "extendedFromComponent": null,
-                 "innerHTML": "Available sizes",
+                 "innerHTML": "Select package size",
                  "innerText": null,
                  "isChildOfComponent": null,
                  "isRepeaterBlock": false,
@@ -1215,10 +1235,9 @@
                    "clientScript": {},
                    "componentVersion": null,
                    "customAttributes": {
-                    "data-active": "0",
                     "data-amazon-url": "",
                     "data-image": "",
-                    "data-item": ""
+                    "data-variety": ""
                    },
                    "dataKey": {
                     "comesFrom": "dataScript",
@@ -1230,14 +1249,8 @@
                    "dynamicValues": [
                     {
                      "comesFrom": "dataScript",
-                     "key": "item_code",
-                     "property": "data-item",
-                     "type": "attribute"
-                    },
-                    {
-                     "comesFrom": "dataScript",
-                     "key": "active",
-                     "property": "data-active",
+                     "key": "variety",
+                     "property": "data-variety",
                      "type": "attribute"
                     },
                     {
@@ -1272,7 +1285,7 @@
                  "clientScript": {},
                  "componentVersion": null,
                  "customAttributes": {
-                  "aria-label": "Available sizes",
+                  "aria-label": "Package size",
                   "role": "radiogroup"
                  },
                  "dataKey": {
@@ -1317,7 +1330,7 @@
                "tabletStyles": {},
                "visibilityCondition": {
                 "comesFrom": "dataScript",
-                "key": "ravi_products.show_sizes"
+                "key": "ravi_products.sizes"
                }
               },
               {
@@ -1375,7 +1388,7 @@
                  "tabletStyles": {},
                  "visibilityCondition": {
                   "comesFrom": "dataScript",
-                  "key": "ravi_products.has_amazon_url"
+                  "key": "ravi_products.amazon_url"
                  }
                 },
                 {
@@ -1402,40 +1415,7 @@
                  "element": "button",
                  "elementBeforeConversion": null,
                  "extendedFromComponent": null,
-                 "innerHTML": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 7h12l-1 13H7L6 7z\"/><path d=\"M9 7a3 3 0 0 1 6 0\"/></svg><span>Buy on Amazon</span>",
-                 "innerText": null,
-                 "isChildOfComponent": null,
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": null,
-                 "tabletStyles": {},
-                 "visibilityCondition": {
-                  "comesFrom": "dataScript",
-                  "key": "ravi_products.no_amazon_url"
-                 }
-                },
-                {
-                 "attributes": {},
-                 "baseStyles": {},
-                 "blockId": "pd-amazon-note",
-                 "blockName": null,
-                 "children": null,
-                 "classes": [
-                  "rv-hint",
-                  "rv-amazon-note"
-                 ],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": "p",
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": "Coming soon on Amazon",
+                 "innerHTML": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 7h12l-1 13H7L6 7z\"/><path d=\"M9 7a3 3 0 0 1 6 0\"/></svg><span>Coming Soon on Amazon</span>",
                  "innerText": null,
                  "isChildOfComponent": null,
                  "isRepeaterBlock": false,
@@ -1512,106 +1492,7 @@
                "tabletStyles": {},
                "visibilityCondition": {
                 "comesFrom": "dataScript",
-                "key": "ravi_products.has_short_description"
-               }
-              },
-              {
-               "attributes": {},
-               "baseStyles": {
-                "marginTop": "10px"
-               },
-               "blockId": "pd027",
-               "blockName": "Ingredients",
-               "children": [
-                {
-                 "attributes": {},
-                 "baseStyles": {},
-                 "blockId": "pd025",
-                 "blockName": "Ingredients heading",
-                 "children": null,
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": "h3",
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": "Ingredients / specifications",
-                 "innerText": null,
-                 "isChildOfComponent": null,
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": null,
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                },
-                {
-                 "attributes": {},
-                 "baseStyles": {
-                  "marginBottom": "0px",
-                  "marginTop": "0px"
-                 },
-                 "blockId": "pd026",
-                 "blockName": "Ingredients text",
-                 "children": null,
-                 "classes": [
-                  "rv-prose"
-                 ],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": {
-                  "comesFrom": "dataScript",
-                  "key": "ravi_products.ingredients",
-                  "property": "innerHTML",
-                  "type": "key"
-                 },
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": "p",
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": "",
-                 "innerText": null,
-                 "isChildOfComponent": null,
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": null,
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                }
-               ],
-               "classes": [
-                "rv-panel"
-               ],
-               "clientScript": {},
-               "componentVersion": null,
-               "customAttributes": {},
-               "dataKey": null,
-               "draggable": false,
-               "dynamicValues": [],
-               "element": "div",
-               "elementBeforeConversion": null,
-               "extendedFromComponent": null,
-               "innerHTML": null,
-               "innerText": null,
-               "isChildOfComponent": null,
-               "isRepeaterBlock": false,
-               "mobileStyles": {},
-               "originalElement": null,
-               "props": {},
-               "referenceBlockId": null,
-               "tabletStyles": {},
-               "visibilityCondition": {
-                "comesFrom": "dataScript",
-                "key": "ravi_products.has_ingredients"
+                "key": "ravi_products.short_description"
                }
               },
               {
@@ -1690,7 +1571,7 @@
                    "element": "span",
                    "elementBeforeConversion": null,
                    "extendedFromComponent": null,
-                   "innerHTML": "Traditional recipes",
+                   "innerHTML": "Traditional Recipes",
                    "innerText": null,
                    "isChildOfComponent": null,
                    "isRepeaterBlock": false,
@@ -1788,7 +1669,7 @@
                    "element": "span",
                    "elementBeforeConversion": null,
                    "extendedFromComponent": null,
-                   "innerHTML": "Hygienically processed",
+                   "innerHTML": "Hygienically Processed",
                    "innerText": null,
                    "isChildOfComponent": null,
                    "isRepeaterBlock": false,
@@ -1886,7 +1767,7 @@
                    "element": "span",
                    "elementBeforeConversion": null,
                    "extendedFromComponent": null,
-                   "innerHTML": "Ships in 24/48 hr",
+                   "innerHTML": "Ships in 24/48 Hours",
                    "innerText": null,
                    "isChildOfComponent": null,
                    "isRepeaterBlock": false,
@@ -2343,33 +2224,6 @@
               {
                "attributes": {},
                "baseStyles": {},
-               "blockId": "982991b5",
-               "blockName": null,
-               "children": null,
-               "classes": [],
-               "clientScript": {},
-               "componentVersion": null,
-               "customAttributes": {},
-               "dataKey": null,
-               "draggable": false,
-               "dynamicValues": [],
-               "element": null,
-               "elementBeforeConversion": null,
-               "extendedFromComponent": null,
-               "innerHTML": null,
-               "innerText": null,
-               "isChildOfComponent": "ravi-product-card",
-               "isRepeaterBlock": false,
-               "mobileStyles": {},
-               "originalElement": null,
-               "props": {},
-               "referenceBlockId": "rc-size",
-               "tabletStyles": {},
-               "visibilityCondition": null
-              },
-              {
-               "attributes": {},
-               "baseStyles": {},
                "blockId": "2dbc2d5f",
                "blockName": null,
                "children": null,
@@ -2476,7 +2330,7 @@
          "tabletStyles": {},
          "visibilityCondition": {
           "comesFrom": "dataScript",
-          "key": "ravi_products.has_related"
+          "key": "ravi_products.related"
          }
         }
        ],
@@ -3179,7 +3033,7 @@
  "is_standard": 1,
  "is_template": 0,
  "meta_description": "Ravi Products: traditionally ground spices from Karnataka, since 1966.",
- "modified": "2026-12-07 16:16:57.254490",
+ "modified": "2026-12-10 17:00:00.000000",
  "modified_by": "Administrator",
  "name": "page-dd0fe8f6",
  "owner": "Administrator",
@@ -3190,6 +3044,6 @@
  "project_folder": "ravi_products",
  "published": 1,
  "published_at": "2026-11-25 20:21:28.750200",
- "route": "shop/:product",
+ "route": "product/:product",
  "staging": 0
 }

@@ -140,10 +140,9 @@
 	};
 	Ravi.amazonButton = (value) => {
 		const url = Ravi.amazonUrl(value);
-		const fragment = document.createDocumentFragment();
 		const button = el(url ? "a" : "button", "rv-btn rv-amazon-btn");
 		button.innerHTML = AMAZON_ICON;
-		button.appendChild(el("span", "", "Buy on Amazon"));
+		button.appendChild(el("span", "", url ? "Buy on Amazon" : "Coming Soon on Amazon"));
 		if (url) {
 			button.href = url;
 			button.target = "_blank";
@@ -154,12 +153,11 @@
 			button.disabled = true;
 			button.setAttribute("aria-disabled", "true");
 		}
-		fragment.appendChild(button);
-		if (!url) fragment.appendChild(el("p", "rv-hint rv-amazon-note", "Coming soon on Amazon"));
-		return fragment;
+		return button;
 	};
 
-	Ravi.quickView = async (itemCode) => {
+	/* quick view: a product's image, package sizes and Amazon link in a dialog */
+	Ravi.quickView = async (route) => {
 		const modal = el("div", "rv-modal");
 		modal.setAttribute("role", "dialog");
 		modal.setAttribute("aria-modal", "true");
@@ -179,7 +177,7 @@
 		document.addEventListener("keydown", onKey);
 		modal.addEventListener("click", (event) => event.target === modal && close());
 		try {
-			const product = await Ravi.call("catalog.quick_view", { item_code: itemCode }, { method: "GET" });
+			const product = await Ravi.call("catalog.get_product", { route, related: 0 }, { method: "GET" });
 			panel.textContent = "";
 			const closeButton = el("button", "rv-modal-close", "×");
 			closeButton.setAttribute("aria-label", "Close");
@@ -187,43 +185,43 @@
 			const media = el("div", "rv-modal-media");
 			const image = el("img");
 			image.src = product.image;
-			image.alt = product.item_name;
+			image.alt = product.product_name;
 			media.appendChild(image);
 			const info = el("div", "rv-modal-info");
-			const title = el("h2", "", product.item_name);
+			const title = el("h2", "", product.product_name);
 			title.id = "rv-quick-title";
 			modal.setAttribute("aria-labelledby", title.id);
 			info.appendChild(title);
 			const amazon = el("div", "rv-amazon");
 			const sizes = el("div", "");
 			sizes.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin:12px 0";
-			const select = (size) => {
-				amazon.replaceChildren(Ravi.amazonButton(size.amazon_url));
-				if (size.image) image.src = size.image;
-				sizes.querySelectorAll(".rv-size").forEach((chip) => chip.classList.toggle("is-active", chip.dataset.item === size.item_code));
-			};
-			if (product.sizes.length > 1 || (product.sizes[0] && product.sizes[0].label && product.sizes[0].label !== product.item_name)) {
-				product.sizes.forEach((size) => {
-					const chip = el("button", "rv-size", size.label);
-					chip.type = "button";
-					chip.dataset.item = size.item_code;
-					chip.addEventListener("click", () => select(size));
-					sizes.appendChild(chip);
+			sizes.setAttribute("role", "group");
+			sizes.setAttribute("aria-label", "Package size");
+			const select = (variety, chip) => {
+				amazon.replaceChildren(Ravi.amazonButton(variety.amazon_url));
+				image.src = variety.image || product.image;
+				image.alt = product.product_name + " " + variety.package_size;
+				sizes.querySelectorAll(".rv-size").forEach((other) => {
+					other.classList.toggle("is-active", other === chip);
+					other.setAttribute("aria-pressed", String(other === chip));
 				});
-			}
+			};
+			const chips = product.varieties.map((variety) => {
+				const chip = el("button", "rv-size", variety.package_size);
+				chip.type = "button";
+				chip.addEventListener("click", () => select(variety, chip));
+				sizes.appendChild(chip);
+				return chip;
+			});
 			const details = el("a", "rv-link", "View full details");
 			details.href = product.url;
-			info.append(sizes);
+			if (chips.length) info.append(sizes);
 			if (product.short_description) info.appendChild(el("p", "", product.short_description));
-			if (product.ingredients) {
-				const ingredients = el("p", "rv-hint");
-				ingredients.append(el("strong", "", "Ingredients / specifications: "), document.createTextNode(product.ingredients));
-				info.appendChild(ingredients);
-			}
 			info.append(amazon, details);
 			panel.append(closeButton, media, info);
-			if (product.sizes[0]) select(product.sizes[0]);
-			else amazon.replaceChildren(Ravi.amazonButton(product.amazon_url));
+			// the first enabled variety is the one a product opens with
+			if (chips.length) select(product.varieties[0], chips[0]);
+			else amazon.replaceChildren(Ravi.amazonButton(""));
 			closeButton.focus();
 		} catch (error) {
 			close();
@@ -333,7 +331,7 @@
 		const quick = event.target.closest("[data-ravi-quick-view]");
 		if (quick) {
 			event.preventDefault();
-			Ravi.quickView(quick.dataset.item);
+			Ravi.quickView(quick.dataset.product);
 		}
 	});
 

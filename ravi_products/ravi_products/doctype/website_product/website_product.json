@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-09 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "product_name",
+  "route",
+  "main_image",
+  "column_break_status",
+  "show_on_website",
+  "display_order",
+  "segment",
+  "highlights_section",
+  "featured",
+  "best_seller",
+  "column_break_highlights",
+  "new_arrival",
+  "description_section",
+  "short_description",
+  "product_description",
+  "varieties_section",
+  "varieties"
+ ],
+ "fields": [
+  {
+   "fieldname": "product_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Product Name",
+   "reqd": 1
+  },
+  {
+   "description": "The product's page is /product/&lt;slug&gt;. Set from the product name when empty.",
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "URL Slug",
+   "no_copy": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "main_image",
+   "fieldtype": "Attach Image",
+   "label": "Main Product Image"
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Visitors see the product only while this is ticked. A new product starts unticked, so it stays hidden until it is ready.",
+   "fieldname": "show_on_website",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Show on Website"
+  },
+  {
+   "description": "Lower numbers come first on the website; 0 = after the numbered products, A to Z.",
+   "fieldname": "display_order",
+   "fieldtype": "Int",
+   "label": "Display Order"
+  },
+  {
+   "description": "The category it is listed under on the Products page. Leave empty to list it only under All Categories.",
+   "fieldname": "segment",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Segment",
+   "options": "Website Product Segment",
+   "search_index": 1
+  },
+  {
+   "fieldname": "highlights_section",
+   "fieldtype": "Section Break",
+   "label": "Highlights"
+  },
+  {
+   "default": "0",
+   "description": "Shown in the Featured slider on the home page.",
+   "fieldname": "featured",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Featured Product"
+  },
+  {
+   "default": "0",
+   "description": "Listed in the Best Sellers row on the home page.",
+   "fieldname": "best_seller",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Best Seller"
+  },
+  {
+   "fieldname": "column_break_highlights",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Shows the green New badge on the product's Featured slide.",
+   "fieldname": "new_arrival",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "New Product"
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "description": "Shown on product cards. When empty, the start of the Product Description is used.",
+   "fieldname": "short_description",
+   "fieldtype": "Small Text",
+   "label": "Short Description"
+  },
+  {
+   "fieldname": "product_description",
+   "fieldtype": "Text Editor",
+   "label": "Product Description"
+  },
+  {
+   "description": "A row per package size of this product, each with its own images and Amazon link. Only enabled sizes show on the website, by Display Order; the first is selected when the page opens.",
+   "fieldname": "varieties_section",
+   "fieldtype": "Section Break",
+   "label": "Varieties"
+  },
+  {
+   "fieldname": "varieties",
+   "fieldtype": "Table",
+   "label": "Product Varieties",
+   "options": "Website Product Variety"
+  }
+ ],
+ "image_field": "main_image",
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "make_attachments_public": 1,
+ "modified": "2026-12-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ravi Products",
+ "name": "Website Product",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Website Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "route",
+ "show_title_field_in_link": 1,
+ "sort_field": "display_order",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "product_name",
+ "track_changes": 1
+}

@@ -4,5 +4,5 @@
 from frappe.model.document import Document
 
 
-class RaviProductImage(Document):
+class WebsiteProductVariety(Document):
 	pass

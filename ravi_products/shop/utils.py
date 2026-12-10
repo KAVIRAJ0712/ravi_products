@@ -6,6 +6,8 @@ from frappe.utils import cstr, validate_email_address
 
 SLUG_PATTERN = re.compile(r"[^a-z0-9]+")
 PHONE_PATTERN = re.compile(r"^\+?[0-9][0-9\s\-()]{6,19}$")
+# a 10-digit number up to E.164's longest, 15 digits
+PHONE_DIGITS = range(10, 16)
 
 
 def slugify(text: str) -> str:
@@ -46,8 +48,11 @@ def clean_email(value, label: str = "Email") -> str:
 
 def clean_phone(value, label: str = "Mobile number", required: bool = False) -> str:
 	value = cstr(value).strip()
-	if not value and not required:
+	if not value:
+		if required:
+			frappe.throw(_("{0} is required.").format(label))
 		return ""
-	if not PHONE_PATTERN.match(value):
+	digits = sum(char.isdigit() for char in value)
+	if not PHONE_PATTERN.match(value) or digits not in PHONE_DIGITS:
 		frappe.throw(_("Please enter a valid {0}.").format(label.lower()))
 	return value

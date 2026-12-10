@@ -579,7 +579,7 @@
           "alignItems": "start",
           "display": "grid",
           "gap": "clamp(24px, 2.5000vw, 48px)",
-          "gridTemplateColumns": "minmax(0, 1fr) minmax(0, 0.62fr)"
+          "gridTemplateColumns": "minmax(0, 1fr) minmax(0, 0.7fr)"
          },
          "blockId": "cn046",
          "blockName": "Contact columns",
@@ -886,7 +886,7 @@
                    "element": "label",
                    "elementBeforeConversion": null,
                    "extendedFromComponent": null,
-                   "innerHTML": "Phone (optional)",
+                   "innerHTML": "Phone <span aria-hidden=\"true\" style=\"color:#c5392b\">*</span>",
                    "innerText": null,
                    "isChildOfComponent": null,
                    "isRepeaterBlock": false,
@@ -914,7 +914,10 @@
                    "customAttributes": {
                     "autocomplete": "tel",
                     "id": "rv-ct-phone",
-                    "name": "phone"
+                    "inputmode": "tel",
+                    "maxlength": "21",
+                    "name": "phone",
+                    "required": ""
                    },
                    "dataKey": null,
                    "draggable": false,
@@ -981,7 +984,7 @@
                    "element": "label",
                    "elementBeforeConversion": null,
                    "extendedFromComponent": null,
-                   "innerHTML": "Subject <span aria-hidden=\"true\" style=\"color:#c5392b\">*</span>",
+                   "innerHTML": "Subject (optional)",
                    "innerText": null,
                    "isChildOfComponent": null,
                    "isRepeaterBlock": false,
@@ -1008,8 +1011,7 @@
                    "componentVersion": null,
                    "customAttributes": {
                     "id": "rv-ct-subject",
-                    "name": "subject",
-                    "required": ""
+                    "name": "subject"
                    },
                    "dataKey": null,
                    "draggable": false,
@@ -1172,6 +1174,147 @@
                "referenceBlockId": null,
                "tabletStyles": {},
                "visibilityCondition": null
+              },
+              {
+               "attributes": {},
+               "baseStyles": {},
+               "blockId": "ct-captcha-field",
+               "blockName": "Contact CAPTCHA",
+               "children": [
+                {
+                 "attributes": {},
+                 "baseStyles": {
+                  "color": "var(--f908f13b-af83-4d8c-bd18-5ef2cb152eb5)",
+                  "fontSize": "15px",
+                  "fontWeight": "700",
+                  "margin": "0px"
+                 },
+                 "blockId": "ct-captcha-label",
+                 "blockName": "Contact CAPTCHA label",
+                 "children": [],
+                 "classes": [],
+                 "clientScript": {},
+                 "componentVersion": null,
+                 "customAttributes": {
+                  "id": "rv-ct-captcha-label"
+                 },
+                 "dataKey": null,
+                 "draggable": false,
+                 "dynamicValues": [],
+                 "element": "p",
+                 "elementBeforeConversion": null,
+                 "extendedFromComponent": null,
+                 "innerHTML": "Verification <span aria-hidden=\"true\" style=\"color:#c5392b\">*</span>",
+                 "innerText": null,
+                 "isChildOfComponent": null,
+                 "isRepeaterBlock": false,
+                 "mobileStyles": {},
+                 "originalElement": null,
+                 "props": {},
+                 "referenceBlockId": null,
+                 "tabletStyles": {},
+                 "visibilityCondition": null
+                },
+                {
+                 "attributes": {},
+                 "baseStyles": {},
+                 "blockId": "ct-captcha",
+                 "blockName": "Contact CAPTCHA box",
+                 "children": [],
+                 "classes": [
+                  "rv-captcha"
+                 ],
+                 "clientScript": {},
+                 "componentVersion": null,
+                 "customAttributes": {
+                  "aria-labelledby": "rv-ct-captcha-label",
+                  "data-sitekey": "",
+                  "id": "rv-contact-captcha",
+                  "role": "group"
+                 },
+                 "dataKey": {
+                  "comesFrom": "dataScript",
+                  "key": "ravi_products.captcha_site_key",
+                  "property": "data-sitekey",
+                  "type": "attribute"
+                 },
+                 "draggable": false,
+                 "dynamicValues": [],
+                 "element": "div",
+                 "elementBeforeConversion": null,
+                 "extendedFromComponent": null,
+                 "innerHTML": null,
+                 "innerText": null,
+                 "isChildOfComponent": null,
+                 "isRepeaterBlock": false,
+                 "mobileStyles": {},
+                 "originalElement": null,
+                 "props": {},
+                 "referenceBlockId": null,
+                 "tabletStyles": {},
+                 "visibilityCondition": null
+                }
+               ],
+               "classes": [
+                "rv-field"
+               ],
+               "clientScript": {},
+               "componentVersion": null,
+               "customAttributes": {},
+               "dataKey": null,
+               "draggable": false,
+               "dynamicValues": [],
+               "element": "div",
+               "elementBeforeConversion": null,
+               "extendedFromComponent": null,
+               "innerHTML": null,
+               "innerText": null,
+               "isChildOfComponent": null,
+               "isRepeaterBlock": false,
+               "mobileStyles": {},
+               "originalElement": null,
+               "props": {},
+               "referenceBlockId": null,
+               "tabletStyles": {},
+               "visibilityCondition": {
+                "comesFrom": "dataScript",
+                "key": "ravi_products.captcha_site_key"
+               }
+              },
+              {
+               "attributes": {},
+               "baseStyles": {
+                "margin": "0px"
+               },
+               "blockId": "ct-captcha-off",
+               "blockName": "Contact form unavailable",
+               "children": [],
+               "classes": [
+                "rv-message",
+                "is-info"
+               ],
+               "clientScript": {},
+               "componentVersion": null,
+               "customAttributes": {},
+               "dataKey": null,
+               "draggable": false,
+               "dynamicValues": [],
+               "element": "p",
+               "elementBeforeConversion": null,
+               "extendedFromComponent": null,
+               "innerHTML": "Our contact form is unavailable right now. Please email or call us using the details on this page.",
+               "innerText": null,
+               "isChildOfComponent": null,
+               "isRepeaterBlock": false,
+               "mobileStyles": {},
+               "originalElement": null,
+               "props": {},
+               "referenceBlockId": null,
+               "tabletStyles": {},
+               "visibilityCondition": {
+                "comesFrom": "dataScript",
+                "key": "ravi_products.no_captcha"
+               }
               },
               {
                "attributes": {},
@@ -1439,66 +1582,38 @@
               {
                "attributes": {},
                "baseStyles": {
-                "alignItems": "flex-start",
-                "display": "flex",
-                "gap": "14px"
+                "display": "grid",
+                "gap": "20px"
                },
-               "blockId": "cn031",
-               "blockName": "Email detail",
+               "blockId": "ct-emails",
+               "blockName": "Emails",
                "children": [
                 {
                  "attributes": {},
                  "baseStyles": {
-                  "alignItems": "center",
-                  "backgroundColor": "var(--6d8dc8c5-c26a-4b6c-b921-bb9fb4e156c6)",
-                  "borderRadius": "50%",
-                  "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
+                  "alignItems": "flex-start",
                   "display": "flex",
-                  "flexShrink": "0",
-                  "fontSize": "20px",
-                  "height": "42px",
-                  "justifyContent": "center",
-                  "width": "42px"
+                  "gap": "14px"
                  },
-                 "blockId": "cn027",
-                 "blockName": "Email detail icon",
-                 "children": null,
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": "span",
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": "✉",
-                 "innerText": null,
-                 "isChildOfComponent": null,
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": null,
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                },
-                {
-                 "attributes": {},
-                 "baseStyles": {},
-                 "blockId": "cn030",
-                 "blockName": "Email detail text",
+                 "blockId": "ct-email",
+                 "blockName": "Email",
                  "children": [
                   {
                    "attributes": {},
                    "baseStyles": {
-                    "fontWeight": "700",
-                    "marginBottom": "4px",
-                    "marginTop": "0px"
+                    "alignItems": "center",
+                    "backgroundColor": "var(--6d8dc8c5-c26a-4b6c-b921-bb9fb4e156c6)",
+                    "borderRadius": "50%",
+                    "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
+                    "display": "flex",
+                    "flexShrink": "0",
+                    "fontSize": "20px",
+                    "height": "42px",
+                    "justifyContent": "center",
+                    "width": "42px"
                    },
-                   "blockId": "cn028",
-                   "blockName": "Email detail label",
+                   "blockId": "ct-email-icon",
+                   "blockName": null,
                    "children": null,
                    "classes": [],
                    "clientScript": {},
@@ -1507,10 +1622,10 @@
                    "dataKey": null,
                    "draggable": false,
                    "dynamicValues": [],
-                   "element": "p",
+                   "element": "span",
                    "elementBeforeConversion": null,
                    "extendedFromComponent": null,
-                   "innerHTML": "Email",
+                   "innerHTML": "✉",
                    "innerText": null,
                    "isChildOfComponent": null,
                    "isRepeaterBlock": false,
@@ -1522,38 +1637,732 @@
                    "visibilityCondition": null
                   },
                   {
-                   "attributes": {
-                    "href": "#"
+                   "attributes": {},
+                   "baseStyles": {
+                    "minWidth": "0px"
                    },
-                   "baseStyles": {},
-                   "blockId": "cn029",
-                   "blockName": "Email detail value",
-                   "children": null,
+                   "blockId": "ct-email-text",
+                   "blockName": "Email text",
+                   "children": [
+                    {
+                     "attributes": {},
+                     "baseStyles": {
+                      "fontWeight": "700",
+                      "marginBottom": "4px",
+                      "marginTop": "0px"
+                     },
+                     "blockId": "ct-email-label",
+                     "blockName": "Email label",
+                     "children": [],
+                     "classes": [],
+                     "clientScript": {},
+                     "componentVersion": null,
+                     "customAttributes": {},
+                     "dataKey": {
+                      "comesFrom": "dataScript",
+                      "key": "label",
+                      "property": "innerHTML",
+                      "type": "key"
+                     },
+                     "draggable": false,
+                     "dynamicValues": [],
+                     "element": "p",
+                     "elementBeforeConversion": null,
+                     "extendedFromComponent": null,
+                     "innerHTML": "",
+                     "innerText": null,
+                     "isChildOfComponent": null,
+                     "isRepeaterBlock": false,
+                     "mobileStyles": {},
+                     "originalElement": null,
+                     "props": {},
+                     "referenceBlockId": null,
+                     "tabletStyles": {},
+                     "visibilityCondition": null
+                    },
+                    {
+                     "attributes": {
+                      "href": "#"
+                     },
+                     "baseStyles": {
+                      "overflowWrap": "anywhere"
+                     },
+                     "blockId": "ct-email-link",
+                     "blockName": "Email link",
+                     "children": [],
+                     "classes": [
+                      "rv-link"
+                     ],
+                     "clientScript": {},
+                     "componentVersion": null,
+                     "customAttributes": {},
+                     "dataKey": {
+                      "comesFrom": "dataScript",
+                      "key": "email",
+                      "property": "innerHTML",
+                      "type": "key"
+                     },
+                     "draggable": false,
+                     "dynamicValues": [
+                      {
+                       "comesFrom": "dataScript",
+                       "key": "mailto",
+                       "property": "href",
+                       "type": "attribute"
+                      }
+                     ],
+                     "element": "a",
+                     "elementBeforeConversion": null,
+                     "extendedFromComponent": null,
+                     "innerHTML": "",
+                     "innerText": null,
+                     "isChildOfComponent": null,
+                     "isRepeaterBlock": false,
+                     "mobileStyles": {},
+                     "originalElement": null,
+                     "props": {},
+                     "referenceBlockId": null,
+                     "tabletStyles": {},
+                     "visibilityCondition": null
+                    }
+                   ],
+                   "classes": [],
+                   "clientScript": {},
+                   "componentVersion": null,
+                   "customAttributes": {},
+                   "dataKey": null,
+                   "draggable": false,
+                   "dynamicValues": [],
+                   "element": "div",
+                   "elementBeforeConversion": null,
+                   "extendedFromComponent": null,
+                   "innerHTML": null,
+                   "innerText": null,
+                   "isChildOfComponent": null,
+                   "isRepeaterBlock": false,
+                   "mobileStyles": {},
+                   "originalElement": null,
+                   "props": {},
+                   "referenceBlockId": null,
+                   "tabletStyles": {},
+                   "visibilityCondition": null
+                  }
+                 ],
+                 "classes": [],
+                 "clientScript": {},
+                 "componentVersion": null,
+                 "customAttributes": {},
+                 "dataKey": null,
+                 "draggable": false,
+                 "dynamicValues": [],
+                 "element": "div",
+                 "elementBeforeConversion": null,
+                 "extendedFromComponent": null,
+                 "innerHTML": null,
+                 "innerText": null,
+                 "isChildOfComponent": null,
+                 "isRepeaterBlock": false,
+                 "mobileStyles": {},
+                 "originalElement": null,
+                 "props": {},
+                 "referenceBlockId": null,
+                 "tabletStyles": {},
+                 "visibilityCondition": null
+                }
+               ],
+               "classes": [],
+               "clientScript": {},
+               "componentVersion": null,
+               "customAttributes": {},
+               "dataKey": {
+                "comesFrom": "dataScript",
+                "key": "ravi_products.emails"
+               },
+               "draggable": false,
+               "dynamicValues": [],
+               "element": "div",
+               "elementBeforeConversion": null,
+               "extendedFromComponent": null,
+               "innerHTML": null,
+               "innerText": null,
+               "isChildOfComponent": null,
+               "isRepeaterBlock": true,
+               "mobileStyles": {},
+               "originalElement": null,
+               "props": {},
+               "referenceBlockId": null,
+               "tabletStyles": {},
+               "visibilityCondition": {
+                "comesFrom": "dataScript",
+                "key": "ravi_products.emails"
+               }
+              },
+              {
+               "attributes": {},
+               "baseStyles": {
+                "display": "grid",
+                "gap": "20px"
+               },
+               "blockId": "ct-office-list",
+               "blockName": "Office list",
+               "children": [
+                {
+                 "attributes": {},
+                 "baseStyles": {
+                  "borderTop": "1px solid #e9d8c5",
+                  "display": "flex",
+                  "flexDirection": "column",
+                  "gap": "16px",
+                  "minWidth": "0px",
+                  "paddingTop": "20px"
+                 },
+                 "blockId": "ct-office",
+                 "blockName": "Office",
+                 "children": [
+                  {
+                   "attributes": {},
+                   "baseStyles": {
+                    "color": "var(--f908f13b-af83-4d8c-bd18-5ef2cb152eb5)",
+                    "fontWeight": "700"
+                   },
+                   "blockId": "ct-office-name",
+                   "blockName": "Office name",
+                   "children": [],
+                   "classes": [],
+                   "clientScript": {},
+                   "componentVersion": null,
+                   "customAttributes": {},
+                   "dataKey": {
+                    "comesFrom": "dataScript",
+                    "key": "name",
+                    "property": "innerHTML",
+                    "type": "key"
+                   },
+                   "draggable": false,
+                   "dynamicValues": [],
+                   "element": "h3",
+                   "elementBeforeConversion": null,
+                   "extendedFromComponent": null,
+                   "innerHTML": "",
+                   "innerText": null,
+                   "isChildOfComponent": null,
+                   "isRepeaterBlock": false,
+                   "mobileStyles": {},
+                   "originalElement": null,
+                   "props": {},
+                   "referenceBlockId": null,
+                   "tabletStyles": {},
+                   "visibilityCondition": null
+                  },
+                  {
+                   "attributes": {},
+                   "baseStyles": {
+                    "alignItems": "flex-start",
+                    "display": "flex",
+                    "gap": "14px"
+                   },
+                   "blockId": "ct-office-address",
+                   "blockName": "Office address",
+                   "children": [
+                    {
+                     "attributes": {},
+                     "baseStyles": {
+                      "alignItems": "center",
+                      "backgroundColor": "var(--6d8dc8c5-c26a-4b6c-b921-bb9fb4e156c6)",
+                      "borderRadius": "50%",
+                      "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
+                      "display": "flex",
+                      "flexShrink": "0",
+                      "fontSize": "20px",
+                      "height": "42px",
+                      "justifyContent": "center",
+                      "width": "42px"
+                     },
+                     "blockId": "ct-office-address-icon",
+                     "blockName": null,
+                     "children": null,
+                     "classes": [],
+                     "clientScript": {},
+                     "componentVersion": null,
+                     "customAttributes": {},
+                     "dataKey": null,
+                     "draggable": false,
+                     "dynamicValues": [],
+                     "element": "span",
+                     "elementBeforeConversion": null,
+                     "extendedFromComponent": null,
+                     "innerHTML": "⌂",
+                     "innerText": null,
+                     "isChildOfComponent": null,
+                     "isRepeaterBlock": false,
+                     "mobileStyles": {},
+                     "originalElement": null,
+                     "props": {},
+                     "referenceBlockId": null,
+                     "tabletStyles": {},
+                     "visibilityCondition": null
+                    },
+                    {
+                     "attributes": {},
+                     "baseStyles": {
+                      "minWidth": "0px"
+                     },
+                     "blockId": "ct-office-address-text",
+                     "blockName": "Office address text",
+                     "children": [
+                      {
+                       "attributes": {},
+                       "baseStyles": {
+                        "fontWeight": "700",
+                        "marginBottom": "4px",
+                        "marginTop": "0px"
+                       },
+                       "blockId": "ct-office-address-label",
+                       "blockName": "Office address label",
+                       "children": [],
+                       "classes": [],
+                       "clientScript": {},
+                       "componentVersion": null,
+                       "customAttributes": {},
+                       "dataKey": null,
+                       "draggable": false,
+                       "dynamicValues": [],
+                       "element": "p",
+                       "elementBeforeConversion": null,
+                       "extendedFromComponent": null,
+                       "innerHTML": "Address",
+                       "innerText": null,
+                       "isChildOfComponent": null,
+                       "isRepeaterBlock": false,
+                       "mobileStyles": {},
+                       "originalElement": null,
+                       "props": {},
+                       "referenceBlockId": null,
+                       "tabletStyles": {},
+                       "visibilityCondition": null
+                      },
+                      {
+                       "attributes": {},
+                       "baseStyles": {
+                        "lineHeight": "1.5",
+                        "margin": "0px"
+                       },
+                       "blockId": "ct-office-address-value",
+                       "blockName": "Office address value",
+                       "children": [],
+                       "classes": [],
+                       "clientScript": {},
+                       "componentVersion": null,
+                       "customAttributes": {},
+                       "dataKey": {
+                        "comesFrom": "dataScript",
+                        "key": "address",
+                        "property": "innerHTML",
+                        "type": "key"
+                       },
+                       "draggable": false,
+                       "dynamicValues": [],
+                       "element": "p",
+                       "elementBeforeConversion": null,
+                       "extendedFromComponent": null,
+                       "innerHTML": "",
+                       "innerText": null,
+                       "isChildOfComponent": null,
+                       "isRepeaterBlock": false,
+                       "mobileStyles": {},
+                       "originalElement": null,
+                       "props": {},
+                       "referenceBlockId": null,
+                       "tabletStyles": {},
+                       "visibilityCondition": null
+                      }
+                     ],
+                     "classes": [],
+                     "clientScript": {},
+                     "componentVersion": null,
+                     "customAttributes": {},
+                     "dataKey": null,
+                     "draggable": false,
+                     "dynamicValues": [],
+                     "element": "div",
+                     "elementBeforeConversion": null,
+                     "extendedFromComponent": null,
+                     "innerHTML": null,
+                     "innerText": null,
+                     "isChildOfComponent": null,
+                     "isRepeaterBlock": false,
+                     "mobileStyles": {},
+                     "originalElement": null,
+                     "props": {},
+                     "referenceBlockId": null,
+                     "tabletStyles": {},
+                     "visibilityCondition": null
+                    }
+                   ],
+                   "classes": [],
+                   "clientScript": {},
+                   "componentVersion": null,
+                   "customAttributes": {},
+                   "dataKey": null,
+                   "draggable": false,
+                   "dynamicValues": [],
+                   "element": "div",
+                   "elementBeforeConversion": null,
+                   "extendedFromComponent": null,
+                   "innerHTML": null,
+                   "innerText": null,
+                   "isChildOfComponent": null,
+                   "isRepeaterBlock": false,
+                   "mobileStyles": {},
+                   "originalElement": null,
+                   "props": {},
+                   "referenceBlockId": null,
+                   "tabletStyles": {},
+                   "visibilityCondition": null
+                  },
+                  {
+                   "attributes": {},
+                   "baseStyles": {
+                    "alignItems": "flex-start",
+                    "display": "flex",
+                    "gap": "14px"
+                   },
+                   "blockId": "ct-office-phone",
+                   "blockName": "Office phone",
+                   "children": [
+                    {
+                     "attributes": {},
+                     "baseStyles": {
+                      "alignItems": "center",
+                      "backgroundColor": "var(--6d8dc8c5-c26a-4b6c-b921-bb9fb4e156c6)",
+                      "borderRadius": "50%",
+                      "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
+                      "display": "flex",
+                      "flexShrink": "0",
+                      "fontSize": "20px",
+                      "height": "42px",
+                      "justifyContent": "center",
+                      "width": "42px"
+                     },
+                     "blockId": "ct-office-phone-icon",
+                     "blockName": null,
+                     "children": null,
+                     "classes": [],
+                     "clientScript": {},
+                     "componentVersion": null,
+                     "customAttributes": {},
+                     "dataKey": null,
+                     "draggable": false,
+                     "dynamicValues": [],
+                     "element": "span",
+                     "elementBeforeConversion": null,
+                     "extendedFromComponent": null,
+                     "innerHTML": "☎",
+                     "innerText": null,
+                     "isChildOfComponent": null,
+                     "isRepeaterBlock": false,
+                     "mobileStyles": {},
+                     "originalElement": null,
+                     "props": {},
+                     "referenceBlockId": null,
+                     "tabletStyles": {},
+                     "visibilityCondition": null
+                    },
+                    {
+                     "attributes": {},
+                     "baseStyles": {
+                      "minWidth": "0px"
+                     },
+                     "blockId": "ct-office-phone-text",
+                     "blockName": "Office phone text",
+                     "children": [
+                      {
+                       "attributes": {},
+                       "baseStyles": {
+                        "fontWeight": "700",
+                        "marginBottom": "4px",
+                        "marginTop": "0px"
+                       },
+                       "blockId": "ct-office-phone-label",
+                       "blockName": "Office phone label",
+                       "children": [],
+                       "classes": [],
+                       "clientScript": {},
+                       "componentVersion": null,
+                       "customAttributes": {},
+                       "dataKey": null,
+                       "draggable": false,
+                       "dynamicValues": [],
+                       "element": "p",
+                       "elementBeforeConversion": null,
+                       "extendedFromComponent": null,
+                       "innerHTML": "Phone",
+                       "innerText": null,
+                       "isChildOfComponent": null,
+                       "isRepeaterBlock": false,
+                       "mobileStyles": {},
+                       "originalElement": null,
+                       "props": {},
+                       "referenceBlockId": null,
+                       "tabletStyles": {},
+                       "visibilityCondition": null
+                      },
+                      {
+                       "attributes": {},
+                       "baseStyles": {},
+                       "blockId": "ct-office-phones",
+                       "blockName": "Office phone numbers",
+                       "children": [
+                        {
+                         "attributes": {
+                          "href": "#"
+                         },
+                         "baseStyles": {},
+                         "blockId": "ct-office-phone-link",
+                         "blockName": "Office phone link",
+                         "children": [],
+                         "classes": [
+                          "rv-link"
+                         ],
+                         "clientScript": {},
+                         "componentVersion": null,
+                         "customAttributes": {},
+                         "dataKey": {
+                          "comesFrom": "dataScript",
+                          "key": "number",
+                          "property": "innerHTML",
+                          "type": "key"
+                         },
+                         "draggable": false,
+                         "dynamicValues": [
+                          {
+                           "comesFrom": "dataScript",
+                           "key": "tel",
+                           "property": "href",
+                           "type": "attribute"
+                          }
+                         ],
+                         "element": "a",
+                         "elementBeforeConversion": null,
+                         "extendedFromComponent": null,
+                         "innerHTML": "",
+                         "innerText": null,
+                         "isChildOfComponent": null,
+                         "isRepeaterBlock": false,
+                         "mobileStyles": {},
+                         "originalElement": null,
+                         "props": {},
+                         "referenceBlockId": null,
+                         "tabletStyles": {},
+                         "visibilityCondition": null
+                        }
+                       ],
+                       "classes": [
+                        "rv-office-phones"
+                       ],
+                       "clientScript": {},
+                       "componentVersion": null,
+                       "customAttributes": {},
+                       "dataKey": {
+                        "comesFrom": "dataScript",
+                        "key": "phones"
+                       },
+                       "draggable": false,
+                       "dynamicValues": [],
+                       "element": "div",
+                       "elementBeforeConversion": null,
+                       "extendedFromComponent": null,
+                       "innerHTML": null,
+                       "innerText": null,
+                       "isChildOfComponent": null,
+                       "isRepeaterBlock": true,
+                       "mobileStyles": {},
+                       "originalElement": null,
+                       "props": {},
+                       "referenceBlockId": null,
+                       "tabletStyles": {},
+                       "visibilityCondition": null
+                      }
+                     ],
+                     "classes": [],
+                     "clientScript": {},
+                     "componentVersion": null,
+                     "customAttributes": {},
+                     "dataKey": null,
+                     "draggable": false,
+                     "dynamicValues": [],
+                     "element": "div",
+                     "elementBeforeConversion": null,
+                     "extendedFromComponent": null,
+                     "innerHTML": null,
+                     "innerText": null,
+                     "isChildOfComponent": null,
+                     "isRepeaterBlock": false,
+                     "mobileStyles": {},
+                     "originalElement": null,
+                     "props": {},
+                     "referenceBlockId": null,
+                     "tabletStyles": {},
+                     "visibilityCondition": null
+                    }
+                   ],
+                   "classes": [],
+                   "clientScript": {},
+                   "componentVersion": null,
+                   "customAttributes": {},
+                   "dataKey": null,
+                   "draggable": false,
+                   "dynamicValues": [],
+                   "element": "div",
+                   "elementBeforeConversion": null,
+                   "extendedFromComponent": null,
+                   "innerHTML": null,
+                   "innerText": null,
+                   "isChildOfComponent": null,
+                   "isRepeaterBlock": false,
+                   "mobileStyles": {},
+                   "originalElement": null,
+                   "props": {},
+                   "referenceBlockId": null,
+                   "tabletStyles": {},
+                   "visibilityCondition": {
+                    "comesFrom": "dataScript",
+                    "key": "phones"
+                   }
+                  },
+                  {
+                   "attributes": {},
+                   "baseStyles": {
+                    "backgroundColor": "var(--6d8dc8c5-c26a-4b6c-b921-bb9fb4e156c6)",
+                    "borderRadius": "14px",
+                    "height": "clamp(220px, 15.6250vw, 300px)",
+                    "overflow": "hidden",
+                    "position": "relative"
+                   },
+                   "blockId": "ct-office-map",
+                   "blockName": "Office map",
+                   "children": [
+                    {
+                     "attributes": {
+                      "src": ""
+                     },
+                     "baseStyles": {
+                      "borderWidth": "0px",
+                      "height": "100%",
+                      "left": "0px",
+                      "position": "absolute",
+                      "top": "0px",
+                      "width": "100%"
+                     },
+                     "blockId": "ct-office-map-frame",
+                     "blockName": "Office map frame",
+                     "children": [],
+                     "classes": [],
+                     "clientScript": {},
+                     "componentVersion": null,
+                     "customAttributes": {
+                      "allowfullscreen": "",
+                      "loading": "lazy",
+                      "referrerpolicy": "no-referrer-when-downgrade",
+                      "title": "Map"
+                     },
+                     "dataKey": {
+                      "comesFrom": "dataScript",
+                      "key": "map_url",
+                      "property": "src",
+                      "type": "attribute"
+                     },
+                     "draggable": false,
+                     "dynamicValues": [
+                      {
+                       "comesFrom": "dataScript",
+                       "key": "map_title",
+                       "property": "title",
+                       "type": "attribute"
+                      }
+                     ],
+                     "element": "iframe",
+                     "elementBeforeConversion": null,
+                     "extendedFromComponent": null,
+                     "innerHTML": null,
+                     "innerText": null,
+                     "isChildOfComponent": null,
+                     "isRepeaterBlock": false,
+                     "mobileStyles": {},
+                     "originalElement": null,
+                     "props": {},
+                     "referenceBlockId": null,
+                     "tabletStyles": {},
+                     "visibilityCondition": null
+                    }
+                   ],
+                   "classes": [],
+                   "clientScript": {},
+                   "componentVersion": null,
+                   "customAttributes": {},
+                   "dataKey": null,
+                   "draggable": false,
+                   "dynamicValues": [],
+                   "element": "div",
+                   "elementBeforeConversion": null,
+                   "extendedFromComponent": null,
+                   "innerHTML": null,
+                   "innerText": null,
+                   "isChildOfComponent": null,
+                   "isRepeaterBlock": false,
+                   "mobileStyles": {
+                    "borderRadius": "12px",
+                    "height": "240px"
+                   },
+                   "originalElement": null,
+                   "props": {},
+                   "referenceBlockId": null,
+                   "tabletStyles": {
+                    "height": "300px"
+                   },
+                   "visibilityCondition": {
+                    "comesFrom": "dataScript",
+                    "key": "has_map"
+                   }
+                  },
+                  {
+                   "attributes": {
+                    "href": "#",
+                    "rel": "noopener noreferrer",
+                    "target": "_blank"
+                   },
+                   "baseStyles": {
+                    "alignSelf": "flex-start"
+                   },
+                   "blockId": "ct-office-open",
+                   "blockName": "Open in Google Maps",
+                   "children": [],
                    "classes": [
                     "rv-link"
                    ],
                    "clientScript": {},
                    "componentVersion": null,
                    "customAttributes": {},
-                   "dataKey": {
-                    "comesFrom": "dataScript",
-                    "key": "ravi_products.email",
-                    "property": "innerHTML",
-                    "type": "key"
-                   },
+                   "dataKey": null,
                    "draggable": false,
                    "dynamicValues": [
                     {
                      "comesFrom": "dataScript",
-                     "key": "ravi_products.mailto",
+                     "key": "maps_url",
                      "property": "href",
+                     "type": "attribute"
+                    },
+                    {
+                     "comesFrom": "dataScript",
+                     "key": "maps_label",
+                     "property": "aria-label",
                      "type": "attribute"
                     }
                    ],
                    "element": "a",
                    "elementBeforeConversion": null,
                    "extendedFromComponent": null,
-                   "innerHTML": "",
+                   "innerHTML": "Open in Google Maps <span aria-hidden=\"true\">↗</span>",
                    "innerText": null,
                    "isChildOfComponent": null,
                    "isRepeaterBlock": false,
@@ -1562,185 +2371,15 @@
                    "props": {},
                    "referenceBlockId": null,
                    "tabletStyles": {},
-                   "visibilityCondition": null
-                  }
-                 ],
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": "div",
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": null,
-                 "innerText": null,
-                 "isChildOfComponent": null,
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": null,
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                }
-               ],
-               "classes": [],
-               "clientScript": {},
-               "componentVersion": null,
-               "customAttributes": {},
-               "dataKey": null,
-               "draggable": false,
-               "dynamicValues": [],
-               "element": "div",
-               "elementBeforeConversion": null,
-               "extendedFromComponent": null,
-               "innerHTML": null,
-               "innerText": null,
-               "isChildOfComponent": null,
-               "isRepeaterBlock": false,
-               "mobileStyles": {},
-               "originalElement": null,
-               "props": {},
-               "referenceBlockId": null,
-               "tabletStyles": {},
-               "visibilityCondition": {
-                "comesFrom": "dataScript",
-                "key": "ravi_products.has_email"
-               }
-              },
-              {
-               "attributes": {},
-               "baseStyles": {
-                "alignItems": "flex-start",
-                "display": "flex",
-                "gap": "14px"
-               },
-               "blockId": "cn036",
-               "blockName": "Phone detail",
-               "children": [
-                {
-                 "attributes": {},
-                 "baseStyles": {
-                  "alignItems": "center",
-                  "backgroundColor": "var(--6d8dc8c5-c26a-4b6c-b921-bb9fb4e156c6)",
-                  "borderRadius": "50%",
-                  "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
-                  "display": "flex",
-                  "flexShrink": "0",
-                  "fontSize": "20px",
-                  "height": "42px",
-                  "justifyContent": "center",
-                  "width": "42px"
-                 },
-                 "blockId": "cn032",
-                 "blockName": "Phone detail icon",
-                 "children": null,
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": "span",
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": "☎",
-                 "innerText": null,
-                 "isChildOfComponent": null,
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": null,
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                },
-                {
-                 "attributes": {},
-                 "baseStyles": {},
-                 "blockId": "cn035",
-                 "blockName": "Phone detail text",
-                 "children": [
-                  {
-                   "attributes": {},
-                   "baseStyles": {
-                    "fontWeight": "700",
-                    "marginBottom": "4px",
-                    "marginTop": "0px"
-                   },
-                   "blockId": "cn033",
-                   "blockName": "Phone detail label",
-                   "children": null,
-                   "classes": [],
-                   "clientScript": {},
-                   "componentVersion": null,
-                   "customAttributes": {},
-                   "dataKey": null,
-                   "draggable": false,
-                   "dynamicValues": [],
-                   "element": "p",
-                   "elementBeforeConversion": null,
-                   "extendedFromComponent": null,
-                   "innerHTML": "Phone",
-                   "innerText": null,
-                   "isChildOfComponent": null,
-                   "isRepeaterBlock": false,
-                   "mobileStyles": {},
-                   "originalElement": null,
-                   "props": {},
-                   "referenceBlockId": null,
-                   "tabletStyles": {},
-                   "visibilityCondition": null
-                  },
-                  {
-                   "attributes": {
-                    "href": "#"
-                   },
-                   "baseStyles": {},
-                   "blockId": "cn034",
-                   "blockName": "Phone detail value",
-                   "children": null,
-                   "classes": [
-                    "rv-link"
-                   ],
-                   "clientScript": {},
-                   "componentVersion": null,
-                   "customAttributes": {},
-                   "dataKey": {
+                   "visibilityCondition": {
                     "comesFrom": "dataScript",
-                    "key": "ravi_products.phone",
-                    "property": "innerHTML",
-                    "type": "key"
-                   },
-                   "draggable": false,
-                   "dynamicValues": [
-                    {
-                     "comesFrom": "dataScript",
-                     "key": "ravi_products.tel",
-                     "property": "href",
-                     "type": "attribute"
-                    }
-                   ],
-                   "element": "a",
-                   "elementBeforeConversion": null,
-                   "extendedFromComponent": null,
-                   "innerHTML": "",
-                   "innerText": null,
-                   "isChildOfComponent": null,
-                   "isRepeaterBlock": false,
-                   "mobileStyles": {},
-                   "originalElement": null,
-                   "props": {},
-                   "referenceBlockId": null,
-                   "tabletStyles": {},
-                   "visibilityCondition": null
+                    "key": "has_map"
+                   }
                   }
                  ],
-                 "classes": [],
+                 "classes": [
+                  "rv-office"
+                 ],
                  "clientScript": {},
                  "componentVersion": null,
                  "customAttributes": {},
@@ -1766,175 +2405,10 @@
                "clientScript": {},
                "componentVersion": null,
                "customAttributes": {},
-               "dataKey": null,
-               "draggable": false,
-               "dynamicValues": [],
-               "element": "div",
-               "elementBeforeConversion": null,
-               "extendedFromComponent": null,
-               "innerHTML": null,
-               "innerText": null,
-               "isChildOfComponent": null,
-               "isRepeaterBlock": false,
-               "mobileStyles": {},
-               "originalElement": null,
-               "props": {},
-               "referenceBlockId": null,
-               "tabletStyles": {},
-               "visibilityCondition": {
+               "dataKey": {
                 "comesFrom": "dataScript",
-                "key": "ravi_products.has_phone"
-               }
-              },
-              {
-               "attributes": {},
-               "baseStyles": {
-                "alignItems": "flex-start",
-                "display": "flex",
-                "gap": "14px"
+                "key": "ravi_products.offices"
                },
-               "blockId": "cn041",
-               "blockName": "Address detail",
-               "children": [
-                {
-                 "attributes": {},
-                 "baseStyles": {
-                  "alignItems": "center",
-                  "backgroundColor": "var(--6d8dc8c5-c26a-4b6c-b921-bb9fb4e156c6)",
-                  "borderRadius": "50%",
-                  "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
-                  "display": "flex",
-                  "flexShrink": "0",
-                  "fontSize": "20px",
-                  "height": "42px",
-                  "justifyContent": "center",
-                  "width": "42px"
-                 },
-                 "blockId": "cn037",
-                 "blockName": "Address detail icon",
-                 "children": null,
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": "span",
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": "⌂",
-                 "innerText": null,
-                 "isChildOfComponent": null,
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": null,
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                },
-                {
-                 "attributes": {},
-                 "baseStyles": {},
-                 "blockId": "cn040",
-                 "blockName": "Address detail text",
-                 "children": [
-                  {
-                   "attributes": {},
-                   "baseStyles": {
-                    "fontWeight": "700",
-                    "marginBottom": "4px",
-                    "marginTop": "0px"
-                   },
-                   "blockId": "cn038",
-                   "blockName": "Address detail label",
-                   "children": null,
-                   "classes": [],
-                   "clientScript": {},
-                   "componentVersion": null,
-                   "customAttributes": {},
-                   "dataKey": null,
-                   "draggable": false,
-                   "dynamicValues": [],
-                   "element": "p",
-                   "elementBeforeConversion": null,
-                   "extendedFromComponent": null,
-                   "innerHTML": "Address",
-                   "innerText": null,
-                   "isChildOfComponent": null,
-                   "isRepeaterBlock": false,
-                   "mobileStyles": {},
-                   "originalElement": null,
-                   "props": {},
-                   "referenceBlockId": null,
-                   "tabletStyles": {},
-                   "visibilityCondition": null
-                  },
-                  {
-                   "attributes": {},
-                   "baseStyles": {
-                    "lineHeight": "1.5",
-                    "marginBottom": "0px",
-                    "marginTop": "0px"
-                   },
-                   "blockId": "cn039",
-                   "blockName": "Address detail value",
-                   "children": null,
-                   "classes": [],
-                   "clientScript": {},
-                   "componentVersion": null,
-                   "customAttributes": {},
-                   "dataKey": {
-                    "comesFrom": "dataScript",
-                    "key": "ravi_products.address",
-                    "property": "innerHTML",
-                    "type": "key"
-                   },
-                   "draggable": false,
-                   "dynamicValues": [],
-                   "element": "p",
-                   "elementBeforeConversion": null,
-                   "extendedFromComponent": null,
-                   "innerHTML": "",
-                   "innerText": null,
-                   "isChildOfComponent": null,
-                   "isRepeaterBlock": false,
-                   "mobileStyles": {},
-                   "originalElement": null,
-                   "props": {},
-                   "referenceBlockId": null,
-                   "tabletStyles": {},
-                   "visibilityCondition": null
-                  }
-                 ],
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": "div",
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": null,
-                 "innerText": null,
-                 "isChildOfComponent": null,
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": null,
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                }
-               ],
-               "classes": [],
-               "clientScript": {},
-               "componentVersion": null,
-               "customAttributes": {},
-               "dataKey": null,
                "draggable": false,
                "dynamicValues": [],
                "element": "div",
@@ -1943,7 +2417,7 @@
                "innerHTML": null,
                "innerText": null,
                "isChildOfComponent": null,
-               "isRepeaterBlock": false,
+               "isRepeaterBlock": true,
                "mobileStyles": {},
                "originalElement": null,
                "props": {},
@@ -1951,7 +2425,7 @@
                "tabletStyles": {},
                "visibilityCondition": {
                 "comesFrom": "dataScript",
-                "key": "ravi_products.has_address"
+                "key": "ravi_products.offices"
                }
               },
               {
@@ -2012,53 +2486,6 @@
              "referenceBlockId": null,
              "tabletStyles": {},
              "visibilityCondition": null
-            },
-            {
-             "attributes": {
-              "src": ""
-             },
-             "baseStyles": {
-              "borderRadius": "18px",
-              "borderWidth": "0px",
-              "height": "320px",
-              "marginTop": "24px",
-              "width": "100%"
-             },
-             "blockId": "cn044",
-             "blockName": "Map",
-             "children": null,
-             "classes": [],
-             "clientScript": {},
-             "componentVersion": null,
-             "customAttributes": {
-              "loading": "lazy",
-              "referrerpolicy": "no-referrer-when-downgrade",
-              "title": "Map showing the Ravi Products location"
-             },
-             "dataKey": {
-              "comesFrom": "dataScript",
-              "key": "ravi_products.map_url",
-              "property": "src",
-              "type": "attribute"
-             },
-             "draggable": false,
-             "dynamicValues": [],
-             "element": "iframe",
-             "elementBeforeConversion": null,
-             "extendedFromComponent": null,
-             "innerHTML": null,
-             "innerText": null,
-             "isChildOfComponent": null,
-             "isRepeaterBlock": false,
-             "mobileStyles": {},
-             "originalElement": null,
-             "props": {},
-             "referenceBlockId": null,
-             "tabletStyles": {},
-             "visibilityCondition": {
-              "comesFrom": "dataScript",
-              "key": "ravi_products.has_map"
-             }
             }
            ],
            "classes": [
@@ -2805,7 +3232,7 @@
  "is_standard": 1,
  "is_template": 0,
  "meta_description": "Get in touch with Ravi Products for product questions, bulk orders and order support.",
- "modified": "2026-12-07 16:00:10.463358",
+ "modified": "2026-12-10 16:00:00.000000",
  "modified_by": "Administrator",
  "name": "page-a7fa33dc",
  "owner": "Administrator",

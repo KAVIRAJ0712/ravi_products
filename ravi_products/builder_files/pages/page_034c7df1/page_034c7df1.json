@@ -1676,7 +1676,7 @@
          "tabletStyles": {},
          "visibilityCondition": {
           "comesFrom": "dataScript",
-          "key": "ravi_products.has_related"
+          "key": "ravi_products.related"
          }
         }
        ],
@@ -2376,7 +2376,7 @@
  "is_standard": 1,
  "is_template": 0,
  "meta_description": "",
- "modified": "2026-12-07 16:00:10.125119",
+ "modified": "2026-12-10 16:00:00.000000",
  "modified_by": "Administrator",
  "name": "page-034c7df1",
  "owner": "Administrator",

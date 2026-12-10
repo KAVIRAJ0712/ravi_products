@@ -326,7 +326,7 @@
       "backgroundImage": "linear-gradient(180deg, #FFF9F0 0%, #FFFFFF 60%)",
       "boxSizing": "border-box",
       "fontFamily": "Livvic",
-      "overflow": "hidden",
+      "overflowX": "clip",
       "paddingBottom": "clamp(64px, 6.2500vw, 120px)",
       "paddingLeft": "clamp(32px, 5.3125vw, 102px)",
       "paddingRight": "clamp(32px, 5.3125vw, 102px)",
@@ -427,216 +427,88 @@
       },
       {
        "attributes": {},
+       "baseStyles": {},
+       "blockId": "sp-heading",
+       "blockName": "Page heading",
+       "children": null,
+       "classes": [
+        "rv-sr-only"
+       ],
+       "clientScript": {},
+       "componentVersion": null,
+       "customAttributes": {},
+       "dataKey": {
+        "comesFrom": "dataScript",
+        "key": "ravi_products.heading",
+        "property": "innerHTML",
+        "type": "key"
+       },
+       "draggable": false,
+       "dynamicValues": [],
+       "element": "h1",
+       "elementBeforeConversion": null,
+       "extendedFromComponent": null,
+       "innerHTML": "Products",
+       "innerText": null,
+       "isChildOfComponent": null,
+       "isRepeaterBlock": false,
+       "mobileStyles": {},
+       "originalElement": null,
+       "props": {},
+       "referenceBlockId": null,
+       "tabletStyles": {},
+       "visibilityCondition": null
+      },
+      {
+       "attributes": {},
        "baseStyles": {
-        "marginLeft": "calc(clamp(16px, 3.7083vw, 71.2px) + clamp(18px, 1.4062vw, 27px) - clamp(32px, 5.3125vw, 102px))",
-        "marginRight": "calc(clamp(16px, 3.8333vw, 73.6px) + clamp(18px, 1.4062vw, 27px) - clamp(32px, 5.3125vw, 102px))",
+        "alignItems": "start",
+        "columnGap": "clamp(28px, 2.6042vw, 50px)",
+        "display": "grid",
+        "gridTemplateColumns": "clamp(250px, 16.6667vw, 320px) minmax(0, 1fr)",
         "position": "relative",
         "zIndex": "1"
        },
-       "blockId": "sp030",
-       "blockName": "Catalogue container",
+       "blockId": "sp-layout",
+       "blockName": "Sidebar and products",
        "children": [
         {
          "attributes": {},
          "baseStyles": {
-          "marginBottom": "clamp(28px, 2.5vw, 48px)"
+          "alignSelf": "start",
+          "backgroundColor": "#FFFFFF",
+          "borderColor": "#F1E4D6",
+          "borderRadius": "18px",
+          "borderStyle": "solid",
+          "borderWidth": "1px",
+          "boxShadow": "0 12px 32px rgba(102, 51, 0, 0.07)",
+          "boxSizing": "border-box",
+          "fontFamily": "Livvic",
+          "maxHeight": "calc(100vh - clamp(66px, 6.2135vw, 119.3px) - 48px)",
+          "overflowY": "auto",
+          "paddingBottom": "clamp(20px, 1.4583vw, 28px)",
+          "paddingLeft": "clamp(18px, 1.25vw, 24px)",
+          "paddingRight": "clamp(18px, 1.25vw, 24px)",
+          "paddingTop": "clamp(20px, 1.4583vw, 28px)",
+          "position": "sticky",
+          "top": "calc(clamp(66px, 6.2135vw, 119.3px) + 24px)"
          },
-         "blockId": "sp-strip",
-         "blockName": "Category strip",
+         "blockId": "sp-side",
+         "blockName": "Sidebar",
          "children": [
-          {
-           "attributes": {},
-           "baseStyles": {},
-           "blockId": "sp-strip-track",
-           "blockName": "Category strip groups",
-           "children": [
-            {
-             "attributes": {
-              "href": "#"
-             },
-             "baseStyles": {
-              "borderBottomColor": "var(--c3258a34-cb42-4c8c-80c8-a4920a899980)",
-              "borderBottomStyle": "solid",
-              "borderBottomWidth": "1.5px",
-              "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
-              "fontFamily": "Livvic",
-              "fontSize": "clamp(16px, 1.0417vw, 20px)",
-              "fontWeight": "700",
-              "lineHeight": "1.3",
-              "marginRight": "clamp(20px, 2.8281vw, 54.3px)",
-              "minWidth": "clamp(150px, 11.4583vw, 220px)",
-              "paddingBottom": "clamp(5px, 0.4167vw, 8px)",
-              "textDecoration": "none",
-              "whiteSpace": "nowrap"
-             },
-             "blockId": "sp-strip-link",
-             "blockName": "Category strip link",
-             "children": null,
-             "classes": [
-              "rv-cat-strip-link"
-             ],
-             "clientScript": {},
-             "componentVersion": null,
-             "customAttributes": {},
-             "dataKey": {
-              "comesFrom": "dataScript",
-              "key": "title",
-              "property": "innerHTML",
-              "type": "key"
-             },
-             "draggable": false,
-             "dynamicValues": [
-              {
-               "comesFrom": "dataScript",
-               "key": "url",
-               "property": "href",
-               "type": "attribute"
-              }
-             ],
-             "element": "a",
-             "elementBeforeConversion": null,
-             "extendedFromComponent": null,
-             "innerHTML": "Category",
-             "innerText": null,
-             "isChildOfComponent": null,
-             "isRepeaterBlock": false,
-             "mobileStyles": {},
-             "originalElement": null,
-             "props": {},
-             "referenceBlockId": null,
-             "tabletStyles": {
-              "fontSize": "17px"
-             },
-             "visibilityCondition": null
-            }
-           ],
-           "classes": [
-            "rv-cat-strip-track"
-           ],
-           "clientScript": {},
-           "componentVersion": null,
-           "customAttributes": {},
-           "dataKey": {
-            "comesFrom": "dataScript",
-            "key": "ravi_products.category_strip"
-           },
-           "draggable": false,
-           "dynamicValues": [],
-           "element": "div",
-           "elementBeforeConversion": null,
-           "extendedFromComponent": null,
-           "innerHTML": null,
-           "innerText": null,
-           "isChildOfComponent": null,
-           "isRepeaterBlock": true,
-           "mobileStyles": {},
-           "originalElement": null,
-           "props": {},
-           "referenceBlockId": null,
-           "tabletStyles": {},
-           "visibilityCondition": null
-          }
-         ],
-         "classes": [
-          "rv-cat-strip"
-         ],
-         "clientScript": {
-          "css": "& { overflow: hidden; }\n& .rv-cat-strip-track { display: flex; flex-wrap: wrap; row-gap: 12px; }\n/* running (see the script): one row, as wide as its groups */\n&.is-running .rv-cat-strip-track { flex-wrap: nowrap; width: max-content; }\n& .rv-cat-strip-link { flex: none; transition: border-color 0.2s; }\n& .rv-cat-strip-link:hover, & .rv-cat-strip-link:focus-visible { border-bottom-color: currentColor; }\n",
-          "js": "// The top groups run past in a loop like a ticker, copied as often as the width needs. The row stops\n// under the mouse, and under keyboard focus, which also rewinds it so the focused group is in view.\n// Copies are hidden from screen readers and the tab order, so the first set stays the real list.\n// Without the script, or with reduced motion, the groups sit in a wrapping row.\nconst live = typeof window !== \"undefined\";\nconst track = live ? this.querySelector(\".rv-cat-strip-track\") : null;\nif (track && track.animate && window.ResizeObserver) {\n\tconst calm = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n\tconst speed = 50; // px per second\n\tlet ticker = null;\n\tlet shownWidth = 0;\n\tlet hovering = false;\n\tlet focused = false;\n\tconst reset = () => {\n\t\tif (ticker) ticker.cancel();\n\t\tticker = null;\n\t\ttrack.querySelectorAll(\".rv-cat-strip-copy\").forEach((copy) => copy.remove());\n\t\tthis.classList.remove(\"is-running\");\n\t};\n\tconst start = () => {\n\t\treset();\n\t\tshownWidth = this.clientWidth;\n\t\tif (!shownWidth || calm.matches) return;\n\t\tthis.classList.add(\"is-running\");\n\t\tconst originals = Array.from(track.children);\n\t\tconst setWidth = track.getBoundingClientRect().width;\n\t\tif (!originals.length || !setWidth) return reset();\n\t\tfor (let copies = Math.ceil(shownWidth / setWidth); copies > 0; copies--) {\n\t\t\toriginals.forEach((link) => {\n\t\t\t\tconst copy = link.cloneNode(true);\n\t\t\t\tcopy.classList.add(\"rv-cat-strip-copy\");\n\t\t\t\tcopy.setAttribute(\"aria-hidden\", \"true\");\n\t\t\t\tcopy.setAttribute(\"tabindex\", \"-1\");\n\t\t\t\ttrack.append(copy);\n\t\t\t});\n\t\t}\n\t\tticker = track.animate(\n\t\t\t[{ transform: \"translateX(0)\" }, { transform: `translateX(${-setWidth}px)` }],\n\t\t\t{ duration: (setWidth / speed) * 1000, iterations: Infinity }\n\t\t);\n\t\tif (hovering || focused) ticker.pause();\n\t};\n\tconst resume = () => ticker && !hovering && !focused && ticker.play();\n\t// a new width (or the row first getting one) starts it afresh, once a resize settles\n\tlet settle = 0;\n\tnew ResizeObserver(() => {\n\t\tclearTimeout(settle);\n\t\tsettle = setTimeout(() => this.clientWidth !== shownWidth && start(), 150);\n\t}).observe(this);\n\tcalm.addEventListener(\"change\", start);\n\tthis.addEventListener(\"pointerenter\", (event) => {\n\t\tif (event.pointerType !== \"mouse\") return;\n\t\thovering = true;\n\t\tif (ticker) ticker.pause();\n\t});\n\tthis.addEventListener(\"pointerleave\", () => {\n\t\thovering = false;\n\t\tresume();\n\t});\n\tthis.addEventListener(\"focusin\", (event) => {\n\t\tif (!ticker || !event.target.matches(\":focus-visible\")) return;\n\t\tfocused = true;\n\t\tticker.pause();\n\t\tticker.currentTime = 0;\n\t});\n\tthis.addEventListener(\"focusout\", (event) => {\n\t\tif (!focused || this.contains(event.relatedTarget)) return;\n\t\tfocused = false;\n\t\tthis.scrollLeft = 0;\n\t\tresume();\n\t});\n}\n"
-         },
-         "componentVersion": null,
-         "customAttributes": {
-          "aria-label": "Product categories"
-         },
-         "dataKey": null,
-         "draggable": false,
-         "dynamicValues": [],
-         "element": "nav",
-         "elementBeforeConversion": null,
-         "extendedFromComponent": null,
-         "innerHTML": null,
-         "innerText": null,
-         "isChildOfComponent": null,
-         "isRepeaterBlock": false,
-         "mobileStyles": {},
-         "originalElement": null,
-         "props": {},
-         "referenceBlockId": null,
-         "tabletStyles": {},
-         "visibilityCondition": {
-          "comesFrom": "dataScript",
-          "key": "ravi_products.has_category_strip"
-         }
-        },
-        {
-         "attributes": {},
-         "baseStyles": {
-          "alignItems": "center",
-          "display": "flex",
-          "flexWrap": "wrap",
-          "gap": "20px",
-          "justifyContent": "space-between"
-         },
-         "blockId": "sp016",
-         "blockName": "Toolbar",
-         "children": [
-          {
-           "attributes": {},
-           "baseStyles": {
-            "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
-            "fontFamily": "Grenze",
-            "fontSize": "clamp(34px, 3.1250vw, 60px)",
-            "fontVariantCaps": "small-caps",
-            "fontWeight": "600",
-            "lineHeight": "1.1",
-            "marginBottom": "0px",
-            "marginTop": "0px"
-           },
-           "blockId": "sp015",
-           "blockName": "Catalogue heading",
-           "children": null,
-           "classes": [],
-           "clientScript": {},
-           "componentVersion": null,
-           "customAttributes": {},
-           "dataKey": {
-            "comesFrom": "dataScript",
-            "key": "ravi_products.heading",
-            "property": "innerHTML",
-            "type": "key"
-           },
-           "draggable": false,
-           "dynamicValues": [],
-           "element": "h2",
-           "elementBeforeConversion": null,
-           "extendedFromComponent": null,
-           "innerHTML": "All Products",
-           "innerText": null,
-           "isChildOfComponent": null,
-           "isRepeaterBlock": false,
-           "mobileStyles": {},
-           "originalElement": null,
-           "props": {},
-           "referenceBlockId": null,
-           "tabletStyles": {},
-           "visibilityCondition": null
-          },
           {
            "attributes": {
             "action": "/shop"
            },
            "baseStyles": {
-            "display": "flex",
-            "flex": "1",
-            "gap": "10px",
-            "maxWidth": "520px"
+            "position": "relative"
            },
            "blockId": "sp004",
            "blockName": "Search form",
            "children": [
             {
              "attributes": {
-              "placeholder": "Search spices, masalas…",
+              "placeholder": "Search products",
               "type": "search",
               "value": ""
              },
@@ -711,18 +583,68 @@
              "props": {},
              "referenceBlockId": null,
              "tabletStyles": {},
-             "visibilityCondition": null
+             "visibilityCondition": {
+              "comesFrom": "dataScript",
+              "key": "ravi_products.show"
+             }
+            },
+            {
+             "attributes": {
+              "type": "hidden",
+              "value": ""
+             },
+             "baseStyles": {},
+             "blockId": "sp-segment-hidden",
+             "blockName": "Category (kept on search)",
+             "children": null,
+             "classes": [],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {
+              "name": "segment"
+             },
+             "dataKey": {
+              "comesFrom": "dataScript",
+              "key": "ravi_products.segment",
+              "property": "value",
+              "type": "attribute"
+             },
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "input",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": null,
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": {
+              "comesFrom": "dataScript",
+              "key": "ravi_products.segment"
+             }
             },
             {
              "attributes": {
               "type": "submit"
              },
-             "baseStyles": {},
+             "baseStyles": {
+              "bottom": "4px",
+              "position": "absolute",
+              "right": "4px",
+              "top": "4px",
+              "width": "42px"
+             },
              "blockId": "sp003",
              "blockName": "Search button",
              "children": null,
              "classes": [
-              "rv-btn"
+              "rv-btn",
+              "rv-side-search-btn"
              ],
              "clientScript": {},
              "componentVersion": null,
@@ -733,7 +655,7 @@
              "element": "button",
              "elementBeforeConversion": null,
              "extendedFromComponent": null,
-             "innerHTML": "Search",
+             "innerHTML": "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"></circle><path d=\"m20 20-3.5-3.5\"></path></svg><span class=\"rv-sr-only\">Search</span>",
              "innerText": null,
              "isChildOfComponent": null,
              "isRepeaterBlock": false,
@@ -762,82 +684,58 @@
            "innerText": null,
            "isChildOfComponent": null,
            "isRepeaterBlock": false,
-           "mobileStyles": {
-            "flex": "1 1 100%",
-            "maxWidth": "100%",
-            "width": "100%"
-           },
+           "mobileStyles": {},
            "originalElement": null,
            "props": {},
            "referenceBlockId": null,
            "tabletStyles": {},
            "visibilityCondition": null
-          }
-         ],
-         "classes": [],
-         "clientScript": {},
-         "componentVersion": null,
-         "customAttributes": {},
-         "dataKey": null,
-         "draggable": false,
-         "dynamicValues": [],
-         "element": "div",
-         "elementBeforeConversion": null,
-         "extendedFromComponent": null,
-         "innerHTML": null,
-         "innerText": null,
-         "isChildOfComponent": null,
-         "isRepeaterBlock": false,
-         "mobileStyles": {},
-         "originalElement": null,
-         "props": {},
-         "referenceBlockId": null,
-         "tabletStyles": {},
-         "visibilityCondition": null
-        },
-        {
-         "attributes": {},
-         "baseStyles": {
-          "alignItems": "center",
-          "borderBottom": "1px solid #F1E4D6",
-          "display": "flex",
-          "flexWrap": "wrap",
-          "gap": "16px",
-          "justifyContent": "space-between",
-          "marginBottom": "clamp(22px, 1.8750vw, 36px)",
-          "marginTop": "clamp(18px, 1.4583vw, 28px)",
-          "paddingBottom": "16px"
-         },
-         "blockId": "sp021",
-         "blockName": "Results bar",
-         "children": [
+          },
           {
-           "attributes": {},
-           "baseStyles": {
-            "color": "#6b625b",
-            "fontSize": "16px",
-            "marginBottom": "0px",
-            "marginTop": "0px"
+           "attributes": {
+            "type": "button"
            },
-           "blockId": "sp020",
-           "blockName": "Result count",
+           "baseStyles": {
+            "alignItems": "center",
+            "backgroundColor": "#FFF9F0",
+            "borderColor": "#e9d8c5",
+            "borderRadius": "12px",
+            "borderStyle": "solid",
+            "borderWidth": "1.5px",
+            "boxSizing": "border-box",
+            "color": "#171717",
+            "cursor": "pointer",
+            "fontFamily": "Livvic",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "gap": "12px",
+            "justifyContent": "space-between",
+            "marginTop": "12px",
+            "paddingBottom": "12px",
+            "paddingLeft": "14px",
+            "paddingRight": "14px",
+            "paddingTop": "12px",
+            "width": "100%"
+           },
+           "blockId": "sp-side-toggle",
+           "blockName": "Sidebar toggle",
            "children": null,
-           "classes": [],
+           "classes": [
+            "rv-side-toggle"
+           ],
            "clientScript": {},
            "componentVersion": null,
-           "customAttributes": {},
-           "dataKey": {
-            "comesFrom": "dataScript",
-            "key": "ravi_products.total_label",
-            "property": "innerHTML",
-            "type": "key"
+           "customAttributes": {
+            "aria-controls": "rv-shop-side-panel rv-shop-side-filter",
+            "aria-expanded": "false"
            },
+           "dataKey": null,
            "draggable": false,
            "dynamicValues": [],
-           "element": "p",
+           "element": "button",
            "elementBeforeConversion": null,
            "extendedFromComponent": null,
-           "innerHTML": "0 products",
+           "innerHTML": "<span>Categories &amp; Filter</span><svg class=\"rv-side-chevron\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>",
            "innerText": null,
            "isChildOfComponent": null,
            "isRepeaterBlock": false,
@@ -851,36 +749,39 @@
           {
            "attributes": {},
            "baseStyles": {
-            "alignItems": "center",
-            "display": "flex",
-            "gap": "10px"
+            "marginTop": "clamp(22px, 1.5625vw, 30px)"
            },
-           "blockId": "sp012",
-           "blockName": "Show",
+           "blockId": "sp-side-cats",
+           "blockName": "Sidebar Categories",
            "children": [
             {
              "attributes": {},
              "baseStyles": {
-              "fontSize": "15px",
-              "fontWeight": "700",
-              "whiteSpace": "nowrap"
+              "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
+              "fontFamily": "Grenze",
+              "fontSize": "clamp(24px, 1.5625vw, 30px)",
+              "fontVariantCaps": "small-caps",
+              "fontWeight": "600",
+              "lineHeight": "1.1",
+              "marginBottom": "clamp(10px, 0.7292vw, 14px)",
+              "marginTop": "0px"
              },
-             "blockId": "sp005",
-             "blockName": "Show label",
+             "blockId": "sp-side-cats-title",
+             "blockName": "Categories title",
              "children": null,
-             "classes": [],
+             "classes": [
+              "rv-side-title"
+             ],
              "clientScript": {},
              "componentVersion": null,
-             "customAttributes": {
-              "for": "rv-shop-show"
-             },
+             "customAttributes": {},
              "dataKey": null,
              "draggable": false,
              "dynamicValues": [],
-             "element": "label",
+             "element": "h2",
              "elementBeforeConversion": null,
              "extendedFromComponent": null,
-             "innerHTML": "Show",
+             "innerHTML": "Categories",
              "innerText": null,
              "isChildOfComponent": null,
              "isRepeaterBlock": false,
@@ -894,117 +795,64 @@
             {
              "attributes": {},
              "baseStyles": {
-              "width": "auto"
+              "display": "flex",
+              "flexDirection": "column"
              },
-             "blockId": "sp011",
-             "blockName": "Show select",
+             "blockId": "sp-side-cats-list",
+             "blockName": "Category choices",
              "children": [
               {
                "attributes": {
-                "value": ""
+                "href": "#"
                },
-               "baseStyles": {},
-               "blockId": "sp-show-all",
-               "blockName": "Show All products",
+               "baseStyles": {
+                "borderLeftColor": "#F1E4D6",
+                "borderLeftStyle": "solid",
+                "borderLeftWidth": "2px",
+                "color": "#5c534c",
+                "fontSize": "clamp(15px, 0.8333vw, 16px)",
+                "lineHeight": "1.35",
+                "paddingBottom": "6px",
+                "paddingLeft": "12px",
+                "paddingTop": "6px",
+                "textDecoration": "none"
+               },
+               "blockId": "sp-side-cats-link",
+               "blockName": "Category choice",
                "children": null,
-               "classes": [],
+               "classes": [
+                "rv-side-link"
+               ],
                "clientScript": {},
                "componentVersion": null,
-               "customAttributes": {},
-               "dataKey": null,
-               "draggable": false,
-               "dynamicValues": [],
-               "element": "option",
-               "elementBeforeConversion": null,
-               "extendedFromComponent": null,
-               "innerHTML": "All products",
-               "innerText": null,
-               "isChildOfComponent": null,
-               "isRepeaterBlock": false,
-               "mobileStyles": {},
-               "originalElement": null,
-               "props": {},
-               "referenceBlockId": null,
-               "tabletStyles": {},
-               "visibilityCondition": null
-              },
-              {
-               "attributes": {
-                "value": "featured"
+               "customAttributes": {
+                "aria-current": "false"
                },
-               "baseStyles": {},
-               "blockId": "sp-show-featured",
-               "blockName": "Show Featured",
-               "children": null,
-               "classes": [],
-               "clientScript": {},
-               "componentVersion": null,
-               "customAttributes": {},
-               "dataKey": null,
-               "draggable": false,
-               "dynamicValues": [],
-               "element": "option",
-               "elementBeforeConversion": null,
-               "extendedFromComponent": null,
-               "innerHTML": "Featured",
-               "innerText": null,
-               "isChildOfComponent": null,
-               "isRepeaterBlock": false,
-               "mobileStyles": {},
-               "originalElement": null,
-               "props": {},
-               "referenceBlockId": null,
-               "tabletStyles": {},
-               "visibilityCondition": null
-              },
-              {
-               "attributes": {
-                "value": "best-sellers"
+               "dataKey": {
+                "comesFrom": "dataScript",
+                "key": "title",
+                "property": "innerHTML",
+                "type": "key"
                },
-               "baseStyles": {},
-               "blockId": "sp-show-best",
-               "blockName": "Show Best Sellers",
-               "children": null,
-               "classes": [],
-               "clientScript": {},
-               "componentVersion": null,
-               "customAttributes": {},
-               "dataKey": null,
                "draggable": false,
-               "dynamicValues": [],
-               "element": "option",
+               "dynamicValues": [
+                {
+                 "comesFrom": "dataScript",
+                 "key": "url",
+                 "property": "href",
+                 "type": "attribute"
+                },
+                {
+                 "comesFrom": "dataScript",
+                 "key": "current",
+                 "property": "aria-current",
+                 "type": "attribute"
+                }
+               ],
+               "element": "a",
                "elementBeforeConversion": null,
                "extendedFromComponent": null,
-               "innerHTML": "Best Sellers",
-               "innerText": null,
-               "isChildOfComponent": null,
-               "isRepeaterBlock": false,
-               "mobileStyles": {},
-               "originalElement": null,
-               "props": {},
-               "referenceBlockId": null,
-               "tabletStyles": {},
-               "visibilityCondition": null
-              },
-              {
-               "attributes": {
-                "value": "new"
-               },
-               "baseStyles": {},
-               "blockId": "sp-show-new",
-               "blockName": "Show New Products",
-               "children": null,
-               "classes": [],
-               "clientScript": {},
-               "componentVersion": null,
-               "customAttributes": {},
-               "dataKey": null,
-               "draggable": false,
-               "dynamicValues": [],
-               "element": "option",
-               "elementBeforeConversion": null,
-               "extendedFromComponent": null,
-               "innerHTML": "New Products",
+               "innerHTML": "Category choice",
                "innerText": null,
                "isChildOfComponent": null,
                "isRepeaterBlock": false,
@@ -1016,25 +864,414 @@
                "visibilityCondition": null
               }
              ],
+             "classes": [],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": {
+              "comesFrom": "dataScript",
+              "key": "ravi_products.segment_links"
+             },
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "div",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": null,
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": true,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": null
+            }
+           ],
+           "classes": [
+            "rv-side-panel"
+           ],
+           "clientScript": {},
+           "componentVersion": null,
+           "customAttributes": {
+            "aria-label": "Product categories",
+            "id": "rv-shop-side-panel"
+           },
+           "dataKey": null,
+           "draggable": false,
+           "dynamicValues": [],
+           "element": "nav",
+           "elementBeforeConversion": null,
+           "extendedFromComponent": null,
+           "innerHTML": null,
+           "innerText": null,
+           "isChildOfComponent": null,
+           "isRepeaterBlock": false,
+           "mobileStyles": {},
+           "originalElement": null,
+           "props": {},
+           "referenceBlockId": null,
+           "tabletStyles": {
+            "marginTop": "18px"
+           },
+           "visibilityCondition": {
+            "comesFrom": "dataScript",
+            "key": "ravi_products.has_segments"
+           }
+          },
+          {
+           "attributes": {
+            "action": "/shop"
+           },
+           "baseStyles": {
+            "marginTop": "clamp(22px, 1.5625vw, 30px)"
+           },
+           "blockId": "sp-side-filter",
+           "blockName": "Sidebar Filter",
+           "children": [
+            {
+             "attributes": {},
+             "baseStyles": {
+              "borderWidth": "0px",
+              "marginBottom": "0px",
+              "marginLeft": "0px",
+              "marginRight": "0px",
+              "marginTop": "0px",
+              "minWidth": "0px",
+              "paddingBottom": "0px",
+              "paddingLeft": "0px",
+              "paddingRight": "0px",
+              "paddingTop": "0px"
+             },
+             "blockId": "sp-side-filter-group",
+             "blockName": "Sidebar filter tick boxes",
+             "children": [
+              {
+               "attributes": {},
+               "baseStyles": {
+                "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
+                "fontFamily": "Grenze",
+                "fontSize": "clamp(24px, 1.5625vw, 30px)",
+                "fontVariantCaps": "small-caps",
+                "fontWeight": "600",
+                "lineHeight": "1.1",
+                "marginBottom": "clamp(10px, 0.7292vw, 14px)",
+                "marginTop": "0px",
+                "paddingLeft": "0px",
+                "paddingRight": "0px"
+               },
+               "blockId": "sp-side-filter-title",
+               "blockName": "Sidebar filter title",
+               "children": null,
+               "classes": [
+                "rv-side-title"
+               ],
+               "clientScript": {},
+               "componentVersion": null,
+               "customAttributes": {},
+               "dataKey": null,
+               "draggable": false,
+               "dynamicValues": [],
+               "element": "legend",
+               "elementBeforeConversion": null,
+               "extendedFromComponent": null,
+               "innerHTML": "Filter by",
+               "innerText": null,
+               "isChildOfComponent": null,
+               "isRepeaterBlock": false,
+               "mobileStyles": {},
+               "originalElement": null,
+               "props": {},
+               "referenceBlockId": null,
+               "tabletStyles": {},
+               "visibilityCondition": null
+              },
+              {
+               "attributes": {},
+               "baseStyles": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "2px"
+               },
+               "blockId": "sp-side-filter-list",
+               "blockName": "Sidebar filter choices",
+               "children": [
+                {
+                 "attributes": {},
+                 "baseStyles": {
+                  "alignItems": "center",
+                  "borderRadius": "8px",
+                  "color": "#5c534c",
+                  "cursor": "pointer",
+                  "display": "flex",
+                  "fontSize": "clamp(15px, 0.8333vw, 16px)",
+                  "gap": "10px",
+                  "lineHeight": "1.35",
+                  "marginLeft": "-8px",
+                  "marginRight": "-8px",
+                  "paddingBottom": "6px",
+                  "paddingLeft": "8px",
+                  "paddingRight": "8px",
+                  "paddingTop": "6px"
+                 },
+                 "blockId": "sp-side-filter-option",
+                 "blockName": "Sidebar filter choice",
+                 "children": null,
+                 "classes": [
+                  "rv-filter-option"
+                 ],
+                 "clientScript": {},
+                 "componentVersion": null,
+                 "customAttributes": {},
+                 "dataKey": {
+                  "comesFrom": "dataScript",
+                  "key": "control",
+                  "property": "innerHTML",
+                  "type": "key"
+                 },
+                 "draggable": false,
+                 "dynamicValues": [],
+                 "element": "label",
+                 "elementBeforeConversion": null,
+                 "extendedFromComponent": null,
+                 "innerHTML": "Filter choice",
+                 "innerText": null,
+                 "isChildOfComponent": null,
+                 "isRepeaterBlock": false,
+                 "mobileStyles": {},
+                 "originalElement": null,
+                 "props": {},
+                 "referenceBlockId": null,
+                 "tabletStyles": {},
+                 "visibilityCondition": null
+                }
+               ],
+               "classes": [],
+               "clientScript": {},
+               "componentVersion": null,
+               "customAttributes": {},
+               "dataKey": {
+                "comesFrom": "dataScript",
+                "key": "ravi_products.filter_options"
+               },
+               "draggable": false,
+               "dynamicValues": [],
+               "element": "div",
+               "elementBeforeConversion": null,
+               "extendedFromComponent": null,
+               "innerHTML": null,
+               "innerText": null,
+               "isChildOfComponent": null,
+               "isRepeaterBlock": true,
+               "mobileStyles": {},
+               "originalElement": null,
+               "props": {},
+               "referenceBlockId": null,
+               "tabletStyles": {},
+               "visibilityCondition": null
+              }
+             ],
              "classes": [
-              "rv-input"
+              "rv-filter-group"
              ],
              "clientScript": {},
              "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": null,
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "fieldset",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": null,
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": null
+            },
+            {
+             "attributes": {
+              "type": "hidden",
+              "value": ""
+             },
+             "baseStyles": {},
+             "blockId": "sp-side-filter-segment",
+             "blockName": "Category (kept)",
+             "children": null,
+             "classes": [],
+             "clientScript": {},
+             "componentVersion": null,
              "customAttributes": {
-              "data-current": "",
-              "id": "rv-shop-show",
-              "name": "show"
+              "name": "segment"
              },
              "dataKey": {
               "comesFrom": "dataScript",
-              "key": "ravi_products.show",
-              "property": "data-current",
+              "key": "ravi_products.segment",
+              "property": "value",
               "type": "attribute"
              },
              "draggable": false,
              "dynamicValues": [],
-             "element": "select",
+             "element": "input",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": null,
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": {
+              "comesFrom": "dataScript",
+              "key": "ravi_products.segment"
+             }
+            },
+            {
+             "attributes": {
+              "type": "hidden",
+              "value": ""
+             },
+             "baseStyles": {},
+             "blockId": "sp-side-filter-q",
+             "blockName": "Search (kept)",
+             "children": null,
+             "classes": [],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {
+              "name": "q"
+             },
+             "dataKey": {
+              "comesFrom": "dataScript",
+              "key": "ravi_products.query",
+              "property": "value",
+              "type": "attribute"
+             },
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "input",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": null,
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": {
+              "comesFrom": "dataScript",
+              "key": "ravi_products.query"
+             }
+            },
+            {
+             "attributes": {},
+             "baseStyles": {
+              "alignItems": "center",
+              "columnGap": "16px",
+              "display": "flex",
+              "flexWrap": "wrap"
+             },
+             "blockId": "sp-side-filter-actions",
+             "blockName": "Sidebar filter actions",
+             "children": [
+              {
+               "attributes": {
+                "type": "submit"
+               },
+               "baseStyles": {
+                "marginTop": "12px"
+               },
+               "blockId": "sp-side-filter-apply",
+               "blockName": "Sidebar filter Apply (without script)",
+               "children": null,
+               "classes": [
+                "rv-btn",
+                "rv-side-filter-apply"
+               ],
+               "clientScript": {},
+               "componentVersion": null,
+               "customAttributes": {},
+               "dataKey": null,
+               "draggable": false,
+               "dynamicValues": [],
+               "element": "button",
+               "elementBeforeConversion": null,
+               "extendedFromComponent": null,
+               "innerHTML": "Apply",
+               "innerText": null,
+               "isChildOfComponent": null,
+               "isRepeaterBlock": false,
+               "mobileStyles": {},
+               "originalElement": null,
+               "props": {},
+               "referenceBlockId": null,
+               "tabletStyles": {},
+               "visibilityCondition": null
+              },
+              {
+               "attributes": {
+                "href": "/shop"
+               },
+               "baseStyles": {
+                "marginTop": "12px"
+               },
+               "blockId": "sp-side-filter-clear",
+               "blockName": "Sidebar Clear all",
+               "children": null,
+               "classes": [
+                "rv-link"
+               ],
+               "clientScript": {},
+               "componentVersion": null,
+               "customAttributes": {},
+               "dataKey": null,
+               "draggable": false,
+               "dynamicValues": [
+                {
+                 "comesFrom": "dataScript",
+                 "key": "ravi_products.clear_url",
+                 "property": "href",
+                 "type": "attribute"
+                }
+               ],
+               "element": "a",
+               "elementBeforeConversion": null,
+               "extendedFromComponent": null,
+               "innerHTML": "Clear all",
+               "innerText": null,
+               "isChildOfComponent": null,
+               "isRepeaterBlock": false,
+               "mobileStyles": {},
+               "originalElement": null,
+               "props": {},
+               "referenceBlockId": null,
+               "tabletStyles": {},
+               "visibilityCondition": {
+                "comesFrom": "dataScript",
+                "key": "ravi_products.has_filters"
+               }
+              }
+             ],
+             "classes": [],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": null,
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "div",
              "elementBeforeConversion": null,
              "extendedFromComponent": null,
              "innerHTML": null,
@@ -1049,7 +1286,137 @@
              "visibilityCondition": null
             }
            ],
-           "classes": [],
+           "classes": [
+            "rv-side-panel",
+            "rv-side-filter"
+           ],
+           "clientScript": {},
+           "componentVersion": null,
+           "customAttributes": {
+            "aria-label": "Filter products",
+            "id": "rv-shop-side-filter",
+            "method": "get"
+           },
+           "dataKey": null,
+           "draggable": false,
+           "dynamicValues": [],
+           "element": "form",
+           "elementBeforeConversion": null,
+           "extendedFromComponent": null,
+           "innerHTML": null,
+           "innerText": null,
+           "isChildOfComponent": null,
+           "isRepeaterBlock": false,
+           "mobileStyles": {},
+           "originalElement": null,
+           "props": {},
+           "referenceBlockId": null,
+           "tabletStyles": {
+            "marginTop": "18px"
+           },
+           "visibilityCondition": null
+          }
+         ],
+         "classes": [
+          "rv-shop-side"
+         ],
+         "clientScript": {},
+         "componentVersion": null,
+         "customAttributes": {
+          "aria-label": "Search and browse products"
+         },
+         "dataKey": null,
+         "draggable": false,
+         "dynamicValues": [],
+         "element": "aside",
+         "elementBeforeConversion": null,
+         "extendedFromComponent": null,
+         "innerHTML": null,
+         "innerText": null,
+         "isChildOfComponent": null,
+         "isRepeaterBlock": false,
+         "mobileStyles": {},
+         "originalElement": null,
+         "props": {},
+         "referenceBlockId": null,
+         "tabletStyles": {
+          "maxHeight": "none",
+          "overflowY": "visible",
+          "paddingBottom": "16px",
+          "paddingLeft": "16px",
+          "paddingRight": "16px",
+          "paddingTop": "16px",
+          "position": "relative",
+          "top": "auto"
+         },
+         "visibilityCondition": null
+        },
+        {
+         "attributes": {},
+         "baseStyles": {
+          "minWidth": "0px"
+         },
+         "blockId": "sp-main",
+         "blockName": "Products",
+         "children": [
+          {
+           "attributes": {},
+           "baseStyles": {
+            "alignItems": "center",
+            "display": "flex",
+            "flexWrap": "wrap",
+            "gap": "16px",
+            "justifyContent": "flex-end",
+            "marginBottom": "clamp(20px, 1.5625vw, 30px)"
+           },
+           "blockId": "sp-tools",
+           "blockName": "Product count row",
+           "children": [
+            {
+             "attributes": {},
+             "baseStyles": {
+              "color": "#6b625b",
+              "fontSize": "15px",
+              "margin": "0px"
+             },
+             "blockId": "sp-count",
+             "blockName": "Product count",
+             "children": null,
+             "classes": [
+              "rv-shop-count"
+             ],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": {
+              "comesFrom": "dataScript",
+              "key": "ravi_products.product_count",
+              "property": "innerHTML",
+              "type": "key"
+             },
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "p",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": "0 products",
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": {
+              "comesFrom": "dataScript",
+              "key": "ravi_products.has_products"
+             }
+            }
+           ],
+           "classes": [
+            "rv-shop-tools"
+           ],
            "clientScript": {},
            "componentVersion": null,
            "customAttributes": {},
@@ -1069,9 +1436,509 @@
            "referenceBlockId": null,
            "tabletStyles": {},
            "visibilityCondition": null
+          },
+          {
+           "attributes": {},
+           "baseStyles": {},
+           "blockId": "sp027",
+           "blockName": "No products",
+           "children": [
+            {
+             "attributes": {},
+             "baseStyles": {},
+             "blockId": "sp024",
+             "blockName": "No products heading",
+             "children": null,
+             "classes": [],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": null,
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "h2",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": "No products found",
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": null
+            },
+            {
+             "attributes": {},
+             "baseStyles": {},
+             "blockId": "sp025",
+             "blockName": "No products text",
+             "children": null,
+             "classes": [],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": null,
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "p",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": "Try another search, category or filter.",
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": null
+            },
+            {
+             "attributes": {
+              "href": "/shop"
+             },
+             "baseStyles": {},
+             "blockId": "sp026",
+             "blockName": "No products button",
+             "children": null,
+             "classes": [
+              "rv-btn"
+             ],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": null,
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "a",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": "View all products",
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": null
+            }
+           ],
+           "classes": [
+            "rv-empty"
+           ],
+           "clientScript": {},
+           "componentVersion": null,
+           "customAttributes": {},
+           "dataKey": null,
+           "draggable": false,
+           "dynamicValues": [],
+           "element": "div",
+           "elementBeforeConversion": null,
+           "extendedFromComponent": null,
+           "innerHTML": null,
+           "innerText": null,
+           "isChildOfComponent": null,
+           "isRepeaterBlock": false,
+           "mobileStyles": {},
+           "originalElement": null,
+           "props": {},
+           "referenceBlockId": null,
+           "tabletStyles": {},
+           "visibilityCondition": {
+            "comesFrom": "dataScript",
+            "key": "ravi_products.no_products"
+           }
+          },
+          {
+           "attributes": {},
+           "baseStyles": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "clamp(48px, 4.1667vw, 80px)"
+           },
+           "blockId": "sp-groups",
+           "blockName": "Products by category",
+           "children": [
+            {
+             "attributes": {},
+             "baseStyles": {},
+             "blockId": "sp-group",
+             "blockName": "Category",
+             "children": [
+              {
+               "attributes": {},
+               "baseStyles": {
+                "alignItems": "center",
+                "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
+                "display": "flex",
+                "fontFamily": "Grenze",
+                "fontSize": "clamp(28px, 1.9792vw, 38px)",
+                "fontVariantCaps": "small-caps",
+                "fontWeight": "600",
+                "gap": "20px",
+                "lineHeight": "1.1",
+                "marginBottom": "clamp(20px, 1.5625vw, 30px)",
+                "marginTop": "0px"
+               },
+               "blockId": "sp-group-title",
+               "blockName": "Category name",
+               "children": null,
+               "classes": [
+                "rv-shop-group-title"
+               ],
+               "clientScript": {},
+               "componentVersion": null,
+               "customAttributes": {},
+               "dataKey": {
+                "comesFrom": "dataScript",
+                "key": "title",
+                "property": "innerHTML",
+                "type": "key"
+               },
+               "draggable": false,
+               "dynamicValues": [],
+               "element": "h2",
+               "elementBeforeConversion": null,
+               "extendedFromComponent": null,
+               "innerHTML": "Category",
+               "innerText": null,
+               "isChildOfComponent": null,
+               "isRepeaterBlock": false,
+               "mobileStyles": {
+                "fontSize": "26px",
+                "gap": "14px",
+                "marginBottom": "18px"
+               },
+               "originalElement": null,
+               "props": {},
+               "referenceBlockId": null,
+               "tabletStyles": {},
+               "visibilityCondition": {
+                "comesFrom": "dataScript",
+                "key": "has_title"
+               }
+              },
+              {
+               "attributes": {},
+               "baseStyles": {
+                "columnGap": "clamp(20px, 2.0833vw, 40px)",
+                "display": "grid",
+                "gridTemplateColumns": "repeat(auto-fill, minmax(min(100%, 240px), 1fr))",
+                "position": "relative",
+                "rowGap": "clamp(36px, 3.3333vw, 64px)",
+                "zIndex": "1"
+               },
+               "blockId": "sp-grid",
+               "blockName": "Products",
+               "children": [
+                {
+                 "attributes": {},
+                 "baseStyles": {},
+                 "blockId": "sp-grid-f194e3a1",
+                 "blockName": "Ravi Product Card",
+                 "children": [
+                  {
+                   "attributes": {},
+                   "baseStyles": {},
+                   "blockId": "sp-grid-a92ea9c6",
+                   "blockName": null,
+                   "children": [
+                    {
+                     "attributes": {},
+                     "baseStyles": {},
+                     "blockId": "sp-grid-ebcc7183",
+                     "blockName": null,
+                     "children": [
+                      {
+                       "attributes": {},
+                       "baseStyles": {},
+                       "blockId": "sp-grid-d96d5ca8",
+                       "blockName": null,
+                       "children": null,
+                       "classes": [],
+                       "clientScript": {},
+                       "componentVersion": null,
+                       "customAttributes": {},
+                       "dataKey": null,
+                       "draggable": false,
+                       "dynamicValues": [],
+                       "element": null,
+                       "elementBeforeConversion": null,
+                       "extendedFromComponent": null,
+                       "innerHTML": null,
+                       "innerText": null,
+                       "isChildOfComponent": "ravi-product-card",
+                       "isRepeaterBlock": false,
+                       "mobileStyles": {},
+                       "originalElement": null,
+                       "props": {},
+                       "referenceBlockId": "rc-image",
+                       "tabletStyles": {},
+                       "visibilityCondition": null
+                      }
+                     ],
+                     "classes": [],
+                     "clientScript": {},
+                     "componentVersion": null,
+                     "customAttributes": {},
+                     "dataKey": null,
+                     "draggable": false,
+                     "dynamicValues": [],
+                     "element": null,
+                     "elementBeforeConversion": null,
+                     "extendedFromComponent": null,
+                     "innerHTML": null,
+                     "innerText": null,
+                     "isChildOfComponent": "ravi-product-card",
+                     "isRepeaterBlock": false,
+                     "mobileStyles": {},
+                     "originalElement": null,
+                     "props": {},
+                     "referenceBlockId": "rc-image-link",
+                     "tabletStyles": {},
+                     "visibilityCondition": null
+                    },
+                    {
+                     "attributes": {},
+                     "baseStyles": {},
+                     "blockId": "sp-grid-054f0dc8",
+                     "blockName": null,
+                     "children": [
+                      {
+                       "attributes": {},
+                       "baseStyles": {},
+                       "blockId": "sp-grid-0cf4a95d",
+                       "blockName": null,
+                       "children": null,
+                       "classes": [],
+                       "clientScript": {},
+                       "componentVersion": null,
+                       "customAttributes": {},
+                       "dataKey": null,
+                       "draggable": false,
+                       "dynamicValues": [],
+                       "element": null,
+                       "elementBeforeConversion": null,
+                       "extendedFromComponent": null,
+                       "innerHTML": null,
+                       "innerText": null,
+                       "isChildOfComponent": "ravi-product-card",
+                       "isRepeaterBlock": false,
+                       "mobileStyles": {},
+                       "originalElement": null,
+                       "props": {},
+                       "referenceBlockId": "rc-quick",
+                       "tabletStyles": {},
+                       "visibilityCondition": null
+                      }
+                     ],
+                     "classes": [],
+                     "clientScript": {},
+                     "componentVersion": null,
+                     "customAttributes": {},
+                     "dataKey": null,
+                     "draggable": false,
+                     "dynamicValues": [],
+                     "element": null,
+                     "elementBeforeConversion": null,
+                     "extendedFromComponent": null,
+                     "innerHTML": null,
+                     "innerText": null,
+                     "isChildOfComponent": "ravi-product-card",
+                     "isRepeaterBlock": false,
+                     "mobileStyles": {},
+                     "originalElement": null,
+                     "props": {},
+                     "referenceBlockId": "rc-actions",
+                     "tabletStyles": {},
+                     "visibilityCondition": null
+                    }
+                   ],
+                   "classes": [],
+                   "clientScript": {},
+                   "componentVersion": null,
+                   "customAttributes": {},
+                   "dataKey": null,
+                   "draggable": false,
+                   "dynamicValues": [],
+                   "element": null,
+                   "elementBeforeConversion": null,
+                   "extendedFromComponent": null,
+                   "innerHTML": null,
+                   "innerText": null,
+                   "isChildOfComponent": "ravi-product-card",
+                   "isRepeaterBlock": false,
+                   "mobileStyles": {},
+                   "originalElement": null,
+                   "props": {},
+                   "referenceBlockId": "rc-media",
+                   "tabletStyles": {},
+                   "visibilityCondition": null
+                  },
+                  {
+                   "attributes": {},
+                   "baseStyles": {},
+                   "blockId": "sp-grid-21d656f0",
+                   "blockName": null,
+                   "children": null,
+                   "classes": [],
+                   "clientScript": {},
+                   "componentVersion": null,
+                   "customAttributes": {},
+                   "dataKey": null,
+                   "draggable": false,
+                   "dynamicValues": [],
+                   "element": null,
+                   "elementBeforeConversion": null,
+                   "extendedFromComponent": null,
+                   "innerHTML": null,
+                   "innerText": null,
+                   "isChildOfComponent": "ravi-product-card",
+                   "isRepeaterBlock": false,
+                   "mobileStyles": {},
+                   "originalElement": null,
+                   "props": {},
+                   "referenceBlockId": "rc-title",
+                   "tabletStyles": {},
+                   "visibilityCondition": null
+                  },
+                  {
+                   "attributes": {},
+                   "baseStyles": {},
+                   "blockId": "sp-grid-67a6add9",
+                   "blockName": null,
+                   "children": null,
+                   "classes": [],
+                   "clientScript": {},
+                   "componentVersion": null,
+                   "customAttributes": {},
+                   "dataKey": {
+                    "comesFrom": "dataScript",
+                    "key": "short_description",
+                    "property": "innerHTML",
+                    "type": "key"
+                   },
+                   "draggable": false,
+                   "dynamicValues": [],
+                   "element": null,
+                   "elementBeforeConversion": null,
+                   "extendedFromComponent": null,
+                   "innerHTML": null,
+                   "innerText": null,
+                   "isChildOfComponent": "ravi-product-card",
+                   "isRepeaterBlock": false,
+                   "mobileStyles": {},
+                   "originalElement": null,
+                   "props": {},
+                   "referenceBlockId": "rc-summary",
+                   "tabletStyles": {},
+                   "visibilityCondition": null
+                  }
+                 ],
+                 "classes": [],
+                 "clientScript": {},
+                 "componentVersion": null,
+                 "customAttributes": {},
+                 "dataKey": null,
+                 "draggable": false,
+                 "dynamicValues": [],
+                 "element": "div",
+                 "elementBeforeConversion": null,
+                 "extendedFromComponent": "ravi-product-card",
+                 "innerHTML": null,
+                 "innerText": null,
+                 "isChildOfComponent": null,
+                 "isRepeaterBlock": false,
+                 "mobileStyles": {},
+                 "originalElement": null,
+                 "props": {},
+                 "referenceBlockId": null,
+                 "tabletStyles": {},
+                 "visibilityCondition": null
+                }
+               ],
+               "classes": [
+                "rv-product-grid"
+               ],
+               "customAttributes": {},
+               "dataKey": {
+                "comesFrom": "dataScript",
+                "key": "products"
+               },
+               "element": "div",
+               "isRepeaterBlock": true,
+               "mobileStyles": {
+                "columnGap": "14px",
+                "gridTemplateColumns": "repeat(2, minmax(0, 1fr))",
+                "rowGap": "32px"
+               },
+               "tabletStyles": {},
+               "visibilityCondition": null
+              }
+             ],
+             "classes": [
+              "rv-shop-group"
+             ],
+             "clientScript": {},
+             "componentVersion": null,
+             "customAttributes": {},
+             "dataKey": null,
+             "draggable": false,
+             "dynamicValues": [],
+             "element": "div",
+             "elementBeforeConversion": null,
+             "extendedFromComponent": null,
+             "innerHTML": null,
+             "innerText": null,
+             "isChildOfComponent": null,
+             "isRepeaterBlock": false,
+             "mobileStyles": {},
+             "originalElement": null,
+             "props": {},
+             "referenceBlockId": null,
+             "tabletStyles": {},
+             "visibilityCondition": null
+            }
+           ],
+           "classes": [],
+           "clientScript": {},
+           "componentVersion": null,
+           "customAttributes": {},
+           "dataKey": {
+            "comesFrom": "dataScript",
+            "key": "ravi_products.groups"
+           },
+           "draggable": false,
+           "dynamicValues": [],
+           "element": "div",
+           "elementBeforeConversion": null,
+           "extendedFromComponent": null,
+           "innerHTML": null,
+           "innerText": null,
+           "isChildOfComponent": null,
+           "isRepeaterBlock": true,
+           "mobileStyles": {
+            "gap": "44px"
+           },
+           "originalElement": null,
+           "props": {},
+           "referenceBlockId": null,
+           "tabletStyles": {},
+           "visibilityCondition": {
+            "comesFrom": "dataScript",
+            "key": "ravi_products.has_products"
+           }
           }
          ],
-         "classes": [],
+         "classes": [
+          "rv-shop-main"
+         ],
          "clientScript": {},
          "componentVersion": null,
          "customAttributes": {},
@@ -1091,127 +1958,11 @@
          "referenceBlockId": null,
          "tabletStyles": {},
          "visibilityCondition": null
-        },
-        {
-         "attributes": {},
-         "baseStyles": {},
-         "blockId": "sp027",
-         "blockName": "No products",
-         "children": [
-          {
-           "attributes": {},
-           "baseStyles": {},
-           "blockId": "sp024",
-           "blockName": "No products heading",
-           "children": null,
-           "classes": [],
-           "clientScript": {},
-           "componentVersion": null,
-           "customAttributes": {},
-           "dataKey": null,
-           "draggable": false,
-           "dynamicValues": [],
-           "element": "h2",
-           "elementBeforeConversion": null,
-           "extendedFromComponent": null,
-           "innerHTML": "No products found",
-           "innerText": null,
-           "isChildOfComponent": null,
-           "isRepeaterBlock": false,
-           "mobileStyles": {},
-           "originalElement": null,
-           "props": {},
-           "referenceBlockId": null,
-           "tabletStyles": {},
-           "visibilityCondition": null
-          },
-          {
-           "attributes": {},
-           "baseStyles": {},
-           "blockId": "sp025",
-           "blockName": "No products text",
-           "children": null,
-           "classes": [],
-           "clientScript": {},
-           "componentVersion": null,
-           "customAttributes": {},
-           "dataKey": null,
-           "draggable": false,
-           "dynamicValues": [],
-           "element": "p",
-           "elementBeforeConversion": null,
-           "extendedFromComponent": null,
-           "innerHTML": "Try another category or search term.",
-           "innerText": null,
-           "isChildOfComponent": null,
-           "isRepeaterBlock": false,
-           "mobileStyles": {},
-           "originalElement": null,
-           "props": {},
-           "referenceBlockId": null,
-           "tabletStyles": {},
-           "visibilityCondition": null
-          },
-          {
-           "attributes": {
-            "href": "/shop"
-           },
-           "baseStyles": {},
-           "blockId": "sp026",
-           "blockName": "No products button",
-           "children": null,
-           "classes": [
-            "rv-btn"
-           ],
-           "clientScript": {},
-           "componentVersion": null,
-           "customAttributes": {},
-           "dataKey": null,
-           "draggable": false,
-           "dynamicValues": [],
-           "element": "a",
-           "elementBeforeConversion": null,
-           "extendedFromComponent": null,
-           "innerHTML": "View all products",
-           "innerText": null,
-           "isChildOfComponent": null,
-           "isRepeaterBlock": false,
-           "mobileStyles": {},
-           "originalElement": null,
-           "props": {},
-           "referenceBlockId": null,
-           "tabletStyles": {},
-           "visibilityCondition": null
-          }
-         ],
-         "classes": [
-          "rv-empty"
-         ],
-         "clientScript": {},
-         "componentVersion": null,
-         "customAttributes": {},
-         "dataKey": null,
-         "draggable": false,
-         "dynamicValues": [],
-         "element": "div",
-         "elementBeforeConversion": null,
-         "extendedFromComponent": null,
-         "innerHTML": null,
-         "innerText": null,
-         "isChildOfComponent": null,
-         "isRepeaterBlock": false,
-         "mobileStyles": {},
-         "originalElement": null,
-         "props": {},
-         "referenceBlockId": null,
-         "tabletStyles": {},
-         "visibilityCondition": {
-          "comesFrom": "dataScript",
-          "key": "ravi_products.no_products"
-         }
         }
        ],
-       "classes": [],
+       "classes": [
+        "rv-shop-layout"
+       ],
        "clientScript": {},
        "componentVersion": null,
        "customAttributes": {},
@@ -1225,630 +1976,15 @@
        "innerText": null,
        "isChildOfComponent": null,
        "isRepeaterBlock": false,
-       "mobileStyles": {
-        "marginLeft": "0px",
-        "marginRight": "0px"
-       },
+       "mobileStyles": {},
        "originalElement": null,
        "props": {},
        "referenceBlockId": null,
-       "tabletStyles": {},
+       "tabletStyles": {
+        "gridTemplateColumns": "minmax(0, 1fr)",
+        "rowGap": "8px"
+       },
        "visibilityCondition": null
-      },
-      {
-       "attributes": {},
-       "baseStyles": {
-        "marginLeft": "calc(-1 * clamp(32px, 5.3125vw, 102px))",
-        "marginRight": "calc(-1 * clamp(32px, 5.3125vw, 102px))",
-        "position": "relative",
-        "zIndex": "1"
-       },
-       "blockId": "sp-groups",
-       "blockName": "Products by Item Group",
-       "children": [
-        {
-         "attributes": {},
-         "baseStyles": {},
-         "blockId": "sp-hm-group",
-         "blockName": null,
-         "children": [
-          {
-           "attributes": {},
-           "baseStyles": {
-            "alignItems": "center",
-            "backgroundColor": "var(--60fe1249-9497-475b-bc74-d495896b7b3c)",
-            "boxShadow": "5px 7px 14px rgba(0, 0, 0, 0.22)",
-            "display": "flex",
-            "height": "clamp(58px, 5.5833vw, 107.2px)",
-            "marginLeft": "clamp(16px, 3.7083vw, 71.2px)",
-            "marginRight": "clamp(16px, 3.8333vw, 73.6px)",
-            "marginTop": "clamp(28px, 3.5417vw, 68px)",
-            "paddingLeft": "clamp(18px, 1.4062vw, 27px)",
-            "paddingRight": "clamp(18px, 1.4062vw, 27px)"
-           },
-           "blockId": "sp-hm-group-bar",
-           "blockName": null,
-           "children": [
-            {
-             "attributes": {},
-             "baseStyles": {
-              "color": "#000000",
-              "fontFamily": "Livvic",
-              "fontSize": "clamp(16px, 1.7781vw, 34.1px)",
-              "fontWeight": "700",
-              "lineHeight": "1.3",
-              "marginBottom": "0px",
-              "marginTop": "0px",
-              "position": "relative"
-             },
-             "blockId": "sp-hm-group-title",
-             "blockName": null,
-             "children": null,
-             "classes": [
-              "rv-group-title"
-             ],
-             "clientScript": {},
-             "componentVersion": null,
-             "customAttributes": {},
-             "dataKey": {
-              "comesFrom": "dataScript",
-              "key": "title",
-              "property": "innerHTML",
-              "type": "key"
-             },
-             "draggable": false,
-             "dynamicValues": [],
-             "element": "h3",
-             "elementBeforeConversion": null,
-             "extendedFromComponent": null,
-             "innerHTML": "Category",
-             "innerText": null,
-             "isChildOfComponent": null,
-             "isRepeaterBlock": false,
-             "mobileStyles": {},
-             "originalElement": null,
-             "props": {},
-             "referenceBlockId": null,
-             "tabletStyles": {
-              "fontSize": "17px"
-             },
-             "visibilityCondition": null
-            }
-           ],
-           "classes": [
-            "rv-group-bar"
-           ],
-           "clientScript": {},
-           "componentVersion": null,
-           "customAttributes": {},
-           "dataKey": null,
-           "draggable": false,
-           "dynamicValues": [],
-           "element": "div",
-           "elementBeforeConversion": null,
-           "extendedFromComponent": null,
-           "innerHTML": null,
-           "innerText": null,
-           "isChildOfComponent": null,
-           "isRepeaterBlock": false,
-           "mobileStyles": {},
-           "originalElement": null,
-           "props": {},
-           "referenceBlockId": null,
-           "tabletStyles": {},
-           "visibilityCondition": null
-          },
-          {
-           "attributes": {},
-           "baseStyles": {
-            "marginTop": "clamp(24px, 1.7708vw, 34px)",
-            "position": "relative",
-            "width": "100%"
-           },
-           "blockId": "sp-hm079",
-           "blockName": "Products carousel",
-           "children": [
-            {
-             "attributes": {},
-             "baseStyles": {
-              "display": "flex",
-              "gap": "clamp(18px, 2.6719vw, 51.3px)",
-              "overflowX": "auto",
-              "paddingBottom": "clamp(8px, 0.8333vw, 16px)",
-              "paddingLeft": "clamp(48px, 5.5365vw, 106.3px)",
-              "paddingRight": "clamp(48px, 5.5365vw, 106.3px)",
-              "scrollPaddingLeft": "clamp(48px, 5.5365vw, 106.3px)"
-             },
-             "blockId": "sp-hm076",
-             "blockName": "Products",
-             "children": [
-              {
-               "attributes": {},
-               "baseStyles": {},
-               "blockId": "sp-f194e3a1",
-               "blockName": "Ravi Product Card",
-               "children": [
-                {
-                 "attributes": {},
-                 "baseStyles": {},
-                 "blockId": "sp-a92ea9c6",
-                 "blockName": null,
-                 "children": [
-                  {
-                   "attributes": {},
-                   "baseStyles": {},
-                   "blockId": "sp-ebcc7183",
-                   "blockName": null,
-                   "children": [
-                    {
-                     "attributes": {},
-                     "baseStyles": {},
-                     "blockId": "sp-d96d5ca8",
-                     "blockName": null,
-                     "children": null,
-                     "classes": [],
-                     "clientScript": {},
-                     "componentVersion": null,
-                     "customAttributes": {},
-                     "dataKey": null,
-                     "draggable": false,
-                     "dynamicValues": [],
-                     "element": null,
-                     "elementBeforeConversion": null,
-                     "extendedFromComponent": null,
-                     "innerHTML": null,
-                     "innerText": null,
-                     "isChildOfComponent": "ravi-product-card",
-                     "isRepeaterBlock": false,
-                     "mobileStyles": {},
-                     "originalElement": null,
-                     "props": {},
-                     "referenceBlockId": "rc-image",
-                     "tabletStyles": {},
-                     "visibilityCondition": null
-                    }
-                   ],
-                   "classes": [],
-                   "clientScript": {},
-                   "componentVersion": null,
-                   "customAttributes": {},
-                   "dataKey": null,
-                   "draggable": false,
-                   "dynamicValues": [],
-                   "element": null,
-                   "elementBeforeConversion": null,
-                   "extendedFromComponent": null,
-                   "innerHTML": null,
-                   "innerText": null,
-                   "isChildOfComponent": "ravi-product-card",
-                   "isRepeaterBlock": false,
-                   "mobileStyles": {},
-                   "originalElement": null,
-                   "props": {},
-                   "referenceBlockId": "rc-image-link",
-                   "tabletStyles": {},
-                   "visibilityCondition": null
-                  },
-                  {
-                   "attributes": {},
-                   "baseStyles": {},
-                   "blockId": "sp-054f0dc8",
-                   "blockName": null,
-                   "children": [
-                    {
-                     "attributes": {},
-                     "baseStyles": {},
-                     "blockId": "sp-0cf4a95d",
-                     "blockName": null,
-                     "children": null,
-                     "classes": [],
-                     "clientScript": {},
-                     "componentVersion": null,
-                     "customAttributes": {},
-                     "dataKey": null,
-                     "draggable": false,
-                     "dynamicValues": [],
-                     "element": null,
-                     "elementBeforeConversion": null,
-                     "extendedFromComponent": null,
-                     "innerHTML": null,
-                     "innerText": null,
-                     "isChildOfComponent": "ravi-product-card",
-                     "isRepeaterBlock": false,
-                     "mobileStyles": {},
-                     "originalElement": null,
-                     "props": {},
-                     "referenceBlockId": "rc-quick",
-                     "tabletStyles": {},
-                     "visibilityCondition": null
-                    }
-                   ],
-                   "classes": [],
-                   "clientScript": {},
-                   "componentVersion": null,
-                   "customAttributes": {},
-                   "dataKey": null,
-                   "draggable": false,
-                   "dynamicValues": [],
-                   "element": null,
-                   "elementBeforeConversion": null,
-                   "extendedFromComponent": null,
-                   "innerHTML": null,
-                   "innerText": null,
-                   "isChildOfComponent": "ravi-product-card",
-                   "isRepeaterBlock": false,
-                   "mobileStyles": {},
-                   "originalElement": null,
-                   "props": {},
-                   "referenceBlockId": "rc-actions",
-                   "tabletStyles": {},
-                   "visibilityCondition": null
-                  }
-                 ],
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": null,
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": null,
-                 "innerText": null,
-                 "isChildOfComponent": "ravi-product-card",
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": "rc-media",
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                },
-                {
-                 "attributes": {},
-                 "baseStyles": {},
-                 "blockId": "sp-21d656f0",
-                 "blockName": null,
-                 "children": null,
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": null,
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": null,
-                 "innerText": null,
-                 "isChildOfComponent": "ravi-product-card",
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": "rc-title",
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                },
-                {
-                 "attributes": {},
-                 "baseStyles": {},
-                 "blockId": "sp-cd4ab45e",
-                 "blockName": null,
-                 "children": null,
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": null,
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": null,
-                 "innerText": null,
-                 "isChildOfComponent": "ravi-product-card",
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": "rc-size",
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                },
-                {
-                 "attributes": {},
-                 "baseStyles": {},
-                 "blockId": "sp-67a6add9",
-                 "blockName": null,
-                 "children": null,
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": {
-                  "comesFrom": "dataScript",
-                  "key": "short_description",
-                  "property": "innerHTML",
-                  "type": "key"
-                 },
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": null,
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": null,
-                 "innerText": null,
-                 "isChildOfComponent": "ravi-product-card",
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": "rc-summary",
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                }
-               ],
-               "classes": [],
-               "clientScript": {},
-               "componentVersion": null,
-               "customAttributes": {},
-               "dataKey": null,
-               "draggable": false,
-               "dynamicValues": [],
-               "element": "div",
-               "elementBeforeConversion": null,
-               "extendedFromComponent": "ravi-product-card",
-               "innerHTML": null,
-               "innerText": null,
-               "isChildOfComponent": null,
-               "isRepeaterBlock": false,
-               "mobileStyles": {},
-               "originalElement": null,
-               "props": {},
-               "referenceBlockId": null,
-               "tabletStyles": {},
-               "visibilityCondition": null
-              }
-             ],
-             "classes": [
-              "rv-track"
-             ],
-             "clientScript": {},
-             "componentVersion": null,
-             "customAttributes": {
-              "aria-label": "Products",
-              "tabindex": "0"
-             },
-             "dataKey": {
-              "comesFrom": "dataScript",
-              "key": "products"
-             },
-             "draggable": false,
-             "dynamicValues": [],
-             "element": "div",
-             "elementBeforeConversion": null,
-             "extendedFromComponent": null,
-             "innerHTML": null,
-             "innerText": null,
-             "isChildOfComponent": null,
-             "isRepeaterBlock": true,
-             "mobileStyles": {
-              "paddingLeft": "44px",
-              "paddingRight": "44px",
-              "scrollPaddingLeft": "44px"
-             },
-             "originalElement": null,
-             "props": {},
-             "referenceBlockId": null,
-             "tabletStyles": {},
-             "visibilityCondition": null
-            },
-            {
-             "attributes": {
-              "type": "button"
-             },
-             "baseStyles": {
-              "backgroundColor": "#FFFFFF",
-              "borderColor": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
-              "borderRadius": "50%",
-              "borderStyle": "solid",
-              "borderWidth": "1.5px",
-              "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
-              "height": "clamp(38px, 2.3333vw, 44.8px)",
-              "left": "clamp(6px, 2.3854vw, 45.8px)",
-              "paddingBottom": "0px",
-              "paddingLeft": "0px",
-              "paddingRight": "0px",
-              "paddingTop": "0px",
-              "position": "absolute",
-              "top": "clamp(115px, 9.1146vw, 175px)",
-              "transform": "translateY(-50%)",
-              "width": "clamp(38px, 2.3333vw, 44.8px)",
-              "zIndex": "5"
-             },
-             "blockId": "sp-hm077",
-             "blockName": "Products previous",
-             "children": null,
-             "classes": [
-              "rv-arrow"
-             ],
-             "clientScript": {},
-             "componentVersion": null,
-             "customAttributes": {
-              "aria-label": "Previous",
-              "data-rv-prev": ""
-             },
-             "dataKey": null,
-             "draggable": false,
-             "dynamicValues": [],
-             "element": "button",
-             "elementBeforeConversion": null,
-             "extendedFromComponent": null,
-             "innerHTML": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\" stroke-width=\"1.6\"><path d=\"M14.5 5.5 8 12l6.5 6.5\"/></svg>",
-             "innerText": null,
-             "isChildOfComponent": null,
-             "isRepeaterBlock": false,
-             "mobileStyles": {
-              "left": "4px"
-             },
-             "originalElement": null,
-             "props": {},
-             "referenceBlockId": null,
-             "tabletStyles": {
-              "height": "38px",
-              "width": "38px"
-             },
-             "visibilityCondition": null
-            },
-            {
-             "attributes": {
-              "type": "button"
-             },
-             "baseStyles": {
-              "backgroundColor": "#FFFFFF",
-              "borderColor": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
-              "borderRadius": "50%",
-              "borderStyle": "solid",
-              "borderWidth": "1.5px",
-              "color": "var(--dc7113f1-800b-448e-a713-f593faf051e8)",
-              "height": "clamp(38px, 2.3333vw, 44.8px)",
-              "paddingBottom": "0px",
-              "paddingLeft": "0px",
-              "paddingRight": "0px",
-              "paddingTop": "0px",
-              "position": "absolute",
-              "right": "clamp(6px, 2.3854vw, 45.8px)",
-              "top": "clamp(115px, 9.1146vw, 175px)",
-              "transform": "translateY(-50%)",
-              "width": "clamp(38px, 2.3333vw, 44.8px)",
-              "zIndex": "5"
-             },
-             "blockId": "sp-hm078",
-             "blockName": "Products next",
-             "children": null,
-             "classes": [
-              "rv-arrow"
-             ],
-             "clientScript": {},
-             "componentVersion": null,
-             "customAttributes": {
-              "aria-label": "Next",
-              "data-rv-next": ""
-             },
-             "dataKey": null,
-             "draggable": false,
-             "dynamicValues": [],
-             "element": "button",
-             "elementBeforeConversion": null,
-             "extendedFromComponent": null,
-             "innerHTML": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\" stroke-width=\"1.6\"><path d=\"M9.5 5.5 16 12l-6.5 6.5\"/></svg>",
-             "innerText": null,
-             "isChildOfComponent": null,
-             "isRepeaterBlock": false,
-             "mobileStyles": {
-              "right": "4px"
-             },
-             "originalElement": null,
-             "props": {},
-             "referenceBlockId": null,
-             "tabletStyles": {
-              "height": "38px",
-              "width": "38px"
-             },
-             "visibilityCondition": null
-            }
-           ],
-           "classes": [],
-           "clientScript": {},
-           "componentVersion": null,
-           "customAttributes": {
-            "data-rv-carousel": ""
-           },
-           "dataKey": null,
-           "draggable": false,
-           "dynamicValues": [],
-           "element": "div",
-           "elementBeforeConversion": null,
-           "extendedFromComponent": null,
-           "innerHTML": null,
-           "innerText": null,
-           "isChildOfComponent": null,
-           "isRepeaterBlock": false,
-           "mobileStyles": {},
-           "originalElement": null,
-           "props": {},
-           "referenceBlockId": null,
-           "tabletStyles": {},
-           "visibilityCondition": null
-          }
-         ],
-         "classes": [
-          "rv-product-group"
-         ],
-         "clientScript": {},
-         "componentVersion": null,
-         "customAttributes": {},
-         "dataKey": null,
-         "draggable": false,
-         "dynamicValues": [
-          {
-           "comesFrom": "dataScript",
-           "key": "anchor",
-           "property": "id",
-           "type": "attribute"
-          }
-         ],
-         "element": "div",
-         "elementBeforeConversion": null,
-         "extendedFromComponent": null,
-         "innerHTML": null,
-         "innerText": null,
-         "isChildOfComponent": null,
-         "isRepeaterBlock": false,
-         "mobileStyles": {},
-         "originalElement": null,
-         "props": {},
-         "referenceBlockId": null,
-         "tabletStyles": {},
-         "visibilityCondition": null
-        }
-       ],
-       "classes": [],
-       "clientScript": {},
-       "componentVersion": null,
-       "customAttributes": {
-        "aria-label": "Products by category"
-       },
-       "dataKey": {
-        "comesFrom": "dataScript",
-        "key": "ravi_products.sections"
-       },
-       "draggable": false,
-       "dynamicValues": [],
-       "element": "div",
-       "elementBeforeConversion": null,
-       "extendedFromComponent": null,
-       "innerHTML": null,
-       "innerText": null,
-       "isChildOfComponent": null,
-       "isRepeaterBlock": true,
-       "mobileStyles": {
-        "marginLeft": "-16px",
-        "marginRight": "-16px"
-       },
-       "originalElement": null,
-       "props": {},
-       "referenceBlockId": null,
-       "tabletStyles": {},
-       "visibilityCondition": {
-        "comesFrom": "dataScript",
-        "key": "ravi_products.has_products"
-       }
       }
      ],
      "classes": [],
@@ -2528,7 +2664,7 @@
  "is_standard": 1,
  "is_template": 0,
  "meta_description": "Shop Ravi Products online: pure ground spices, blended masalas, pickles and pastes, whole spices, rice and more.",
- "modified": "2026-12-07 16:16:57.182919",
+ "modified": "2026-12-10 18:00:00.000000",
  "modified_by": "Administrator",
  "name": "page-c89a89a7",
  "owner": "Administrator",

@@ -932,6 +932,7 @@
                "baseStyles": {
                 "height": "auto",
                 "left": "0%",
+                "opacity": "0.35",
                 "position": "absolute",
                 "top": "1.23%",
                 "width": "89.07%"
@@ -964,9 +965,7 @@
                "visibilityCondition": null
               },
               {
-               "attributes": {
-                "href": "/shop"
-               },
+               "attributes": {},
                "baseStyles": {
                 "height": "66.9%",
                 "left": "9.56%",
@@ -976,7 +975,7 @@
                 "zIndex": "1"
                },
                "blockId": "hm027",
-               "blockName": "Featured image link",
+               "blockName": "Featured image",
                "children": [
                 {
                  "attributes": {
@@ -1010,7 +1009,7 @@
                  "dynamicValues": [
                   {
                    "comesFrom": "dataScript",
-                   "key": "item_name",
+                   "key": "product_name",
                    "property": "alt",
                    "type": "attribute"
                   }
@@ -1034,12 +1033,6 @@
                "clientScript": {},
                "componentVersion": null,
                "customAttributes": {},
-               "dataKey": {
-                "comesFrom": "dataScript",
-                "key": "url",
-                "property": "href",
-                "type": "attribute"
-               },
                "draggable": false,
                "dynamicValues": [
                 {
@@ -1049,7 +1042,7 @@
                  "type": "style"
                 }
                ],
-               "element": "a",
+               "element": "div",
                "elementBeforeConversion": null,
                "extendedFromComponent": null,
                "innerHTML": null,
@@ -1142,7 +1135,7 @@
                "tabletStyles": {},
                "visibilityCondition": {
                 "comesFrom": "dataScript",
-                "key": "has_second"
+                "key": "second_image"
                }
               },
               {
@@ -1247,13 +1240,15 @@
                "blockId": "hm032",
                "blockName": "Featured name",
                "children": null,
-               "classes": [],
+               "classes": [
+                "rv-featured-title"
+               ],
                "clientScript": {},
                "componentVersion": null,
                "customAttributes": {},
                "dataKey": {
                 "comesFrom": "dataScript",
-                "key": "item_name",
+                "key": "product_name",
                 "property": "innerHTML",
                 "type": "key"
                },
@@ -1287,13 +1282,14 @@
               {
                "attributes": {},
                "baseStyles": {
-                "fontSize": "clamp(17px, 1.9370vw, 37.2px)",
+                "fontSize": "clamp(16px, 1.6302vw, 31.3px)",
+                "lineHeight": "1.35",
                 "marginBottom": "0px",
-                "marginTop": "clamp(8px, 0.7292vw, 14px)",
-                "minHeight": "1em"
+                "marginTop": "clamp(16px, 1.6667vw, 32px)",
+                "maxWidth": "clamp(420px, 46.8750vw, 900px)"
                },
-               "blockId": "hm033",
-               "blockName": "Featured size",
+               "blockId": "hm036",
+               "blockName": "Featured description text",
                "children": null,
                "classes": [],
                "clientScript": {},
@@ -1301,7 +1297,7 @@
                "customAttributes": {},
                "dataKey": {
                 "comesFrom": "dataScript",
-                "key": "pack_size",
+                "key": "short_description",
                 "property": "innerHTML",
                 "type": "key"
                },
@@ -1310,7 +1306,7 @@
                "element": "p",
                "elementBeforeConversion": null,
                "extendedFromComponent": null,
-               "innerHTML": "Nett weight/size",
+               "innerHTML": "",
                "innerText": null,
                "isChildOfComponent": null,
                "isRepeaterBlock": false,
@@ -1319,173 +1315,13 @@
                "props": {},
                "referenceBlockId": null,
                "tabletStyles": {
-                "fontSize": "18px"
+                "fontSize": "17px",
+                "lineHeight": "1.4"
                },
-               "visibilityCondition": null
-              },
-              {
-               "attributes": {},
-               "baseStyles": {
-                "marginTop": "clamp(24px, 5.0000vw, 96px)",
-                "maxWidth": "clamp(420px, 46.8750vw, 900px)"
-               },
-               "blockId": "hm037",
-               "blockName": "Featured ingredients",
-               "children": [
-                {
-                 "attributes": {},
-                 "baseStyles": {
-                  "fontSize": "clamp(16px, 1.6302vw, 31.3px)",
-                  "marginBottom": "0px",
-                  "marginTop": "0px"
-                 },
-                 "blockId": "hm035",
-                 "blockName": "Ingredients label",
-                 "children": null,
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": "p",
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": "<b>Ingredients/specifications</b>:",
-                 "innerText": null,
-                 "isChildOfComponent": null,
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": null,
-                 "tabletStyles": {
-                  "fontSize": "17px"
-                 },
-                 "visibilityCondition": null
-                },
-                {
-                 "attributes": {},
-                 "baseStyles": {
-                  "fontSize": "clamp(16px, 1.6302vw, 31.3px)",
-                  "lineHeight": "1.07",
-                  "marginBottom": "0px",
-                  "marginTop": "clamp(12px, 1.7708vw, 34px)"
-                 },
-                 "blockId": "hm036",
-                 "blockName": "Ingredients text",
-                 "children": null,
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": {
-                  "comesFrom": "dataScript",
-                  "key": "ingredients",
-                  "property": "innerHTML",
-                  "type": "key"
-                 },
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": "p",
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": "",
-                 "innerText": null,
-                 "isChildOfComponent": null,
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": null,
-                 "tabletStyles": {
-                  "fontSize": "17px",
-                  "lineHeight": "1.4"
-                 },
-                 "visibilityCondition": null
-                }
-               ],
-               "classes": [],
-               "clientScript": {},
-               "componentVersion": null,
-               "customAttributes": {},
-               "dataKey": null,
-               "draggable": false,
-               "dynamicValues": [],
-               "element": "div",
-               "elementBeforeConversion": null,
-               "extendedFromComponent": null,
-               "innerHTML": null,
-               "innerText": null,
-               "isChildOfComponent": null,
-               "isRepeaterBlock": false,
-               "mobileStyles": {},
-               "originalElement": null,
-               "props": {},
-               "referenceBlockId": null,
-               "tabletStyles": {},
                "visibilityCondition": {
                 "comesFrom": "dataScript",
-                "key": "has_ingredients"
+                "key": "short_description"
                }
-              },
-              {
-               "attributes": {
-                "href": "/shop"
-               },
-               "baseStyles": {
-                "alignItems": "center",
-                "backgroundColor": "#EF6824",
-                "borderRadius": "clamp(14px, 1.1979vw, 23px)",
-                "borderWidth": "0px",
-                "boxSizing": "border-box",
-                "color": "#FFFFFF",
-                "display": "inline-flex",
-                "fontSize": "clamp(18px, 2.1995vw, 42.2px)",
-                "fontWeight": "700",
-                "height": "clamp(54px, 5.5104vw, 105.8px)",
-                "justifyContent": "center",
-                "marginTop": "clamp(24px, 2.6042vw, 50px)",
-                "paddingBottom": "0px",
-                "paddingTop": "0px",
-                "textDecoration": "none",
-                "width": "clamp(190px, 16.2969vw, 312.9px)"
-               },
-               "blockId": "hm038",
-               "blockName": "Featured add to cart",
-               "children": null,
-               "classes": [
-                "rv-action"
-               ],
-               "clientScript": {},
-               "componentVersion": null,
-               "customAttributes": {},
-               "dataKey": {
-                "comesFrom": "dataScript",
-                "key": "url",
-                "property": "href",
-                "type": "attribute"
-               },
-               "draggable": false,
-               "dynamicValues": [],
-               "element": "a",
-               "elementBeforeConversion": null,
-               "extendedFromComponent": null,
-               "innerHTML": "View product",
-               "innerText": null,
-               "isChildOfComponent": null,
-               "isRepeaterBlock": false,
-               "mobileStyles": {},
-               "originalElement": null,
-               "props": {},
-               "referenceBlockId": null,
-               "tabletStyles": {
-                "fontSize": "19px",
-                "height": "56px",
-                "width": "200px"
-               },
-               "visibilityCondition": null
               }
              ],
              "classes": [],
@@ -3005,33 +2841,6 @@
                 {
                  "attributes": {},
                  "baseStyles": {},
-                 "blockId": "cd4ab45e",
-                 "blockName": null,
-                 "children": null,
-                 "classes": [],
-                 "clientScript": {},
-                 "componentVersion": null,
-                 "customAttributes": {},
-                 "dataKey": null,
-                 "draggable": false,
-                 "dynamicValues": [],
-                 "element": null,
-                 "elementBeforeConversion": null,
-                 "extendedFromComponent": null,
-                 "innerHTML": null,
-                 "innerText": null,
-                 "isChildOfComponent": "ravi-product-card",
-                 "isRepeaterBlock": false,
-                 "mobileStyles": {},
-                 "originalElement": null,
-                 "props": {},
-                 "referenceBlockId": "rc-size",
-                 "tabletStyles": {},
-                 "visibilityCondition": null
-                },
-                {
-                 "attributes": {},
-                 "baseStyles": {},
                  "blockId": "67a6add9",
                  "blockName": null,
                  "children": null,
@@ -3329,7 +3138,7 @@
        "clientScript": {},
        "componentVersion": null,
        "customAttributes": {
-        "aria-label": "Product categories"
+        "aria-label": "Products"
        },
        "dataKey": {
         "comesFrom": "dataScript",
@@ -6770,7 +6579,7 @@
  "is_standard": 1,
  "is_template": 0,
  "meta_description": "Ravi Products, Karnataka’s Pride since 1966: traditionally ground spices, masalas and pickles from Namma Bengaluru. Shop online.",
- "modified": "2026-12-07 16:16:57.053486",
+ "modified": "2026-12-10 18:30:00.000000",
  "modified_by": "Administrator",
  "name": "page-89d0c91b",
  "owner": "Administrator",

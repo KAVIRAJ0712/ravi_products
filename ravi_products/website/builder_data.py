@@ -4,24 +4,19 @@ Bindings read these keys as `ravi_products.<key>`. Bound text renders as raw HTM
 value that comes from a document is escaped here, except Text Editor content (sanitised on save).
 """
 
+from dataclasses import dataclass, replace
+from urllib.parse import urlencode
+
 import frappe
 from frappe import _
-from frappe.utils import cstr, escape_html, formatdate
+from frappe.utils import comma_and, cstr, escape_html, formatdate, strip_html_tags
 
-from ravi_products.shop.catalog import PLACEHOLDER_IMAGE, Catalog
-from ravi_products.shop.categories import CategoryTree, walk
+from ravi_products.shop import captcha
+from ravi_products.shop.catalog import HIGHLIGHTS, MAX_SEARCH, PLACEHOLDER_IMAGE, Catalog, parse_highlights
 from ravi_products.shop.settings import get_settings
 
 FEATURED_SLIDES = 8
 HOME_ROW_LENGTH = 24
-# The Products page's Show choices, each the products with one tick on the Item's Website tab:
-# URL value -> (heading, order). They follow the Website Display Order, except New Products, which
-# lists the newest first.
-SHOW_LISTS = {
-	"featured": ("Featured Products", "featured"),
-	"best-sellers": ("Best Sellers", "featured"),
-	"new": ("New Products", "newest"),
-}
 # Our Products rows on the home page. Featured products have their own slider higher up the page, where
 # a New Product tick shows as the New badge, so new products get no row of their own.
 HOME_ROWS = ("best-sellers",)
@@ -44,11 +39,10 @@ def ensure_csrf_token() -> None:
 
 def card(product: dict) -> dict:
 	return {
-		"item_code": product["item_code"],
-		"item_name": escape_html(product["item_name"]),
+		"route": product["route"],
+		"product_name": escape_html(product["product_name"]),
 		"url": product["url"],
-		"image": product["image"],
-		"pack_size": escape_html(product["pack_size"] or ""),
+		"image": escape_html(product["image"]),
 		"short_description": escape_html(product["short_description"]),
 		"is_new": bool(product["is_new"]),
 	}
@@ -56,10 +50,14 @@ def card(product: dict) -> dict:
 
 def home() -> dict:
 	catalog = Catalog()
-	featured = catalog.list_products(flag="featured", page_length=FEATURED_SLIDES)["products"]
-	sections = product_sections(catalog)
+	# one scan serves the Featured slider and the rows
+	highlighted = catalog.ordered(flag=("featured", *HOME_ROWS))
+	featured = catalog.describe_many(
+		[product for product in highlighted if product.featured][:FEATURED_SLIDES]
+	)
+	sections = product_sections(catalog, highlighted)
 	return {
-		"featured": featured_slides(featured),
+		"featured": [featured_slide(product) for product in featured],
 		"has_featured": bool(featured),
 		"product_sections": sections,
 		"has_product_sections": bool(sections),
@@ -70,69 +68,106 @@ def home() -> dict:
 	}
 
 
-def product_sections(catalog: Catalog) -> list[dict]:
+def product_sections(catalog: Catalog, highlighted: list) -> list[dict]:
 	"""A row per tick in HOME_ROWS, left out while no product has that tick. Its View all link opens
 	the same list on the Products page."""
 	sections = []
 	for show in HOME_ROWS:
-		title, sort = SHOW_LISTS[show]
-		products = catalog.list_products(flag=show, sort=sort, page_length=HOME_ROW_LENGTH)["products"]
+		field, title = HIGHLIGHTS[show]
+		products = [product for product in highlighted if product[field]][:HOME_ROW_LENGTH]
 		if products:
 			sections.append(
 				{
 					"title": escape_html(_(title)),
 					"url": f"/shop?show={show}",
-					"products": [card(product) for product in products],
+					"products": [card(catalog.brief(product)) for product in products],
 				}
 			)
 	return sections
 
 
-def top_groups(tree: CategoryTree) -> list:
-	"""The groups the category strip lists: those under the only top-level group (Finished Goods), or
-	the top-level groups when there are several."""
-	return tree.nodes[0].children if len(tree.nodes) == 1 else tree.nodes
+@dataclass(frozen=True)
+class ShopView:
+	"""The Products page's choices, as its URL gives them: a category's slug, the ticked filters (keys of
+	HIGHLIGHTS, in its order) and the search."""
+
+	segment: str = ""
+	filters: tuple[str, ...] = ()
+	query: str = ""
+
+	def params(self) -> dict:
+		"""The URL's parameters, empty for a choice not made."""
+		return {"segment": self.segment, "show": ",".join(self.filters), "q": self.query}
+
+	def url(self, **changes) -> str:
+		"""A Products page link with some choices changed, escaped for binding into an href."""
+		params = urlencode(
+			{key: value for key, value in replace(self, **changes).params().items() if value}, safe=","
+		)
+		return escape_html(f"/shop?{params}" if params else "/shop")
 
 
-def category_strip(tree: CategoryTree) -> list[dict]:
-	"""The Products page's running row of top groups, each linking to the first of its sections. The
-	tree holds only listed groups, so every one of them has a section below it."""
-	strip = []
-	for group in top_groups(tree):
-		first = next(node for node in walk([group]) if node.name in tree.holding)
-		strip.append({"title": escape_html(group.title), "url": f"#{first.anchor}"})
-	return strip
+def segment_links(segments: list, view: ShopView) -> list[dict]:
+	"""The sidebar's Categories, keeping the search and the filters. `current` is bound into
+	aria-current."""
+	choices = [("", "All Categories"), *((segment.slug, escape_html(segment.title)) for segment in segments)]
+	return [
+		{
+			"title": title,
+			"url": view.url(segment=slug),
+			"current": "true" if slug == view.segment else "false",
+		}
+		for slug, title in choices
+	]
 
 
-def featured_slides(products: list[dict]) -> list[dict]:
-	"""Featured slides show the first gallery image beside the main one."""
-	codes = [product["item_code"] for product in products]
-	second_images = {}
-	if codes:
-		for row in frappe.get_all(
-			"Ravi Product Image",
-			filters={
-				"parent": ("in", codes),
-				"parenttype": "Item",
-				"parentfield": "ravi_gallery",
-				"image": ("is", "set"),
-			},
-			fields=["parent", "image"],
-			order_by="idx",
-		):
-			second_images.setdefault(row.parent, row.image)
-	return [featured_slide(product, second_images.get(product["item_code"], "")) for product in products]
+def chosen_filters() -> tuple[str, ...]:
+	"""The ticked filters. The panel's tick boxes send `show` once per tick, while links and the search
+	box send them comma-separated; frappe.form_dict keeps only the first of a repeated key."""
+	request = getattr(frappe.local, "request", None)
+	return parse_highlights(request.args.getlist("show") if request else [frappe.form_dict.get("show")])
 
 
-def featured_slide(product: dict, second_image: str) -> dict:
-	ingredients = product["ingredients"]
+def filter_controls(ticked: tuple) -> list[dict]:
+	"""The sidebar Filter's tick boxes, each with its label text. Builder writes a bound attribute even
+	when it is empty, so a tick box that may be checked is bound whole, as HTML."""
+	return [
+		{
+			"control": f'<input type="checkbox" name="show" value="{value}"{" checked" if value in ticked else ""}>'
+			f"<span>{escape_html(_(label))}</span>"
+		}
+		for value, (_field, label) in HIGHLIGHTS.items()
+	]
+
+
+def product_groups(groups: list[tuple]) -> list[dict]:
+	"""The Products page's listing, a heading and the cards for each category. Products in no listed
+	category come last, headed Other Products when a category is listed above them."""
+	return [
+		{
+			"title": escape_html(segment.title if segment else _("Other Products")),
+			"has_title": bool(segment) or len(groups) > 1,
+			"products": [card(product) for product in products],
+		}
+		for segment, products in groups
+	]
+
+
+def featured_slide(product: dict) -> dict:
+	"""A Featured slide shows another image of the product beside the main one, when there is one."""
+	second_image = next(
+		(
+			image
+			for variety in product["varieties"]
+			for image in variety["images"]
+			if image != product["image"]
+		),
+		"",
+	)
 	return {
 		**card(product),
-		"second_image": second_image,
-		"has_second": bool(second_image),
+		"second_image": escape_html(second_image),
 		"main_left": "9.56%" if second_image else "20.48%",
-		"ingredients": multiline(ingredients),
-		"has_ingredients": bool(ingredients.strip()),
 	}
 
 
@@ -169,8 +204,8 @@ def brands() -> dict:
 		"brands": [
 			{
 				"name": escape_html(row.brand_name),
-				"logo": row.logo or "",
-				"website": row.website or "",
+				"logo": escape_html(row.logo or ""),
+				"website": escape_html(row.website or ""),
 				"logo_only": bool(row.logo) and not row.website,
 			}
 			for row in rows
@@ -183,7 +218,7 @@ def post_card(row) -> dict:
 	return {
 		"title": escape_html(row.title),
 		"url": f"/blog/{row.route}",
-		"image": row.featured_image or PLACEHOLDER_IMAGE,
+		"image": escape_html(row.featured_image or PLACEHOLDER_IMAGE),
 		"cta": escape_html(row.cta_label or "Read More"),
 		"type": escape_html(row.post_type),
 		"date": formatdate(row.published_on, "d MMM yyyy") if row.published_on else "",
@@ -225,104 +260,120 @@ def instagram() -> dict:
 	return {
 		"instagram": [
 			{
-				"image": row.image or "",
-				"url": row.post_url or profile or "#instagram",
+				"image": escape_html(row.image or ""),
+				"url": escape_html(row.post_url or profile or "#instagram"),
 				"label": escape_html(row.caption or "Instagram post"),
 			}
 			for row in rows
 		],
 		"has_instagram": bool(rows),
-		"instagram_profile": profile,
+		"instagram_profile": escape_html(profile),
 	}
 
 
 def shop() -> dict:
-	"""Website products under their Item Group headings, all of them or with Show only the ones with
-	that tick. Old links with a category or a sort show everything."""
+	"""Every website product shown on the website, grouped by category, narrowed by the sidebar's search
+	and Categories (a segment) and by the sidebar Filter's ticks (Highlights), one card each."""
 	args = frappe.form_dict
-	query = cstr(args.get("q")).strip()[:80]
-	show = cstr(args.get("show")).strip()
-	if show not in SHOW_LISTS:
-		show = ""
-	heading, sort = SHOW_LISTS.get(show, ("All Products", "featured"))
-	products = Catalog().by_group(query or None, show or None, sort)
-	tree = CategoryTree(products)
-	# a section per group holding products, in tree order, so a group's subgroups sit together
-	sections = [
-		{
-			"title": escape_html(node.title),
-			"anchor": node.anchor,
-			"products": [card(product) for product in products[node.name]],
-		}
-		for node in walk(tree.nodes)
-		if node.name in products
-	]
-	total = sum(len(section["products"]) for section in sections)
-	strip = category_strip(tree)
+	catalog = Catalog()
+	segment = catalog.segment(args.get("segment"))
+	view = ShopView(
+		segment=segment.slug if segment else "",
+		filters=chosen_filters(),
+		query=cstr(args.get("q")).strip()[:MAX_SEARCH],
+	)
+	groups = catalog.grouped(view.query or None, view.filters, segment.name if segment else None)
+	count = sum(len(products) for _segment, products in groups)
 	return {
-		"sections": sections,
-		"category_strip": strip,
-		"has_category_strip": bool(strip),
-		"has_products": total > 0,
-		"no_products": total == 0,
-		"total_label": f"{total} product{'' if total == 1 else 's'}"
-		+ (f" for “{escape_html(query)}”" if query else ""),
-		"heading": "Search results" if query and not show else heading,
-		# bound into the search box's value attribute, straight from the URL
-		"query": escape_html(query),
-		# one of SHOW_LISTS or "", so safe to bind into the Show box and the search form
-		"show": show,
+		"groups": product_groups(groups),
+		"product_count": _("1 product") if count == 1 else _("{0} products").format(count),
+		"has_products": bool(groups),
+		"no_products": not groups,
+		"heading": shop_heading(segment, view.filters, view.query),
+		"segment_links": segment_links(catalog.segments(), view),
+		"has_segments": bool(catalog.segments()),
+		"filter_options": filter_controls(view.filters),
+		"has_filters": bool(view.filters),
+		"clear_url": view.url(filters=()),
+		# carried along in the search box's and the sidebar Filter's hidden fields: the search escaped for its
+		# value attribute, the rest one of a fixed set of values or ""
+		"query": escape_html(view.query),
+		"segment": view.segment,
+		"show": ",".join(view.filters),
 	}
 
 
+def shop_heading(segment, filters: tuple, query: str) -> str:
+	"""The Products page's heading, for screen readers, and the start of its title."""
+	parts = [comma_and([_(HIGHLIGHTS[key][1]) for key in filters], add_quotes=False)] if filters else []
+	if segment:
+		parts.append(escape_html(segment.title))
+	if parts:
+		return ": ".join(parts)
+	return "Search results" if query else "All Products"
+
+
 def product() -> dict:
+	"""/product/<route>. The editor opens the page without a route: it shows the first product."""
 	catalog = Catalog()
-	route = cstr(frappe.form_dict.get("product")).strip("/")
+	route = frappe.form_dict.get("product")
 	if not route:
-		first = catalog.find()
-		route = first[0].ravi_route if first else ""
-	data = catalog.product(route) if route else None
+		first = catalog.ordered()
+		route = first[0].route if first else ""
+	data = catalog.product(route)
 	if not data:
 		return {
 			"found": False,
 			"not_found": True,
 			"title": "Product not found",
 			"sizes": [],
-			"gallery": [],
 			"related": [],
-			"has_related": False,
 		}
-	sizes = data["sizes"]
+	varieties = data["varieties"]
+	# the page opens on the first enabled variety
+	first = varieties[0] if varieties else {"image": data["image"], "amazon_url": ""}
+	galleries = [
+		gallery(data["product_name"], variety, index == 0) for index, variety in enumerate(varieties)
+	]
 	return {
 		**card(data),
 		"found": True,
 		"not_found": False,
-		"title": escape_html(data["item_name"]),
-		"has_short_description": bool(data["short_description"]),
-		"description": data["description"],
-		"has_description": bool(cstr(data["description"]).strip()),
-		"ingredients": multiline(data["ingredients"]),
-		"has_ingredients": bool(cstr(data["ingredients"]).strip()),
-		"show_sizes": len(sizes) > 1 or bool(sizes and data["pack_size"]),
-		"sizes": [size_option(size, index == 0) for index, size in enumerate(sizes)],
+		"title": escape_html(data["product_name"]),
+		"image": escape_html(first["image"]),
+		"sizes": [size_option(variety) for variety in varieties],
+		"galleries": galleries,
+		"has_gallery": any(item["images"] for item in galleries),
 		# the catalogue only passes on Amazon India links, so an empty url means "no link yet"
-		"amazon_url": escape_html(data["amazon_url"]),
-		"has_amazon_url": bool(data["amazon_url"]),
-		"no_amazon_url": not data["amazon_url"],
-		"gallery": [{"image": image["image"], "alt": escape_html(image["alt"])} for image in data["gallery"]],
-		"has_gallery": len(data["gallery"]) > 1,
+		"amazon_url": escape_html(first["amazon_url"]),
+		"no_amazon_url": not first["amazon_url"],
+		"description": data["description"],
+		"has_description": bool(strip_html_tags(cstr(data["description"])).strip()),
 		"related": [card(item) for item in data["related"]],
-		"has_related": bool(data["related"]),
 	}
 
 
-def size_option(size: dict, active: bool) -> dict:
+def size_option(variety: dict) -> dict:
+	"""A package-size button: its data attributes carry what the page shows once it is picked."""
 	return {
-		"item_code": size["item_code"],
-		"label": escape_html(size["label"]),
+		"variety": escape_html(variety["key"]),
+		"label": escape_html(variety["package_size"]),
+		"image": escape_html(variety["image"]),
+		"amazon_url": escape_html(variety["amazon_url"]),
+	}
+
+
+def gallery(product_name: str, variety: dict, active: bool) -> dict:
+	"""A size's thumbnails, shown while that size is picked. A size with one image has none."""
+	images = variety["images"] if len(variety["images"]) > 1 else []
+	label = f"{product_name} {variety['package_size']}"
+	return {
+		"variety": escape_html(variety["key"]),
 		"active": "1" if active else "0",
-		"image": size["image"],
-		"amazon_url": escape_html(size["amazon_url"]),
+		"images": [
+			{"image": escape_html(image), "alt": escape_html(f"{label}, image {number}")}
+			for number, image in enumerate(images, 1)
+		],
 	}
 
 
@@ -423,40 +474,68 @@ def post() -> dict:
 		"ingredients": [{"text": escape_html(line)} for line in ingredients],
 		"has_ingredients": bool(ingredients),
 		"related": [post_card(item) for item in related],
-		"has_related": bool(related),
 	}
-
-
-MAPS_EMBED_PREFIX = "https://www.google.com/maps/embed"
 
 
 def contact() -> dict:
 	settings = get_settings()
-	email, phone = settings.contact_email or "", settings.contact_phone or ""
-	address = multiline(settings.contact_address)
-	map_url = settings.google_maps_embed_url or ""
-	if not map_url.startswith(MAPS_EMBED_PREFIX):
-		map_url = ""
+	emails = [
+		email_link(_("General Enquiries"), settings.contact_email),
+		email_link(_("Customer Care"), settings.customer_care_email),
+	]
+	emails = [email for email in emails if email]
+	offices = [office_card(office) for office in settings.offices]
+	site_key = captcha.site_key()
 	return {
-		"email": escape_html(email),
-		"mailto": f"mailto:{email}" if email else "",
-		"phone": escape_html(phone),
-		"tel": "tel:" + "".join(ch for ch in phone if ch.isdigit() or ch == "+") if phone else "",
-		"address": address,
-		"has_email": bool(email),
-		"has_phone": bool(phone),
-		"has_address": bool(address),
-		"has_details": bool(email or phone or address),
-		"no_details": not (email or phone or address),
-		"map_url": map_url,
-		"has_map": bool(map_url),
+		"emails": emails,
+		"offices": offices,
+		"no_details": not (emails or offices),
+		"captcha_site_key": escape_html(site_key),
+		"no_captcha": not site_key,
 	}
+
+
+def email_link(label: str, email: str | None) -> dict | None:
+	email = cstr(email).strip()
+	if not email:
+		return None
+	return {
+		"label": escape_html(label),
+		# lets a narrow phone wrap the address after the @ instead of mid-word
+		"email": escape_html(email).replace("@", "@<wbr>"),
+		"mailto": escape_html(f"mailto:{email}"),
+	}
+
+
+def office_card(office) -> dict:
+	name = cstr(office.office_name)
+	phones = [
+		{"number": escape_html(phone), "tel": escape_html(tel_link(phone))} for phone in office.phones()
+	]
+	card = {
+		"name": escape_html(name),
+		"address": multiline(office.address),
+		"phones": phones,
+		"has_map": bool(office.map_query()),
+	}
+	if card["has_map"]:
+		card.update(
+			map_url=escape_html(office.map_embed_url()),
+			map_title=escape_html(_("Map of {0}").format(name)),
+			maps_url=escape_html(office.maps_url()),
+			maps_label=escape_html(_("Open {0} in Google Maps (opens in a new tab)").format(name)),
+		)
+	return card
+
+
+def tel_link(phone: str) -> str:
+	return "tel:" + "".join(char for char in phone if char.isdigit() or char == "+")
 
 
 PROVIDERS = {
 	"home": home,
 	"shop": shop,
-	"shop/:product": product,
+	"product/:product": product,
 	"blog": blog,
 	"blog/:post": post,
 	"contact": contact,
