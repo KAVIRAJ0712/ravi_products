@@ -2,6 +2,7 @@ import frappe
 
 APP_NAME = "Ravi Products"
 LOGO = "/assets/ravi_products/images/logo.svg"
+FAVICON = "/assets/ravi_products/images/favicon.png"
 CONTACT_EMAILS = {
 	"contact_email": "info@raviproducts.in",
 	"customer_care_email": "customercare@raviproducts.in",
@@ -33,12 +34,14 @@ SEGMENTS = [
 
 def after_install():
 	set_login_branding()
+	set_website_favicon()
 	set_contact_details()
 	add_product_segments()
 
 
 def after_migrate():
 	set_login_branding()
+	set_website_favicon()
 
 
 def set_login_branding():
@@ -51,6 +54,20 @@ def set_login_branding():
 		website.app_name = APP_NAME
 	website.app_logo = website.app_logo or LOGO
 	website.save(ignore_permissions=True)
+
+
+def set_website_favicon():
+	"""The website's pages are Builder pages, which take their tab icon from Builder Settings, not from
+	Website Settings like the desk and login page, and show the Frappe logo while it is empty. A favicon
+	that was never set becomes the site's own (Website Settings), or the Ravi logo; one already chosen
+	in Builder Settings is kept."""
+	builder = frappe.get_single("Builder Settings")
+	if builder.favicon:
+		return
+	site_favicon = frappe.db.get_single_value("Website Settings", "favicon")
+	# Website Settings ignores this placeholder value too
+	builder.favicon = site_favicon if site_favicon and site_favicon != "attach_files:" else FAVICON
+	builder.save(ignore_permissions=True)
 
 
 def set_contact_details():
