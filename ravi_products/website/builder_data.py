@@ -4,6 +4,7 @@ Bindings read these keys as `ravi_products.<key>`. Bound text renders as raw HTM
 value that comes from a document is escaped here, except Text Editor content (sanitised on save).
 """
 
+import re
 from dataclasses import dataclass, replace
 from urllib.parse import urlencode
 
@@ -21,6 +22,8 @@ HOME_ROW_LENGTH = 24
 # a New Product tick shows as the New badge, so new products get no row of their own.
 HOME_ROWS = ("best-sellers",)
 POST_TYPES = {"recipes": "Recipe", "news": "News", "blog": "Blog"}
+# the About Us banner holds the About page's one h1, so the editor's Heading 1 shows as a section heading
+HEADING_1_TAG = re.compile(r"<(/?)h1(?=[\s>])", re.IGNORECASE)
 
 
 def get_page_data(page) -> dict:
@@ -37,7 +40,9 @@ def ensure_csrf_token() -> None:
 		frappe.sessions.get_csrf_token()
 
 
-def card(product: dict) -> dict:
+def card(product: dict, display_only: bool = False) -> dict:
+	"""A product card. A display-only card shows the product without linking to it (while the site
+	sends shoppers to an online store); the card component and Ravi Core CSS/JS read display_only."""
 	return {
 		"route": product["route"],
 		"product_name": escape_html(product["product_name"]),
@@ -45,19 +50,26 @@ def card(product: dict) -> dict:
 		"image": escape_html(product["image"]),
 		"short_description": escape_html(product["short_description"]),
 		"is_new": bool(product["is_new"]),
+		"display_only": "1" if display_only else "",
 	}
+
+
+def online_store() -> str:
+	"""The online store set in Ravi Shop Settings, or "" while shoppers use this site's Products page."""
+	return get_settings().online_store_url or ""
 
 
 def home() -> dict:
 	catalog = Catalog()
+	store = online_store()
 	# one scan serves the Featured slider and the rows
 	highlighted = catalog.ordered(flag=("featured", *HOME_ROWS))
 	featured = catalog.describe_many(
 		[product for product in highlighted if product.featured][:FEATURED_SLIDES]
 	)
-	sections = product_sections(catalog, highlighted)
+	sections = product_sections(catalog, highlighted, store)
 	return {
-		"featured": [featured_slide(product) for product in featured],
+		"featured": [featured_slide(product, display_only=bool(store)) for product in featured],
 		"has_featured": bool(featured),
 		"product_sections": sections,
 		"has_product_sections": bool(sections),
@@ -68,9 +80,10 @@ def home() -> dict:
 	}
 
 
-def product_sections(catalog: Catalog, highlighted: list) -> list[dict]:
+def product_sections(catalog: Catalog, highlighted: list, store: str = "") -> list[dict]:
 	"""A row per tick in HOME_ROWS, left out while no product has that tick. Its View all link opens
-	the same list on the Products page."""
+	the same list on the Products page, or, while an online store is set, the store in a new tab, with
+	the row's products shown for display only."""
 	sections = []
 	for show in HOME_ROWS:
 		field, title = HIGHLIGHTS[show]
@@ -79,8 +92,11 @@ def product_sections(catalog: Catalog, highlighted: list) -> list[dict]:
 			sections.append(
 				{
 					"title": escape_html(_(title)),
-					"url": f"/shop?show={show}",
-					"products": [card(catalog.brief(product)) for product in products],
+					"url": escape_html(store) if store else f"/shop?show={show}",
+					"target": "_blank" if store else "_self",
+					"products": [
+						card(catalog.brief(product), display_only=bool(store)) for product in products
+					],
 				}
 			)
 	return sections
@@ -153,7 +169,7 @@ def product_groups(groups: list[tuple]) -> list[dict]:
 	]
 
 
-def featured_slide(product: dict) -> dict:
+def featured_slide(product: dict, display_only: bool = False) -> dict:
 	"""A Featured slide shows another image of the product beside the main one, when there is one."""
 	second_image = next(
 		(
@@ -165,7 +181,7 @@ def featured_slide(product: dict) -> dict:
 		"",
 	)
 	return {
-		**card(product),
+		**card(product, display_only),
 		"second_image": escape_html(second_image),
 		"main_left": "9.56%" if second_image else "20.48%",
 	}
@@ -477,6 +493,19 @@ def post() -> dict:
 	}
 
 
+def about() -> dict:
+	content = about_content(get_settings().about_content)
+	return {"about_content": content, "has_about": bool(content)}
+
+
+def about_content(html: str | None) -> str:
+	"""Ravi Shop Settings' About Us Content, or "" while its editor holds only blank lines."""
+	html = cstr(html)
+	if not (strip_html_tags(html).replace("&nbsp;", " ").strip() or "<img" in html):
+		return ""
+	return HEADING_1_TAG.sub(r"<\1h2", html)
+
+
 def contact() -> dict:
 	settings = get_settings()
 	emails = [
@@ -534,6 +563,7 @@ def tel_link(phone: str) -> str:
 
 PROVIDERS = {
 	"home": home,
+	"about": about,
 	"shop": shop,
 	"product/:product": product,
 	"blog": blog,

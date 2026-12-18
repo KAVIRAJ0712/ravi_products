@@ -335,7 +335,16 @@
 		}
 	});
 
+	// display-only cards and Featured slides keep the product name but not its link, so keyboard
+	// users cannot open it either (Ravi Core CSS already stops clicks)
+	const unlinkDisplayOnly = () => {
+		document
+			.querySelectorAll('[data-display-only="1"] a.rv-card-title, [data-display-only="1"] a.rv-featured-title')
+			.forEach((link) => link.removeAttribute("href"));
+	};
+
 	const start = () => {
+		unlinkDisplayOnly();
 		document.querySelectorAll("[data-rv-carousel]").forEach(Ravi.initCarousel);
 		document.querySelectorAll("[data-rv-spotlight]").forEach(Ravi.initSpotlight);
 		initScrollTop();

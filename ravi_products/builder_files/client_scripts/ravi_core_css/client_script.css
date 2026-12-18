@@ -54,14 +54,19 @@ button, input, select, textarea { font-family: inherit; }
 .rv-card { isolation: isolate; }
 .rv-card-title { transition: color 0.2s; }
 .rv-card-title::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 16px; }
-.rv-card:hover .rv-card-title { color: var(--rv-orange); }
+.rv-card:not([data-display-only="1"]):hover .rv-card-title { color: var(--rv-orange); }
 .rv-card-title:focus-visible { outline: none; }
 .rv-card-title:focus-visible::after { outline: 3px solid var(--rv-orange); outline-offset: 4px; }
 .rv-card-media img { transition: transform 0.35s var(--rv-ease); }
-.rv-card:hover .rv-card-media img { transform: translateY(-8px); }
+.rv-card:not([data-display-only="1"]):hover .rv-card-media img { transform: translateY(-8px); }
 .rv-card-actions { opacity: 0; transform: translate(-50%, 12px); transition: opacity 0.25s, transform 0.25s var(--rv-ease); pointer-events: none; }
 .rv-card:hover .rv-card-actions, .rv-card:focus-within .rv-card-actions { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 @media (hover: none) { .rv-card-actions { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; } }
+/* display-only cards and Featured slides, while an online store is set in Ravi Shop Settings: the
+   product is shown but not linked (Ravi Core JS also drops the link), with no quick view or hover */
+.rv-card[data-display-only="1"] .rv-card-title, .rv-featured-slide[data-display-only="1"] .rv-featured-title { pointer-events: none; cursor: default; }
+.rv-card[data-display-only="1"] .rv-card-title::after, .rv-featured-slide[data-display-only="1"] .rv-featured-title::after { content: none; }
+.rv-card[data-display-only="1"] .rv-card-actions { display: none; }
 .rv-icon-btn { background: none; border: 0; cursor: pointer; color: #000; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; transition: color 0.2s, transform 0.2s; }
 .rv-icon-btn:hover { color: var(--rv-orange); transform: translateY(-2px); }
 .rv-icon-btn svg { width: 100%; height: 100%; display: block; }
@@ -115,7 +120,7 @@ button, input, select, textarea { font-family: inherit; }
 .rv-featured-slide { width: 100%; position: relative; isolation: isolate; }
 .rv-featured-title { transition: color 0.2s; }
 .rv-featured-title::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: 16px; }
-.rv-featured-slide:hover .rv-featured-title { color: var(--rv-orange); }
+.rv-featured-slide:not([data-display-only="1"]):hover .rv-featured-title { color: var(--rv-orange); }
 .rv-featured-title:focus-visible { outline: none; }
 .rv-featured-title:focus-visible::after { outline: 3px solid var(--rv-orange); outline-offset: -4px; }
 
@@ -189,6 +194,31 @@ textarea.rv-input { min-height: 140px; resize: vertical; }
 .rv-prose img { border-radius: 16px; height: auto; }
 .rv-prose h2, .rv-prose h3 { color: var(--rv-charcoal); line-height: 1.3; }
 .rv-prose a { color: var(--rv-orange); }
+/* About page: the About Us Content typed in Ravi Shop Settings' editor (its font size and width are
+   in block styles). While it shows, the banner keeps its own height instead of filling the window. */
+.rv-body:has(> .rv-about) > .rv-page-banner { flex-grow: 0; }
+.rv-about-prose > .ql-editor > :first-child { margin-top: 0; }
+.rv-about-prose > .ql-editor > :last-child { margin-bottom: 0; }
+.rv-about-prose p { margin: 0 0 1em; }
+.rv-about-prose :is(h2, h3, h4, h5, h6) { margin: 1.3em 0 0.45em; font-family: var(--rv-heading); font-variant-caps: small-caps; font-weight: 600; line-height: 1.1; color: var(--rv-orange); }
+.rv-about-prose h2 { font-size: clamp(36px, 3.3333vw, 64px); }
+.rv-about-prose h3 { font-size: clamp(28px, 2.3958vw, 46px); }
+.rv-about-prose :is(h4, h5, h6) { font-size: 1.3em; }
+.rv-about-prose :is(ul, ol) { margin: 0 0 1em; padding-left: 1.5em; }
+.rv-about-prose ul { list-style: disc; }
+.rv-about-prose ol { list-style: decimal; }
+.rv-about-prose li + li { margin-top: 0.35em; }
+.rv-about-prose a { color: var(--rv-orange); text-underline-offset: 3px; }
+/* a link whose address Frappe removed on save (such as a javascript: link) is plain text */
+.rv-about-prose a:not([href]) { color: inherit; text-decoration: none; }
+.rv-about-prose img { height: auto; border-radius: 16px; vertical-align: middle; }
+.rv-about-prose blockquote { margin: 0 0 1em; padding-left: 1em; border-left: 4px solid var(--rv-orange); color: var(--rv-muted); font-style: italic; }
+.rv-about-prose table { width: 100%; border-collapse: collapse; margin: 0 0 1em; }
+.rv-about-prose :is(td, th) { border: 1px solid #e9d8c5; padding: 0.5em 0.75em; text-align: left; vertical-align: top; }
+.rv-about-prose .ql-indent-1 { padding-left: 2em; }
+.rv-about-prose .ql-indent-2 { padding-left: 4em; }
+.rv-about-prose .ql-indent-3 { padding-left: 6em; }
+.rv-about-prose .ql-direction-rtl { direction: rtl; }
 .rv-spinner { width: 32px; height: 32px; border: 3px solid rgba(240, 103, 36, 0.2); border-top-color: var(--rv-orange); border-radius: 50%; animation: rv-spin 0.8s linear infinite; margin: 32px auto; }
 
 .rv-pill[data-active="1"] { background-color: var(--rv-orange) !important; color: #fff !important; box-shadow: none !important; }

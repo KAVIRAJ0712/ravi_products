@@ -14,7 +14,7 @@ Requires `frappe` v16, `erpnext` and `builder` (v1.35 or newer).
 | Route | Page |
 |---|---|
 | `/` (Builder home page `home`) | Home: hero, Our Story, featured products, benefits, Our Products (the Best Sellers row), Karnataka heritage, testimonials, trusted by, what's trending, Instagram |
-| `/about` | The About Us banner only, for now (Our Story is on the home page) |
+| `/about` | The About Us banner, then the About Us Content from Ravi Shop Settings (just the banner while that is empty; Our Story is on the home page) |
 | `/shop`, `/shop?segment=<category>&show=<featured,best-sellers,new>&q=<search>` | A sidebar (search, **Categories**, **Filter**) beside the product cards (image, name, short description; a click anywhere on a card opens the product) grouped by category, each group under the category's name, with the product count above them: all products shown on the website, or only one category's, narrowed by the Featured, Best Sellers and New Products filters |
 | `/product/<slug>` | Product: the selected size's images, name, package sizes, Buy on Amazon, short description, Traditional Recipes / Hygienically Processed / Ships in 24/48 Hours, description, related products |
 | `/contact` | Enquiry form on the left; on the right the email addresses, then each office's address, phone numbers and (with a Map Location) map |
@@ -37,6 +37,21 @@ Desk → **Ravi Website** → **Website Products** (DocType *Website Product*, w
 - **Order and highlights:** products follow their *Display Order* (lowest first; unnumbered ones after them, A to Z). The Highlights ticks put a product in the home page's lists: *Featured Product* in the Featured slider, *Best Seller* in the Best Sellers row, and *New Product* gives its Featured slide the New badge. The Products page's sidebar **Filter** offers the same three as filters.
 - **Segments (categories):** set a product's *Segment* to list it under that category in the Products page's **Categories** list (`/shop?segment=blended-masalas`; the link is made from the name). Segments are a plain list kept in **Website Product Segment** (shortcut *Product Segments* in the Catalogue card): *Segment Name*, *Display Order* (lowest first; unnumbered ones after them, A to Z) and *Enabled*. The list shows only the enabled segments that hold a product shown on the website; a product without a segment, or in a disabled one, still shows under All Categories and in search, so *Show on Website* alone decides whether a product is visible. On the Products page the products are grouped by segment, each group under the segment's name, in the Categories list's order; products without a listed segment come last, under *Other Products* (no heading when no segment is in use). A category combines with **Filter** and the search. A segment that products use cannot be deleted (disable it instead), and renaming one keeps its products. Installing the app, or the migration that adds segments, creates Blended Masalas, Hair Care Products & Others, Pickles & Pastes, Straight Powders, Whole Spices, Consumables and Traded Items when there are none yet.
 - **Images** must be public files: a private one is refused on save, because website visitors could not open it.
+
+## Online store (while selling through another shop)
+
+- **Setting:** Ravi Shop Settings → *Online Store URL*, e.g. `https://mydukaan.io/raviproducts1`. Only a full `https://` link is accepted (no spaces, quotes or angle brackets).
+- **While it is set:** **Products** in the header (and the phone menu) and footer, and **View all** under Best Sellers, open that store in a new tab (`rel="noopener noreferrer"`). The home page's Featured slider and Best Sellers row show their products for display only: no link, no quick view, no hover effect.
+- **What stays:** the Products page (`/shop`), product pages and their cards work as before for anyone who opens them directly.
+- **Clear the field** to go back: every link returns to this site's Products page and product pages, with no code change. Changes show on the next page load.
+
+## About page
+
+- **Where the text lives:** Ravi Shop Settings → *About Us Page* → *About Us Content*, a text editor: headings, bold and italic, lists, quotes, tables, links, alignment, colours and pictures (the editor's image button).
+- **What visitors see:** the content as typed, under the About Us banner, in the site's fonts: headings in orange Grenze small caps, text in Livvic, in a centred column. The editor's *Heading 1* shows as a section heading, because the banner's "About Us" is the page's main heading. While the field is empty (blank lines count as empty) the page shows only the banner.
+- **Pictures** added in the editor are saved as public files attached to Ravi Shop Settings (the DocType makes its attachments public), so every visitor can see them. Resize a large photo before adding it; the page shows it at up to the column's width.
+- **Safety:** Frappe cleans Text Editor content when it is saved (scripts, event handlers and other unsafe markup are removed), and the page shows nothing else from the settings.
+- **Changes** show on the next page load, with no deploy or cache clearing. Content is site data, not code: text typed on one site (such as a local copy) does not travel with a deploy, so type it on the live site.
 
 ## Buy on Amazon
 
@@ -153,6 +168,7 @@ Then:
 - [ ] **Amazon links** – each variety's *Amazon URL*.
 - [ ] **Outgoing email** – add a default outgoing **Email Account**, or enquiry notifications cannot be sent (failures are written to Error Log).
 - [ ] **Contact page** – check the email addresses and **Offices** in Ravi Shop Settings, and set the two reCAPTCHA keys (see Contact page): without them the contact form is switched off.
+- [ ] **About page** – type the *About Us Content* in Ravi Shop Settings; until then `/about` shows only its banner.
 - [ ] **Social links** – Instagram, Facebook, X and YouTube URLs. Footer icons only appear for configured links.
 - [ ] **Home page content** – add testimonials, Trusted By logos, Instagram tiles and posts (**Ravi Testimonial**, **Ravi Trusted Brand**, **Ravi Instagram Post**, **Ravi Post**). Installing the app creates none, and each home page section stays hidden until it has at least one.
 - [ ] **Staff login security** – in System Settings, turn on two-factor authentication for staff roles and shorten *Session Expiry*.
@@ -168,7 +184,7 @@ Desk → **Ravi Website** workspace (module *Ravi Products* of ravi_products):
 | Blogs and recipes | **Ravi Post**, **Ravi Post Category** |
 | Testimonials, Trusted By logos, Instagram tiles | **Ravi Testimonial**, **Ravi Trusted Brand**, **Ravi Instagram Post** |
 | Contact form enquiries | **Ravi Contact Enquiry** |
-| Contact details, social links | **Ravi Shop Settings** (shortcut *Website Settings*) |
+| Contact details, social links, online store link, About page text | **Ravi Shop Settings** (shortcut *Website Settings*) |
 | Page text, banners, images, layout | **Builder** (`/builder`, project folder *ravi_products*) |
 
 Roles: content DocTypes are editable by *Website Manager*; enquiries by *Sales Manager* / *Sales User*; settings by *System Manager* / *Website Manager*.
@@ -197,5 +213,5 @@ Logged-in sessions get a CSRF token when a page renders, so Frappe enforces the 
 ## Known limitations
 
 - The headings use Grenze, the body Livvic, and the two hand-lettered banners are images from the original artwork. The design's licensed fonts (Lansdowne, Andes, Douglas Aaronade Script) can be uploaded in Builder if the brand holds web licences.
-- The product page's "Ships in 24/48 Hours" badge and the About page's "Shipping within 24/48 hr" are fixed text in Builder; edit them there if delivery is now Amazon's.
+- The product page's "Ships in 24/48 Hours" badge and the home page's "Shipping within 24/48 hr" are fixed text in Builder; edit them there if delivery is now Amazon's.
 - The address of an unknown or hidden product shows the page's "Product not found" message with the site's header and footer, but with HTTP status 200: Builder's page data cannot set the status.

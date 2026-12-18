@@ -4,6 +4,8 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "online_store_section",
+  "online_store_url",
   "contact_section",
   "contact_email",
   "customer_care_email",
@@ -14,9 +16,23 @@
   "youtube_url",
   "enquiry_notification_email",
   "offices_section",
-  "offices"
+  "offices",
+  "about_section",
+  "about_content"
  ],
  "fields": [
+  {
+   "fieldname": "online_store_section",
+   "fieldtype": "Section Break",
+   "label": "Online Store"
+  },
+  {
+   "description": "While set, Products in the header and footer and View all on the home page open this store in a new tab, and the home page's products are shown for display only. Leave empty to send visitors to this site's Products page.",
+   "fieldname": "online_store_url",
+   "fieldtype": "Data",
+   "label": "Online Store URL",
+   "options": "URL"
+  },
   {
    "collapsible": 0,
    "fieldname": "contact_section",
@@ -83,13 +99,25 @@
    "fieldtype": "Table",
    "label": "Offices",
    "options": "Ravi Contact Office"
+  },
+  {
+   "description": "Shown on the About page under the About Us banner, as typed here: headings, text, lists, links and pictures. Leave empty to show only the banner.",
+   "fieldname": "about_section",
+   "fieldtype": "Section Break",
+   "label": "About Us Page"
+  },
+  {
+   "fieldname": "about_content",
+   "fieldtype": "Text Editor",
+   "label": "About Us Content"
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "istable": 0,
  "links": [],
- "modified": "2026-12-09 15:00:00.000000",
+ "make_attachments_public": 1,
+ "modified": "2026-12-16 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Ravi Products",
  "name": "Ravi Shop Settings",
